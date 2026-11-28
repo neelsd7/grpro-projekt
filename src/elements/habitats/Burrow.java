@@ -10,7 +10,7 @@ kaniner. Huller bliver tilfældigt placeret når de indgår i en input fil.
 enter(), exit() og isInside() arves fra Holes.
 */
 
-public class Burrow extends Holes {
+public class Burrow extends Habitat {
 
     // bruges når en kanin graver et hul
     public Burrow(World world) {

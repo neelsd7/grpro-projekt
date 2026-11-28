@@ -5,29 +5,160 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider; 
 
 import itumulator.world.World; 
+import itumulator.world.Location;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
+
+import elements.vegetation.Berry;
+import elements.vegetation.Grass;
+
+/*
+    Dyr ældes, spiser, bevæger sig, reproducerer, dør af gammel alder eller sult 
+*/
 
 public class Animal implements Actor, DynamicDisplayInformationProvider {
-    public DisplayInformation getInformation() {
+    protected World world; 
+    protected Location habitat_location; 
+
+    protected int age; 
+    protected final int MAX_AGE; 
+    protected int[] age_energy; 
+    protected int energy; 
+
+    protected Set<String> food; 
+    protected int eat_timer; 
+    protected boolean eats_plants; 
+    protected int reproduce_timer; 
+
+    public Animal(int max_age, int start_energy, Set<String> food) {
+        age = 0; eat_timer = 0; reproduce_timer = 0; 
+        
+        MAX_AGE = max_age; 
+        energy = start_energy;  
+
+        age_energy = new int[2]; 
+        age_energy[0] = 30; 
+        age_energy[1] = 50;
+
+        this.food = food;  
+
+        if(food.contains("grass") || food.contains("berry")) {
+            eats_plants = true; 
+        } else {
+            eats_plants = false; 
+        }
+    }
+
+    @Override
+    public void act(World world) {
+        this.world = world; 
+        age++; eat_timer++; reproduce_timer ++; 
+        
+        eat(); 
+        energy(); 
+        reproduce();  
+
+        if(age > MAX_AGE || age % eat_timer == 0) {
+            die();  
+        }
+    }
+
+    // fjerner dette dyr fra verden og sætter en carcass på pladsen 
+    protected void die() {
+        world.delete(this); 
+        if(this instanceof Rabbit) { // skal have en lille carcass
+            world.setTile(world.getLocation(this), new Carcass(true)); 
+        } else {
+            world.setTile(world.getLocation(this), new Carcass(false)); 
+        }
+    }
+
+    
+
+    protected void eat() {
+        if(eats_plants && eatPlant()) {
+            eat_timer = 0; 
+        } else {
+            hunt(); 
+            eat_timer = 0; 
+        }
+    }
+
+    protected boolean eatPlant() {
+        Location l; 
+        if(food.contains("grass")) {
+            l = searchSurroundingTiles(Grass.class); 
+            world.move(this, l); 
+            world.delete(world.getTile(l)); 
+            return true; 
+        } else if(food.contains("berry")){
+            l = searchSurroundingTiles(Berry.class); 
+            // skal lige tænkes igennem ..... 
+            return true; 
+        } else {
+            return false; 
+        }
+    }
+
+    protected void hunt() {
+        
+    }
+
+    private void energy() {
+        if (age > age_energy[1] && age % 6 == 0) {
+            moveRandomly();
+        } else if (age > age_energy[0] && age < age_energy[1] && age % 4 == 0){ 
+            moveRandomly();
+        } else if (age % 2 == 0) {
+            moveRandomly();     
+        }
+    }
+
+    private void moveRandomly () {
+        world.move(this, getRandomEmptySurroundingTile());
+    }
+
+    /* reproduce mangler at tage hensyn til det andet dyr: 
+        så de ikke begge laver en baby
+        så det andet dyrs reproduce_timer også passer
+    */
+    protected void reproduce() {
+        Location l = searchSurroundingTiles(this.getClass()); 
+        if(l != null && age > 10 && age < 50 && reproduce_timer > 15) { // reproduce_timer ville være mere intuitiv som cooldown
+            reproduce_timer = 0; 
+            world.setTile(getRandomEmptySurroundingTile(), createBaby());
+        }
+    }
+
+    /* createBaby implementeres i subklasserne. eksempel: 
+        return new Rabbit(); 
+    */
+    protected Object createBaby() {
         return null; 
     }
 
-    public void act(World world) {
-
+    protected Location getRandomEmptySurroundingTile() {
+        Random r = new Random();
+        List<Location> list = new ArrayList<>(world.getEmptySurroundingTiles(world.getLocation(this)));
+        return list.get(r.nextInt(list.size())); 
     }
 
-    protected void eat(World world) {
+    protected Location searchSurroundingTiles(Class<?> type){
+        Location currentLocation = world.getLocation(this);
+        Set<Location> surroundingTiles = world.getSurroundingTiles(currentLocation);
 
-    }
-
-    protected void energy(World world) {
-
+        for (Location tile : surroundingTiles) {
+            if (world.getTile(tile).getClass().equals(type)) {
+                return tile; 
+            }
+        }
+        return null; 
     }
     
-
-    /* 
-        eat metode (+ indeholde type af mad dyret kan spise?),
-        energi? 
-        andet? 
-    */
+    public DisplayInformation getInformation() {
+        return null; 
+    }
 }

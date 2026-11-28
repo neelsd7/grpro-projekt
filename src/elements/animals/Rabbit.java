@@ -2,6 +2,7 @@ package elements.animals;
 
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -29,40 +30,20 @@ import itumulator.world.NonBlocking;
 */
 
 public class Rabbit extends Animal {
-    private int age; 
-    private int eatTimer; 
     private Burrow burrow;
-    private int tick;
-    private int reproduceTimer;
 
     public Rabbit() {
-        age = 0; 
-        eatTimer = 0; 
-        tick = 0;
-        reproduceTimer = 0;
+        Set<String> food = new HashSet<>(); food.add("grass"); 
+        super(100, 0, food);
     }
 
     @Override
     public void act(World world) {
-        age++; 
-        eatTimer++; 
-        tick++;
-        reproduceTimer++;
 
         if (burrow != null && burrow.isInside(this)) {
             wakeUp(world);
             return;
         }
-
-        energy(world);
-        //Hvis kaniner står på græs, så spiser de det
-        eat(world);
-
-        if (age >= 10 && age <= 50) {
-        reproduce(world);  
-        }
-        
-
         // søger mod sit hul eller graver et hul når det bliver nat
         if(world.isNight()) {
             if(burrow != null) {
@@ -73,56 +54,18 @@ public class Rabbit extends Animal {
             }
         }
 
-        die(world); 
     }
 
-    //Hvis ikke kaninerne får mad inden 40 ticks, dør de
-    private void die(World world) {
-        if (eatTimer >= 40) {
-        world.delete(this); 
-        }
+    @Override
+    public void die() {
+        super.die(); 
+        world.setTile(world.getLocation(this), new Carcass(true)); 
     }
-
-    //Kaninerne spiser græs, hvis de står på en tile med det
-    protected void eat(World world) {
-        Location currenLocation = world.getLocation(this);
-        Object grass = world.getNonBlocking(currenLocation);
-        if (isTileGrass(world)) {
-                world.delete(grass);
-                eatTimer = 0;
-            }
-        }
     
-    //Rykker kaninen til en ledig NonBlocking-tile, hvor der er græs
-    private void moveRandomly (World world) {
-        Set<Location> neighbours = world.getEmptySurroundingTiles();
-        List<Location> list = new ArrayList<>(neighbours);
-        Random rnd = new Random();
-        int rnd_number = rnd.nextInt(list.size());
-        Location l = list.get(rnd_number);
-        world.move(this,l);
+
+    protected Object createBaby() {
+        return new Rabbit(); 
     }
-
-    //Kaninernes reproduktionsfunktion
-    private void reproduce(World world) {
-        Location currentLocation = world.getLocation(this);
-        Set<Location> emptySurroundingTiles = world.getEmptySurroundingTiles(currentLocation);
-        Set<Location> surroundingTiles = world.getSurroundingTiles(currentLocation);
-
-        for (Location surround : surroundingTiles) {
-            if (world.getTile(surround) instanceof Rabbit) {
-                for (Location empty : emptySurroundingTiles) {
-                    if (world.containsNonBlocking(empty)) {
-                        if(!(world.getTile(empty) instanceof Rabbit) && reproduceTimer > 10)
-                        world.setTile(empty, new Rabbit());
-                        reproduceTimer = 0;
-                    }
-                }
-            }
-        }        
-
-
-    } 
 
     //Kaninernes grave-funktion
     private void dig(World world) {
@@ -168,26 +111,6 @@ public class Rabbit extends Animal {
                 burrow.exit(this);
             }
         }
-    }
-
-    //Kaninernes adfærd, styret af deres age
-    protected void energy(World world) {
-        //Hvis kaniner er over 50 år, hopper de hver 8. tick
-        if (age >= 50) {
-            if (tick % 6 == 0) {
-                moveRandomly(world);
-            }
-        //Hvis kaniner er mellem 30-49 år hopper de hver 5. tick
-        } else if (age >= 30 && age <= 49){ 
-            if (tick % 4 == 0) {
-                moveRandomly(world);
-            }
-        //Ellers hopper de hver 2. tick
-        } else {
-            if (tick % 2 == 0) {
-                moveRandomly(world); 
-            }
-        } 
     }
 
     //Information til DynamicDisplayInformationProvider

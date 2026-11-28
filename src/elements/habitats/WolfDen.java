@@ -9,7 +9,7 @@ import java.util.List;
 import itumulator.world.World;
 
 
-public class WolfDen extends Holes{
+public class WolfDen extends Habitat{
     
     private List<Wolf> wolves;
    

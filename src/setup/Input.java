@@ -5,7 +5,7 @@ import elements.animals.Bear;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Berry;
 import elements.vegetation.Grass;
 
 import java.util.Random; 
@@ -75,7 +75,7 @@ public class Input {
             case "bear": 
                 return new Bear(); 
             case "berry": 
-                return new BerryBush(); 
+                return new Berry(); 
             default: 
                 return null; 
         }

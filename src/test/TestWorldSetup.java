@@ -6,6 +6,7 @@ import org.junit.jupiter.api.*;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,7 +23,7 @@ import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.Grass; 
-import elements.vegetation.BerryBush; 
+import elements.vegetation.Berry; 
 
 /*
     tester om verden bliver oprettet korrekt ved at tjekke: 
@@ -146,19 +147,47 @@ public class TestWorldSetup {
         assertEquals(2, countWolfDens(map.keySet())); 
 
         // test at alle ulve i flokken er på deres den's nabotile
-        Object wd = null; 
+        List<Object> wds = new ArrayList<>(); 
         for(Object o : map.keySet()) { // henter alle wolfdens
             if(o instanceof WolfDen) {
-                wd = o; 
+                wds.add(o); 
             }
         } 
-        world.setCurrentLocation(world.getLocation(wd)); 
+
+        // første flok
+        world.setCurrentLocation(world.getLocation(wds.get(0))); 
         Set<Location> neighbors = world.getSurroundingTiles(); 
 
-        for(Object o : map.keySet()) {
-            if(o instanceof Wolf) {
-                assertTrue(neighbors.contains(world.getLocation(o)));
+        int wd0_wolves = 0; 
+        for(Location neighbor : neighbors) {
+            if(world.getTile(neighbor) instanceof Wolf) {
+                wd0_wolves ++; 
             }
+        }
+
+        // anden flok
+        world.setCurrentLocation(world.getLocation(wds.get(1))); 
+        neighbors = world.getSurroundingTiles(); 
+
+        int wd1_wolves = 0; 
+        for(Location neighbor : neighbors) {
+            if(world.getTile(neighbor) instanceof Wolf) {
+                wd1_wolves ++; 
+            }
+        }
+
+        // ved ikke hvilken flok har 3 og hvilken har 4, da det hele stammer fra assorteret set: 
+        if(wd0_wolves == 3 && wd1_wolves == 4) {
+            assertEquals(3, wd0_wolves); 
+            assertEquals(4, wd1_wolves);             
+        } else if(wd1_wolves == 3 && wd0_wolves == 4) {
+            assertEquals(4, wd0_wolves); 
+            assertEquals(3, wd1_wolves); 
+            
+        } else {
+            System.out.println("wd0_wolves: " + wd0_wolves); 
+            System.out.println("wd1_wolves: " + wd1_wolves);             
+            fail(); 
         }
     }
 
@@ -605,7 +634,7 @@ grass 10-15 */
     public int countBushes(Set<Object> keys) {
         int bushes_counted = 0; 
         for(Object o : keys) {
-            if(o instanceof BerryBush) {
+            if(o instanceof Berry) {
                 bushes_counted ++; 
             }
         }

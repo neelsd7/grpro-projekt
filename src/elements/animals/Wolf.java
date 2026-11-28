@@ -2,9 +2,11 @@ package elements.animals;
  
 import java.awt.Color;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
- 
+import java.util.Set;
+
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
 import itumulator.world.World;
@@ -22,49 +24,30 @@ hinanden*/
  
  
 public class Wolf extends Hunter {
-    private int startEnergy = 60;
-    private int maxAge = 400;
- 
-    private int age;
-    private int energy;
- 
     public Wolf() {
-        age = 0;
-        energy = startEnergy;
+        Set<String> food = new HashSet<>(); 
+        food.add("grass"); food.add("berry"); food.add("rabbit"); food.add("wolf"); food.add("carcass"); 
+        super(400, 60, food); 
     }
  
     @Override
     public void act(World world) {
-        age++;
-        energy--;
- 
-        // K2-1b: ulven dør af sult eller alderdom
-        if (energy <= 0 || age >= maxAge) {
-            die(world);
-            return;
-        }
- 
+
         // K2-1c: står der en kanin ved siden af, spiser ulven den. Ellers går den videre
         if (!eatAnimals(world)) {
             hunt(world);
-            moveRandomly(world);
         }
     }
  
-    // K2-1b: ulven fjernes helt fra verden
-    private void die(World world) {
-        world.delete(this);
-    }
  
     // K2-1c: går et skridt mod en kanin den kan se (3 felter væk), ellers et tilfældigt sted hen
  
     @Override
     public DisplayInformation getInformation() {
-            DisplayInformation DI;
         if (age < 146) {
-            return DI = new DisplayInformation(Color.white, "wolf-small", false);
+            return new DisplayInformation(Color.white, "wolf-small", false);
         } else {
-            return DI = new DisplayInformation(Color.white, "wolf", false);
+            return new DisplayInformation(Color.white, "wolf", false);
         }
     }
 }

@@ -1,22 +1,16 @@
 package elements.animals; 
 
-import itumulator.simulator.Actor;
+import itumulator.world.World;
 
-import java.awt.Color;
-import java.util.Random;
 import java.util.Set;
-import java.util.List;
-import java.util.ArrayList;
 
-import itumulator.world.World; 
 import itumulator.world.Location;
 
 public class Hunter extends Animal {
     protected int energy;
-    protected int tick;
 
-    public void act(World world) {
-
+    public Hunter (int max_age, int start_energy, Set<String> food) {
+        super(150, 0, food);
     }
 
     public void hunt(World world) {
@@ -53,13 +47,11 @@ public class Hunter extends Animal {
         }  
     }
 
-    protected void moveRandomly (World world) {
-        Set<Location> neighbours = world.getEmptySurroundingTiles();
-        List<Location> list = new ArrayList<>(neighbours);
-        Random rnd = new Random();
-        int rnd_number = rnd.nextInt(list.size());
-        Location l = list.get(rnd_number);
-        world.move(this,l);
+    // brug kill metode for at få en carcass af korrekt størrelse på byttedyrets plads 
+    // smallCarcass skal kun være true for kaniner
+    protected void kill(Location prey_location, boolean smallCarcass) {
+        world.delete(world.getTile(prey_location)); 
+        world.setTile(prey_location, new Carcass(smallCarcass)); 
     }
 
     public boolean eatAnimals(World world) {

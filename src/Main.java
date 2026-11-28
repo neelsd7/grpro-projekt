@@ -4,7 +4,7 @@ import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Berry;
 import elements.vegetation.Grass;
 import setup.*; 
 import itumulator.executable.DisplayInformation;
@@ -78,14 +78,14 @@ public class Main {
         //Dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
         DisplayInformation bear = new Bear().getInformation();
-        DisplayInformation berries = new BerryBush().getInformation();
+        DisplayInformation berries = new Berry().getInformation();
         DisplayInformation wolf = new Wolf().getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
-        p.setDisplayInformation(BerryBush.class, berries);
+        p.setDisplayInformation(Berry.class, berries);
         p.setDisplayInformation(Wolf.class, wolf);
         p.setDisplayInformation(WolfDen.class, wolfden);
     }

@@ -76,15 +76,15 @@ public class ElementPlacer {
             pack.add(new Wolf()); 
         }
 
-        // 1. placer WolfDen -- tilfældigt men med en betingelse
+        // 1. placer WolfDen -- tilfældigt men med betingelser
         WolfDen wd = new WolfDen(pack); // skal være WolfDen(pack)
         r = new Random(); 
         Location l = new Location(r.nextInt(size), r.nextInt(size)); 
-
-        // der skal være nok tomme pladser rundt om hulen til alle ulve
         world.setCurrentLocation(l);
-        while(amount > world.getEmptySurroundingTiles().size() || !(world.isTileEmpty(l))) {
-            l = new Location(r.nextInt(size), r.nextInt(size)); 
+
+        // pladsen er optager || ikke nok frie pladser til alle ulve || anden flok for tæt på
+        while(!(world.isTileEmpty(l)) || amount > world.getEmptySurroundingTiles().size() || packNearby() ) {
+            l = new Location(r.nextInt(size), r.nextInt(size));  
             world.setCurrentLocation(l);
         }
         world.setTile(l, wd); 
@@ -94,5 +94,15 @@ public class ElementPlacer {
         for(Wolf wolf : pack) {
             world.setTile(neighbors.removeFirst(), wolf); 
         }
+    }
+
+    private boolean packNearby() {
+        // der må ikke være en ulveflok i nærheden (radius 2)
+        for(Location l : world.getSurroundingTiles(2)) {
+            if(world.getTile(l) instanceof Wolf) {
+                return true; 
+            }
+        }
+        return false; 
     }
 }
