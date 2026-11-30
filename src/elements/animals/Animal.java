@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import elements.Eatable;
 import elements.vegetation.Berry;
 import elements.vegetation.Grass;
 
@@ -33,8 +34,11 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected boolean eats_plants; 
     protected int reproduce_timer; 
 
-    public Animal(int max_age, int start_energy, Set<String> food) {
+    protected int nutrition; // hvor meget energi deres ådsel giver 
+
+    public Animal(int max_age, int start_energy, Set<String> food, int nutrition) {
         age = 0; eat_timer = 0; reproduce_timer = 0; 
+        this.nutrition = nutrition; 
         
         MAX_AGE = max_age; 
         energy = start_energy;  
@@ -50,6 +54,8 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         } else {
             eats_plants = false; 
         }
+
+        nutrition = 10; 
     }
 
     @Override
@@ -57,8 +63,8 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         this.world = world; 
         age++; eat_timer++; reproduce_timer ++; 
         
-        eat(); 
         energy(); 
+        eat(); 
         reproduce();  
 
         if(age > MAX_AGE || age % eat_timer == 0) {
@@ -69,11 +75,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
     protected void die() {
         world.delete(this); 
-        if(this instanceof Rabbit) { // skal have en lille carcass
-            world.setTile(world.getLocation(this), new Carcass(true)); 
-        } else {
-            world.setTile(world.getLocation(this), new Carcass(false)); 
-        }
+        world.setTile(world.getLocation(this), new Carcass(true, nutrition)); 
     }
 
     
@@ -109,12 +111,16 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     private void energy() {
         if (age > age_energy[1] && age % 6 == 0) {
-            moveRandomly();
+            move();
         } else if (age > age_energy[0] && age < age_energy[1] && age % 4 == 0){ 
-            moveRandomly();
+            move();
         } else if (age % 2 == 0) {
-            moveRandomly();     
+            move();     
         }
+    }
+
+    protected void move() {
+        moveRandomly(); 
     }
 
     private void moveRandomly () {
@@ -160,5 +166,9 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     
     public DisplayInformation getInformation() {
         return null; 
+    }
+
+    public int getNutrition() {
+        return nutrition; 
     }
 }

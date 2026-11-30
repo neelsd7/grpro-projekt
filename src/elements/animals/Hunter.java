@@ -9,8 +9,8 @@ import itumulator.world.Location;
 public class Hunter extends Animal {
     protected int energy;
 
-    public Hunter (int max_age, int start_energy, Set<String> food) {
-        super(150, 0, food);
+    public Hunter (int max_age, int start_energy, Set<String> food, int nutrition) {
+        super(150, 0, food, nutrition);
     }
 
     public void hunt(World world) {
@@ -49,7 +49,7 @@ public class Hunter extends Animal {
 
     // brug kill metode for at få en carcass af korrekt størrelse på byttedyrets plads 
     // smallCarcass skal kun være true for kaniner
-    protected void kill(Location prey_location, boolean smallCarcass) {
+    protected void kill(Location prey_location, boolean smallCarcass, int nutrition) {
         world.delete(world.getTile(prey_location)); 
         world.setTile(prey_location, new Carcass(smallCarcass)); 
     }

@@ -37,6 +37,14 @@ public class InputReader {
         }
     }
 
+    public int getSize() {
+        return size; 
+    }
+
+    public List<Input> getInput() {
+        return input; 
+    }
+
     // fortolker filen som en liste af Strings
     private ArrayList<String> fileToList(Scanner s){
         s.nextLine(); 
@@ -46,41 +54,50 @@ public class InputReader {
         }
         return list; 
     }
-
+    
+// carcass fungi 5-10
     // omdanner Strings til Input objekter
     private Input stringToInput(String s) {
-        Input input; 
         String[] data = s.split(" "); // data[0] = type, data[1] = antal
-        
-        if(data[1].contains("-")) { // lav ny interval Input
-            String[] data2 = data[1].split("-"); 
-            interval = new int[2]; 
-            interval[0] = Integer.valueOf(data2[0]); // min
-            interval[1] = Integer.valueOf(data2[1]); // max
-            input = new Input(data[0], interval[0], interval[1]); 
-        
-        // lav ny koordinat Input. [0]: bear [1]: 1 [2]: (3,5)
-        } else if(data.length > 2) { 
-            String[] data2 = data[2].split(","); 
-            String sx = data2[0].replace("(", "");
-            String sy = data2[1].replace(")", "");
-            int x = Integer.valueOf(sx); 
-            int y = Integer.valueOf(sy); 
-            input = new Input(data[0], x, y, true); 
-        
-        // lav ny alm. Input
-        } else { 
-            amount = Integer.valueOf(data[1]); 
-            input = new Input(data[0], amount); 
+        boolean hasFungi = containsX(data, ("fungi")); 
+
+        if(hasFungi) {
+            data = new String[] {data[0], data[2]}; 
         }
-        return input; 
+
+        if(containsX(data, "(")) { 
+            return newCoordinatesInput(data, hasFungi); 
+        } else if (containsX(data, ("-"))) {
+            return newIntervalInput(data, hasFungi);     
+        } else { 
+            return newBasicInput(data, hasFungi); 
+        }
     }
 
-    public int getSize() {
-        return size; 
+    /* input-opretter metoder */
+    private Input newBasicInput(String[] data, boolean hasFungi) {
+        return new Input(data[0], hasFungi, Integer.valueOf(data[1])); 
     }
 
-    public List<Input> getInput() {
-        return input; 
+    private Input newIntervalInput(String[] data, boolean hasFungi) {
+        String[] data2 = data[1].split("-"); 
+        return new Input(data[0], hasFungi, Integer.valueOf(data2[0]), Integer.valueOf(data2[1])); 
+    }
+
+    // data: [0]: bear    [1]: 1      [2]: (3,5)
+    private Input newCoordinatesInput(String[] data, boolean hasFungi) {
+        String[] data2 = data[2].split(","); 
+        String x = data2[0].replace("(", "");
+        String y = data2[1].replace(")", "");
+        return new Input(data[0], hasFungi, Integer.valueOf(x), Integer.valueOf(y), true); 
+    }
+
+    private boolean containsX(String[] data, String s) {
+        for(String d : data) {
+            if(d.contains(s)) {
+                return true; 
+            }
+        }
+        return false; 
     }
 }

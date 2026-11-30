@@ -2,6 +2,7 @@ package setup;
 
 import elements.*;
 import elements.animals.Bear;
+import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
@@ -17,19 +18,22 @@ public class Input {
     private boolean hasCoordinates; 
     private int[] coordinates;  
     private boolean isWolf; 
+    private boolean hasFungi; 
 
     // eksempel: grass 10
-    public Input(String type, int amount) {
+    public Input(String type, boolean hasFungi, int amount) {
         this.type = type.toLowerCase(); 
         this.amount = amount; 
+        this.hasFungi = hasFungi; 
 
         hasCoordinates = false; 
         typeIsWolf(); 
     }
 
     // eksempel: grass 10-15
-    public Input(String type, int min, int max) {
+    public Input(String type, boolean hasFungi, int min, int max) {
         this.type = type.toLowerCase(); 
+        this.hasFungi = hasFungi; 
 
         Random r = new Random(); 
         amount =  min + r.nextInt(max - min); 
@@ -39,8 +43,9 @@ public class Input {
     }
 
     // eksempel: Bear 1 (3,5)
-    public Input(String type, int x, int y, boolean hasCoordinates) {
+    public Input(String type, boolean hasFungi, int x, int y, boolean hasCoordinates) {
         this.type = type.toLowerCase(); 
+        this.hasFungi = hasFungi; 
         amount = 1; 
 
         if(hasCoordinates = false) {
@@ -76,7 +81,9 @@ public class Input {
                 return new Bear(); 
             case "berry": 
                 return new Berry(); 
-            default: 
+            case "carcass": 
+                return new Carcass(hasFungi, 0); 
+            default:
                 return null; 
         }
     }

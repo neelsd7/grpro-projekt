@@ -27,7 +27,7 @@ public class Wolf extends Hunter {
     public Wolf() {
         Set<String> food = new HashSet<>(); 
         food.add("grass"); food.add("berry"); food.add("rabbit"); food.add("wolf"); food.add("carcass"); 
-        super(400, 60, food); 
+        super(400, 60, food, 70); 
     }
  
     @Override

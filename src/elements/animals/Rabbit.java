@@ -34,7 +34,7 @@ public class Rabbit extends Animal {
 
     public Rabbit() {
         Set<String> food = new HashSet<>(); food.add("grass"); 
-        super(100, 0, food);
+        super(100, 0, food, 20);
     }
 
     @Override
