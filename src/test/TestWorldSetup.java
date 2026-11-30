@@ -1,5 +1,4 @@
 package test;
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
@@ -44,7 +43,7 @@ public class TestWorldSetup {
     */
     @Test
     public void test_basic_amounts() {
-        File file = new File("src/test/test-setup-static-amounts.txt"); 
+        File file = new File("src/test/input/test-setup-static-amounts.txt"); 
         World world = createWorldFromFile(file); 
         Map<Object, Location> map = world.getEntities(); 
 
@@ -89,7 +88,7 @@ public class TestWorldSetup {
 
     @RepeatedTest(30)
     public void test_intervals() {
-        File file = new File("src/test/test-setup-intervals.txt"); 
+        File file = new File("src/test/input/test-setup-intervals.txt"); 
         World world = createWorldFromFile(file); 
         Map<Object, Location> map = world.getEntities(); 
 
@@ -133,7 +132,7 @@ public class TestWorldSetup {
     */
     @RepeatedTest(10)
     public void test_wolves() {
-        File file = new File("src/test/test-setup-wolfpacks.txt"); 
+        File file = new File("src/test/input/test-setup-wolfpacks.txt"); 
         World world = createWorldFromFile(file); 
         Map<Object, Location> map = world.getEntities(); 
 
