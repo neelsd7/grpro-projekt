@@ -19,7 +19,7 @@ public class Plant implements Actor, Eatable, NonBlocking {
     public Plant(int grow_speed) {
         if(grow_speed == 0) {
             r = new Random(); 
-            GROW_SPEED = r.nextInt(15)+1; 
+            GROW_SPEED = r.nextInt(10)+5; 
         } else {
             GROW_SPEED = grow_speed; 
         }
