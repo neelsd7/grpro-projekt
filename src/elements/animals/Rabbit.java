@@ -40,6 +40,11 @@ public class Rabbit extends Animal {
     @Override
     public void act(World world) {
         super.act(world); 
+
+        if(!world.contains(this)) {
+            return; 
+        }
+
         if (burrow != null && burrow.isInside(this)) {
             wakeUp(world);
             return;
@@ -55,14 +60,7 @@ public class Rabbit extends Animal {
         }
 
     }
-
-    @Override
-    public void die() {
-        super.die(); 
-        world.setTile(world.getLocation(this), new Carcass(true)); 
-    }
     
-
     protected Object createBaby() {
         return new Rabbit(); 
     }

@@ -65,7 +65,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         age++; 
         eat_timer++; reproduce_timer ++; 
         
-        if(!is_sleeping) {
+        if(!is_sleeping && world.contains(this)) {
             energy(); 
             eat(); 
             reproduce();  
@@ -78,11 +78,15 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
     protected void die() {
+        Location l; 
+        try {
+            l = world.getLocation(this); 
+        } catch (IllegalArgumentException e) {
+            return; 
+        }
         world.delete(this); 
-        world.setTile(world.getLocation(this), new Carcass(true, nutrition)); 
+        world.setTile(l, new Carcass(true, nutrition)); 
     }
-
-    
 
     protected void eat() {
         if(eats_plants && eatPlant()) {
@@ -127,8 +131,13 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         moveRandomly(); 
     }
 
-    private void moveRandomly () {
-        world.move(this, getRandomEmptySurroundingTile());
+    private void moveRandomly () { 
+        try {
+            Location l = getRandomEmptySurroundingTile();
+            world.move(this, l);
+        } catch (IllegalArgumentException e) {
+            return; 
+        }
     }
 
     /* reproduce mangler at tage hensyn til det andet dyr: 
@@ -139,7 +148,12 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Location l = searchSurroundingTiles(this.getClass()); 
         if(l != null && age > 10 && age < 50 && reproduce_timer > 15) { // reproduce_timer ville være mere intuitiv som cooldown
             reproduce_timer = 0; 
-            world.setTile(getRandomEmptySurroundingTile(), createBaby());
+            try {
+                l = getRandomEmptySurroundingTile(); 
+                world.setTile(l, createBaby());
+            } catch (IllegalArgumentException e) {
+                return; 
+            }
         }
     }
 
@@ -153,15 +167,20 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected Location getRandomEmptySurroundingTile() {
         Random r = new Random();
         List<Location> list = new ArrayList<>(world.getEmptySurroundingTiles(world.getLocation(this)));
-        if(list.size() < 0) {
-            return null; 
+        if(list.size() == 0) {
+            throw new IllegalArgumentException("No empty tiles!"); 
         }
         return list.get(r.nextInt(list.size())); 
     }
 
     protected Location searchSurroundingTiles(Class<?> type){
-        Location currentLocation = world.getLocation(this);
-        Set<Location> surroundingTiles = world.getSurroundingTiles(currentLocation);
+        Location l = null; 
+        try {
+            l = world.getLocation(this);
+        } catch (IllegalArgumentException e) {
+            return null; 
+        }
+        Set<Location> surroundingTiles = world.getSurroundingTiles(l);
 
         for (Location tile : surroundingTiles) {
             if (world.getTile(tile) != null && world.getTile(tile).getClass().equals(type)) {

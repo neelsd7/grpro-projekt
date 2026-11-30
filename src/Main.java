@@ -1,5 +1,6 @@
 import elements.*;
 import elements.animals.Bear;
+import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
@@ -15,21 +16,6 @@ import java.awt.Color;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
-
-/*
-to do: 
-    skriv om relevante rabbit og burrow designvalg i dagbog 
-    animal skal blive superklasse til rabbit, wolf, bear
-
-    dynamisk display til alle andre elements end græs 
-
-    implementer krav til bear, wolf, berrybush
-    evt. lav interface Eatable til grass og berrybush 
-
-    lav tests til world setup
-
-    design tests til alle krav fra tema1 og tema2 (skitser assersions i word dokument først) 
-*/
 
 public class Main {
 
@@ -70,16 +56,17 @@ public class Main {
     }
 
     private static void displayInformationSetup(Program p) {
-        //Statiske displays
+        // statiske displays
         DisplayInformation burrow = new DisplayInformation(Color.black, "hole-small", true); 
         DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
         DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true); 
 
-        //Dynamiske displays 
+        // dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
         DisplayInformation bear = new Bear().getInformation();
         DisplayInformation berries = new Berry().getInformation();
         DisplayInformation wolf = new Wolf().getInformation();
+        DisplayInformation carcass = new Carcass().getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
@@ -88,5 +75,6 @@ public class Main {
         p.setDisplayInformation(Berry.class, berries);
         p.setDisplayInformation(Wolf.class, wolf);
         p.setDisplayInformation(WolfDen.class, wolfden);
+        p.setDisplayInformation(Carcass.class, carcass);
     }
 }

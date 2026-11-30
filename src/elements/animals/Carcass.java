@@ -3,10 +3,11 @@ import java.awt.Color;
 
 import elements.Eatable;
 import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
 
-public class Carcass implements Actor, Eatable {
+public class Carcass implements Actor, Eatable, DynamicDisplayInformationProvider {
     private boolean isSmall; 
     private boolean hasFungi; 
     private int mass; 
@@ -26,6 +27,10 @@ public class Carcass implements Actor, Eatable {
         START_MASS = nutrition; 
         mass = START_MASS; 
         isSmall(); 
+    }
+
+    public Carcass() {
+        START_MASS = 0; 
     }
 
     // denne konstruktør udgår
