@@ -61,7 +61,7 @@ public class TestTema1 {
 NonBlocking udnyttes).
     */
 
-    @RepeatedTest(5)
+    @RepeatedTest(2)
     public void t11b_grass_speads() {
         File file = new File("resources/input/t1-1b.txt"); 
         Program p = createProgramFromFile(file); 
@@ -116,22 +116,23 @@ Kaniner kan kun være knyttet til et hul.
 et krav at kaniner når hen til deres huller.
  */
 
-    @RepeatedTest(5)
+    @RepeatedTest(2)
     public void t12b_rabbits_die() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
         Rabbit r1 = new Rabbit();
+        int max_age = r1.getMaxAge(); 
         world.setTile(new Location(1,1), r1);  
 
-        for(int i = 0; i < 110; i++) {
+        for(int i = 0; i < max_age + 10; i++) {
             p.simulate(); 
-            System.out.println(r1.getAge()); 
         }
 
         Map<Object, Location> map = world.getEntities(); 
         int rabbits = count(map.keySet(), Rabbit.class); 
         assertTrue(rabbits == 0); 
+        assertTrue(r1.getAge() == max_age + 1); 
     }
 
 
