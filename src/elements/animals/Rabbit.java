@@ -39,7 +39,7 @@ public class Rabbit extends Animal {
 
     @Override
     public void act(World world) {
-
+        super.act(world); 
         if (burrow != null && burrow.isInside(this)) {
             wakeUp(world);
             return;
@@ -101,6 +101,7 @@ public class Rabbit extends Animal {
         if (world.isNight() && burrow != null) {
             // try catch - hvis hullets kapacitet er fuld
             burrow.enter(this);
+            is_sleeping = true; 
         }
     }
     
@@ -109,6 +110,7 @@ public class Rabbit extends Animal {
         if (burrow != null && burrow.isInside(this)) {
             if (world.isDay()) {
                 burrow.exit(this);
+                is_sleeping = false; 
             }
         }
     }

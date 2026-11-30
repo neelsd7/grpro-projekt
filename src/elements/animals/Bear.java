@@ -32,6 +32,7 @@ public class Bear extends Hunter  {
 
     @Override    
     public void act(World world) {
+        super.act(world); 
 //        if (energy <= 0 || age >= maxAge) { die()
 
         /*while (tick == 1) {

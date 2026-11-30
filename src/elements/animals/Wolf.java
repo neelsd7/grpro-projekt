@@ -32,6 +32,7 @@ public class Wolf extends Hunter {
  
     @Override
     public void act(World world) {
+        super.act(world); 
 
         // K2-1c: står der en kanin ved siden af, spiser ulven den. Ellers går den videre
         if (!eatAnimals(world)) {

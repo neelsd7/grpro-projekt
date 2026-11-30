@@ -23,6 +23,7 @@ import elements.vegetation.Grass;
 public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected World world; 
     protected Location habitat_location; 
+    protected boolean is_sleeping; 
 
     protected int age; 
     protected final int MAX_AGE; 
@@ -61,14 +62,17 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
-        age++; eat_timer++; reproduce_timer ++; 
+        age++; 
+        eat_timer++; reproduce_timer ++; 
         
-        energy(); 
-        eat(); 
-        reproduce();  
+        if(!is_sleeping) {
+            energy(); 
+            eat(); 
+            reproduce();  
 
-        if(age > MAX_AGE || age % eat_timer == 0) {
-            die();  
+            if(age > MAX_AGE || eat_timer != 0 && age % eat_timer == 0) {
+                die();  
+            }
         }
     }
 
@@ -91,12 +95,12 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     protected boolean eatPlant() {
         Location l; 
-        if(food.contains("grass")) {
+        if(food.contains("grass") && searchSurroundingTiles(Grass.class) != null) {
             l = searchSurroundingTiles(Grass.class); 
             world.move(this, l); 
             world.delete(world.getTile(l)); 
             return true; 
-        } else if(food.contains("berry")){
+        } else if(food.contains("berry") && searchSurroundingTiles(Berry.class) != null){
             l = searchSurroundingTiles(Berry.class); 
             // skal lige tænkes igennem ..... 
             return true; 
@@ -149,6 +153,9 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected Location getRandomEmptySurroundingTile() {
         Random r = new Random();
         List<Location> list = new ArrayList<>(world.getEmptySurroundingTiles(world.getLocation(this)));
+        if(list.size() < 0) {
+            return null; 
+        }
         return list.get(r.nextInt(list.size())); 
     }
 
@@ -157,7 +164,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Set<Location> surroundingTiles = world.getSurroundingTiles(currentLocation);
 
         for (Location tile : surroundingTiles) {
-            if (world.getTile(tile).getClass().equals(type)) {
+            if (world.getTile(tile) != null && world.getTile(tile).getClass().equals(type)) {
                 return tile; 
             }
         }
@@ -170,5 +177,14 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     public int getNutrition() {
         return nutrition; 
+    }
+
+    // til test
+    public int getMaxAge(){
+        return MAX_AGE; 
+    }
+
+    public int getAge(){
+        return age; 
     }
 }

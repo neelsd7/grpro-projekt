@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 
 import itumulator.executable.DisplayInformation;
@@ -78,19 +79,78 @@ NonBlocking udnyttes).
             p.simulate(); 
         }
         map = world.getEntities(); 
-        int new_grass_amount = countGrass(map.keySet()); 
+        int new_grass_amount = count(map.keySet(), Grass.class); 
         System.out.println(grass_amount + " " + new_grass_amount); 
         assertTrue(grass_amount < new_grass_amount); 
     }
 
-    public int countGrass(Set<Object> keys) {
-        int grass_counted = 0; 
+
+    @Test
+    public void t11c_rabbit_on_grass() {
+        File file = new File("resources/input/t1-1b.txt"); 
+        Program p = createProgramFromFile(file); 
+        World world = p.getWorld();       
+        Map<Object, Location> map = world.getEntities(); 
+
+        Rabbit rabbit = new Rabbit(); 
+        Grass grass = new Grass();
+
+        Random r = new Random(); 
+        int size = world.getSize(); 
+        Location l = new Location(r.nextInt(size), r.nextInt(size)); 
+        world.setTile(l, rabbit);
+        world.setTile(l, grass);
+    }
+
+    /*
+    Kaniner
+- K1-2a. Kaniner kan placeres på kortet når input filerne beskriver dette. Kaniner skal
+blot tilfældigt placeres.
+- k1-2b. Kaniner kan dø, hvilket resulterer I at de fjernes fra verdenen.
+- K1-2c. Kaniner lever af græs som de spiser i løbet af dagen, uden mad dør en kanin.
+- k1-2d. Kaniners alder bestemmer hvor meget energi de har.
+- K1-2e. Kaniner kan reproducere.
+- k1-2f. Kaniner kan grave huller, eller dele eksisterende huller med andre kaniner.
+Kaniner kan kun være knyttet til et hul.
+- K1-2g. Kaniner søger mod deres huller2 når det bliver aften, hvor de sover. Det er ikke
+et krav at kaniner når hen til deres huller.
+ */
+
+    @RepeatedTest(5)
+    public void t12b_rabbits_die() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Rabbit r1 = new Rabbit();
+        world.setTile(new Location(1,1), r1);  
+
+        for(int i = 0; i < 110; i++) {
+            p.simulate(); 
+            System.out.println(r1.getAge()); 
+        }
+
+        Map<Object, Location> map = world.getEntities(); 
+        int rabbits = count(map.keySet(), Rabbit.class); 
+        assertTrue(rabbits == 0); 
+    }
+
+
+
+    public int count(Set<Object> keys, Class<?> cl) {
+        int counted = 0; 
         for(Object o : keys) {
-            if(o instanceof Grass) {
-                grass_counted ++; 
+            if(o.getClass().equals(cl)) {
+                counted ++; 
             }
         }
-        return grass_counted; 
+        return counted; 
+    }
+
+
+    public Program createEmptyProgram() {
+        Program p = new Program(10, 800, 0);
+        displayInformationSetup(p); 
+        return p; 
     }
 
     public Program createProgramFromFile(File file) {
@@ -109,10 +169,7 @@ NonBlocking udnyttes).
         World world = p.getWorld();       
         new ElementPlacer(world, input); // <--- vigtig for testen
         
-        DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
-        p.setDisplayInformation(Grass.class, grass);
-
-        //displayInformationSetup(p); 
+        displayInformationSetup(p); 
 
         return p; 
     }
@@ -121,20 +178,13 @@ NonBlocking udnyttes).
         //Statiske displays
         DisplayInformation burrow = new DisplayInformation(Color.black, "hole-small", true); 
         DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
-        DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true); 
 
         //Dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
-        DisplayInformation bear = new Bear().getInformation();
-        DisplayInformation berries = new Berry().getInformation();
-        DisplayInformation wolf = new Wolf().getInformation();
-        
+
+
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Rabbit.class, rabbit);
-        p.setDisplayInformation(Bear.class, bear);
-        p.setDisplayInformation(Berry.class, berries);
-        p.setDisplayInformation(Wolf.class, wolf);
-        p.setDisplayInformation(WolfDen.class, wolfden);
     }
 }
