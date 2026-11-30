@@ -14,10 +14,7 @@ import java.util.Scanner;
 public class InputReader {
     private int size;
     private List<Input> input; 
-
     private List<String> fileInput;
-    private int[] interval; 
-    private int amount; 
     
     public InputReader(File file) throws FileNotFoundException {
         // åbner scanner til læsning af file
@@ -54,8 +51,7 @@ public class InputReader {
         }
         return list; 
     }
-    
-// carcass fungi 5-10
+
     // omdanner Strings til Input objekter
     private Input stringToInput(String s) {
         String[] data = s.split(" "); // data[0] = type, data[1] = antal
@@ -87,9 +83,8 @@ public class InputReader {
     // data: [0]: bear    [1]: 1      [2]: (3,5)
     private Input newCoordinatesInput(String[] data, boolean hasFungi) {
         String[] data2 = data[2].split(","); 
-        String x = data2[0].replace("(", "");
-        String y = data2[1].replace(")", "");
-        return new Input(data[0], hasFungi, Integer.valueOf(x), Integer.valueOf(y), true); 
+        int[] coordinates = {Integer.valueOf(data2[0].replace("(", "")), Integer.valueOf(data2[1].replace(")", ""))}; 
+        return new Input(data[0], hasFungi, coordinates); 
     }
 
     private boolean containsX(String[] data, String s) {

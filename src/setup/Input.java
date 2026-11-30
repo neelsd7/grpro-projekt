@@ -26,7 +26,6 @@ public class Input {
         this.amount = amount; 
         this.hasFungi = hasFungi; 
 
-        hasCoordinates = false; 
         typeIsWolf(); 
     }
 
@@ -37,25 +36,17 @@ public class Input {
 
         Random r = new Random(); 
         amount =  min + r.nextInt(max - min); 
-
-        hasCoordinates = false; 
+        
         typeIsWolf(); 
     }
 
     // eksempel: Bear 1 (3,5)
-    public Input(String type, boolean hasFungi, int x, int y, boolean hasCoordinates) {
+    public Input(String type, boolean hasFungi, int[] coordinates) {
         this.type = type.toLowerCase(); 
         this.hasFungi = hasFungi; 
         amount = 1; 
 
-        if(hasCoordinates = false) {
-            throw new IllegalArgumentException("Forkert brug af denne Input konstruktør."); 
-        }
-        coordinates = new int[2]; 
-        coordinates[0] = x; 
-        coordinates[1] = y; 
-        this.hasCoordinates = true; 
-
+        this.coordinates = coordinates; 
         typeIsWolf(); 
     }
 
@@ -109,7 +100,7 @@ public class Input {
     }
 
     public boolean hasCoordinates() { 
-        return hasCoordinates; 
+        return coordinates != null; 
     }
 
     public int[] getCoordinates() {

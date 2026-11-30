@@ -87,7 +87,7 @@ public class TestWorldSetup {
     burrow 1-4 
     */
 
-    @RepeatedTest(10)
+    @RepeatedTest(30)
     public void test_intervals() {
         File file = new File("src/test/test-setup-intervals.txt"); 
         World world = createWorldFromFile(file); 
