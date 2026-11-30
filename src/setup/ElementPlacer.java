@@ -12,14 +12,7 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-/*
-    ElementPlacer skal nok tage prioritere visse elementer: 
-        1. elementer med bestemte koordinater
-        2. pladskrævende elementer (ulve, da de skal have en den)
-        3. sæt til sidst de tilfældige elementer
 
-    brug public boolean randomPlacement() fra Input
-*/
 
 public class ElementPlacer {
     private World world; 
@@ -29,6 +22,8 @@ public class ElementPlacer {
     public ElementPlacer (World world, List<Input> elements) {
         this.world = world; 
         size = world.getSize(); 
+
+        elements = priority(elements); 
 
         // placerer alle elementerne beskrevet i input-filen i verden 
         for(Input element : elements) {
@@ -40,6 +35,42 @@ public class ElementPlacer {
                 placeRandomly(element); 
             }
         }
+    }
+
+    /*
+    ElementPlacer skal tage prioritere visse elementer for at undgå IllegalArgumentException fra World: 
+        1. elementer med bestemte koordinater
+        2. pladskrævende elementer (ulve, da de skal have en den)
+        3. sæt til sidst de tilfældige elementer
+
+    brug public boolean randomPlacement() fra Input
+    */
+    private List<Input> priority(List<Input> elements) {
+        List<Input> p1 = new ArrayList<>(); 
+        List<Input> p2 = new ArrayList<>(); 
+        List<Input> p3 = new ArrayList<>(); 
+
+        for(Input element : elements) {
+            if(element.hasCoordinates()) {
+                p1.add(element); 
+            } else if (element.isWolf()) {
+                p2.add(element); 
+            } else {
+                p3.add(element); 
+            }
+        }
+
+        elements = new ArrayList<>(); 
+        for(Input p : p1) {
+            elements.add(p); 
+        }
+        for(Input p : p2) {
+            elements.add(p); 
+        }
+        for(Input p : p3) {
+            elements.add(p); 
+        }
+        return elements; 
     }
 
     // placerer en række elementer på tilfældige pladser 
