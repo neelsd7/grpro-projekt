@@ -54,59 +54,39 @@ kaniner. Huller bliver tilfældigt placeret når de indgår i en input fil.
 */
 public class TestTema1 {
 
-    /*
-    
-- K1-1b. Græs kan sprede sig.
-- k1-1c. Dyr kan stå på græs uden der sker noget med græsset (Her kan interfacet
-NonBlocking udnyttes).
-    */
-
     @RepeatedTest(2)
-    public void t11b_grass_speads() {
+    public void k11b_grass_speads() {
         File file = new File("resources/input/t1-1b.txt"); 
         Program p = createProgramFromFile(file); 
         World world = p.getWorld();       
-        Map<Object, Location> map = world.getEntities(); 
 
-        int grass_amount = 0; 
-        for(Object o : map.keySet()) {
-            if(o instanceof Grass) {
-                grass_amount++; 
-            }
-        }
-        
+        int grass_amount = 1;         
         for(int i = 0; i < 20; i++) {
             p.simulate(); 
         }
-        map = world.getEntities(); 
+
+        Map<Object, Location> map = world.getEntities(); 
         int new_grass_amount = count(map.keySet(), Grass.class); 
-        System.out.println(grass_amount + " " + new_grass_amount); 
         assertTrue(grass_amount < new_grass_amount); 
     }
 
-
     @Test
-    public void t11c_rabbit_on_grass() {
-        File file = new File("resources/input/t1-1b.txt"); 
-        Program p = createProgramFromFile(file); 
+    public void k11c_rabbit_on_grass() {
+        Program p = createEmptyProgram(); 
         World world = p.getWorld();       
-        Map<Object, Location> map = world.getEntities(); 
 
         Rabbit rabbit = new Rabbit(); 
         Grass grass = new Grass();
 
         Random r = new Random(); 
         int size = world.getSize(); 
+
         Location l = new Location(r.nextInt(size), r.nextInt(size)); 
         world.setTile(l, rabbit);
         world.setTile(l, grass);
     }
 
     /*
-    Kaniner
-- K1-2a. Kaniner kan placeres på kortet når input filerne beskriver dette. Kaniner skal
-blot tilfældigt placeres.
-- k1-2b. Kaniner kan dø, hvilket resulterer I at de fjernes fra verdenen.
 - K1-2c. Kaniner lever af græs som de spiser i løbet af dagen, uden mad dør en kanin.
 - k1-2d. Kaniners alder bestemmer hvor meget energi de har.
 - K1-2e. Kaniner kan reproducere.
@@ -117,7 +97,7 @@ et krav at kaniner når hen til deres huller.
  */
 
     @RepeatedTest(2)
-    public void t12b_rabbits_die() {
+    public void k12b_rabbits_die() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
@@ -135,8 +115,33 @@ et krav at kaniner når hen til deres huller.
         assertTrue(r1.getAge() == max_age + 1); 
     }
 
+    @Test
+    public void k12c_rabbit_eats_grass() {
+        Program p = createEmptyProgram(); 
+        World world = p.getWorld();       
+
+        Rabbit rabbit = new Rabbit(); 
+        Grass grass = new Grass();
+        Grass grass1 = new Grass();
+
+        Random r = new Random(); 
+        int size = world.getSize(); 
+
+        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1)); 
+        world.setTile(l, rabbit);
+        world.setTile(l, grass);
+        world.setTile(new Location(l.getX()+1, l.getY()), grass1);
+
+        for(int i = 0; i < 30; i++) {
+            p.simulate(); 
+        }
+
+        assertFalse(world.contains(grass)); 
+        assertFalse(world.contains(grass1)); 
+    }
 
 
+    /* hjælpemetoder */
     public int count(Set<Object> keys, Class<?> cl) {
         int counted = 0; 
         for(Object o : keys) {
@@ -146,7 +151,6 @@ et krav at kaniner når hen til deres huller.
         }
         return counted; 
     }
-
 
     public Program createEmptyProgram() {
         Program p = new Program(10, 800, 0);

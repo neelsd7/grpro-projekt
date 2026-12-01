@@ -34,12 +34,13 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected int eat_timer; 
     protected boolean eats_plants; 
     protected int reproduce_timer; 
+    protected int radius; 
 
-    protected int nutrition; // hvor meget energi deres ådsel giver 
-
-    public Animal(int max_age, int start_energy, Set<String> food, int nutrition) {
-        age = 0; eat_timer = 0; reproduce_timer = 0; 
-        this.nutrition = nutrition; 
+    public Animal(int max_age, int start_energy, Set<String> food, int eat_timer, int reproduce_timer) {
+        age = 0; 
+        this.eat_timer = eat_timer; 
+        this.reproduce_timer = reproduce_timer; 
+        radius = 2; 
         
         MAX_AGE = max_age; 
         energy = start_energy;  
@@ -55,22 +56,20 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         } else {
             eats_plants = false; 
         }
-
-        nutrition = 10; 
     }
 
     @Override
     public void act(World world) {
         this.world = world; 
         age++; 
-        eat_timer++; reproduce_timer ++; 
         
         if(!is_sleeping && world.contains(this)) {
+            Object o = foodWithinRadius(radius); 
             energy(); 
             eat(); 
             reproduce();  
 
-            if(age > MAX_AGE || eat_timer != 0 && age % eat_timer == 0) {
+            if(age > MAX_AGE || energy == 0) {
                 die();  
             }
         }
@@ -90,22 +89,33 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     protected void eat() {
         if(eats_plants && eatPlant()) {
-            eat_timer = 0; 
+            energy++; 
         } else {
             hunt(); 
-            eat_timer = 0; 
+            // husk at hunt skal give dyret energi
         }
     }
 
     protected boolean eatPlant() {
-        Location l; 
-        if(food.contains("grass") && searchSurroundingTiles(Grass.class) != null) {
-            l = searchSurroundingTiles(Grass.class); 
-            world.move(this, l); 
-            world.delete(world.getTile(l)); 
+        Object o; 
+        try {
+            o = world.getNonBlocking(world.getLocation(this)); 
+            if(food.contains("grass") && o instanceof Grass || food.contains("berry") && o instanceof Berry) {
+                world.delete(o); 
+                return true; 
+            }
+        } catch (Exception e) {
+            o = null; 
+        }
+
+        Location g = searchSurroundingTiles(Grass.class); 
+        Location b = searchSurroundingTiles(Berry.class); 
+
+        if(food.contains("grass") && g != null) {
+            world.move(this, g); 
+            world.delete(world.getTile(g)); ///
             return true; 
-        } else if(food.contains("berry") && searchSurroundingTiles(Berry.class) != null){
-            l = searchSurroundingTiles(Berry.class); 
+        } else if(food.contains("berry") && b != null){
             // skal lige tænkes igennem ..... 
             return true; 
         } else {
@@ -125,6 +135,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         } else if (age % 2 == 0) {
             move();     
         }
+        energy--; 
     }
 
     protected void move() {
@@ -195,7 +206,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     public int getNutrition() {
-        return nutrition; 
+        return energy; 
     }
 
     // til test

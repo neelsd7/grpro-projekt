@@ -10,7 +10,7 @@ public class Hunter extends Animal {
     protected int energy;
 
     public Hunter (int max_age, int start_energy, Set<String> food, int nutrition) {
-        super(150, 0, food, nutrition);
+        super(150, 0, food, 15, 15);
     }
 
     public void hunt(World world) {
