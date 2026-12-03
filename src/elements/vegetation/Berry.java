@@ -6,6 +6,8 @@ import itumulator.world.World;
 
 import java.awt.Color;
 
+import elements.animals.Bear;
+
 
 public class Berry extends Plant implements DynamicDisplayInformationProvider {
     private boolean has_berries;
@@ -19,7 +21,8 @@ public class Berry extends Plant implements DynamicDisplayInformationProvider {
 
     @Override
     public void act(World world) {
-        super.act(world); 
+        super.act(world);
+        BearAteThePlant(); 
         grow_cooldown--; 
     }
 
@@ -36,6 +39,16 @@ public class Berry extends Plant implements DynamicDisplayInformationProvider {
             grow_cooldown = GROW_SPEED; 
             has_berries = true; 
         }
+    }
+
+    protected void BearAteThePlant() {
+        if (world.getTile(world.getLocation(this)) instanceof Bear) {
+            has_berries = false;
+        }
+    }
+
+    public boolean has_Berries() {
+        return has_berries;
     }
 
     @Override

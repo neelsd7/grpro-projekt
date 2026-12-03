@@ -22,9 +22,9 @@ public class Hunter extends Animal {
                 int x = Integer.compare(l.getX(), here.getX());
                 int y = Integer.compare(l.getY(), here.getY());
                 Location next = new Location(here.getX() + x, here.getY() + y);
- 
                 if (world.isTileEmpty(next)) {
                     world.move(this, next);
+                    
                     return;
                 }
             }
@@ -60,6 +60,7 @@ public class Hunter extends Animal {
         for (Location l : world.getSurroundingTiles(here)) {
             if (world.getTile(l) instanceof Rabbit) {
                 world.delete(world.getTile(l));
+                energy = energy + 15;
                 return true;
                 }
             }
@@ -69,6 +70,7 @@ public class Hunter extends Animal {
             for (Location l : world.getSurroundingTiles(here)) {
             if (world.getTile(l) instanceof Wolf) {
                 world.delete(world.getTile(l));
+                energy = energy + 30;
                 return true;
                 }
             }

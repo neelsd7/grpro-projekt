@@ -1,0 +1,147 @@
+package test;
+import java.awt.Color;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.Program;
+import itumulator.world.Location;
+import itumulator.world.World;
+import setup.ElementPlacer;
+import setup.Input;
+import setup.InputReader;
+
+
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.*;
+
+import elements.animals.Bear;
+import elements.animals.Carcass;
+import elements.animals.Rabbit;
+import elements.animals.Wolf;
+import elements.habitats.Burrow;
+import elements.habitats.WolfDen;
+import elements.vegetation.Berry;
+import elements.vegetation.Grass;
+
+/*
+----------------Ulve----------------
+- K2-1a. Ulve kan placeres på kortet når input filerne beskriver dette.
+- K2-1b. Ulve kan dø, hvilket resulterer I at de fjernes fra verdenen.
+- K2-1c. Ulve jager andre dyr og spiser dem for at opnå energi.
+- K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken. Når inputfilen
+beskriver (på en enkelt linje) at der skal placeres flere ulve, bør disse automatisk være
+i samme flok.
+- K2-3a. Ulve og deres flok, tilhører en ulvehule, det er også her de formerer sig. Ulve
+’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
+hinanden.
+
+----------------Bjørne----------------
+- K2-4a. Bjørne kan placeres på kortet når input filerne beskriver dette.
+- K2-4b. Bjørne jager3
+ligesom ulve, og spiser også alt.
+- K2-5a. Bjørnen er meget territoriel, og har som udgangspunkt ikke et bestemt sted den
+’bor’. Den knytter sig derimod til et bestemt område og bevæger sig sjældent ud herfra.
+Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
+- K2-6a. Dertil spiser bjørne også bær fra buske (såsom blåbær og hindbær) når de gror
+i området. Bær er en god ekstra form for næring for bjørnen (om end det ikke giver
+samme mængde energi som når de spiser kød), men som det er med buske går der tid
+før bær gror tilbage. */
+
+
+public class TestTema2 {
+
+    // --------------- Stadig i gang med at forstå det, blot indsat så jeg kunne pushe ---------------
+
+    @Test 
+    public void BearsAreTerritorial() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear = new Bear();
+
+        Random r = new Random();
+        int size = world.getSize();
+
+        Location l = new Location(1,1);
+        world.setTile(l, bear);
+
+        
+
+        for (int i = 0; i < 50; i++) {
+            p.simulate();
+        }
+        
+        assertTrue(world.contains(bear));
+
+        
+
+    }
+
+    /* hjælpemetoder */
+    public int count(Set<Object> keys, Class<?> cl) {
+        int counted = 0; 
+        for(Object o : keys) {
+            if(o.getClass().equals(cl)) {
+                counted ++; 
+            }
+        }
+        return counted; 
+    }
+
+    public Program createEmptyProgram() {
+        Program p = new Program(10, 800, 0);
+        displayInformationSetup(p); 
+        return p; 
+    }
+
+    public Program createProgramFromFile(File file) {
+        int size; int display_size = 800; int delay = 0; 
+        List<Input> input; InputReader ir; 
+        try {
+            ir = new InputReader(file); 
+            size = ir.getSize(); 
+            input = ir.getInput(); 
+        } catch (FileNotFoundException e) {
+            size = 0; input = null; 
+            System.out.println("Fejl i file i Main.java. Lukker program. " + e.getMessage()); 
+            System.exit(0); 
+        }
+        Program p = new Program(size, display_size, delay);
+        World world = p.getWorld();       
+        new ElementPlacer(world, input); // <--- vigtig for testen
+        
+        displayInformationSetup(p); 
+
+        return p; 
+    }
+
+    private static void displayInformationSetup(Program p) {
+        // statiske displays
+        DisplayInformation burrow = new DisplayInformation(Color.black, "hole-small", true); 
+        DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
+        DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true); 
+
+        // dynamiske displays 
+        DisplayInformation rabbit = new Rabbit().getInformation();
+        DisplayInformation bear = new Bear().getInformation();
+        DisplayInformation berries = new Berry().getInformation();
+        DisplayInformation wolf = new Wolf().getInformation();
+        DisplayInformation carcass = new Carcass().getInformation();
+        
+        p.setDisplayInformation(Burrow.class, burrow);
+        p.setDisplayInformation(Grass.class, grass);
+        p.setDisplayInformation(Rabbit.class, rabbit);
+        p.setDisplayInformation(Bear.class, bear);
+        p.setDisplayInformation(Berry.class, berries);
+        p.setDisplayInformation(Wolf.class, wolf);
+        p.setDisplayInformation(WolfDen.class, wolfden);
+        p.setDisplayInformation(Carcass.class, carcass);
+    }
+    
+}

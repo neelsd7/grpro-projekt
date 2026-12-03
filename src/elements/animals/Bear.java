@@ -23,28 +23,33 @@ Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
 */
  
 public class Bear extends Hunter  {
+    Location Loc;
 
     public Bear() {
         Set<String> food = new HashSet<>(); 
         food.add("grass"); food.add("berry"); food.add("rabbit"); food.add("wolf"); food.add("carcass"); 
-        super(400, 60, food, 100); 
+        super(400, 60, food, 100);
     }
 
     @Override    
     public void act(World world) {
-        super.act(world); 
-//        if (energy <= 0 || age >= maxAge) { die()
+        super.act(world);
 
-        /*while (tick == 1) {
-            Loc = world.getLocation(this);
+        /*if (energy <= 0 || age >= MAX_AGE) { 
+            die();
+        }*/
+
+        while (age == 1) {
+            //Loc = world.getLocation(this);  ---- Skaber problemer ----
             break;
         }
 
+        System.out.println(age);
+
         if (!eatAnimals(world)) {
             hunt(world);
-            Territory(world);
-            //Energy(world);
-        }*/
+            //moveWithinTerritory(world); ---- Skaber problemer ----
+        }
     }
 
     //Hvis bjørne spiser græs får de 5 energy & hvis de spiser bær, så får de 15 energy
@@ -71,8 +76,8 @@ public class Bear extends Hunter  {
             } else return false;
     }
 
-    private void Territory(World world) {
-        Set<Location> locations = world.getSurroundingTiles(world.getLocation(this), 2);
+    private void moveWithinTerritory(World world) {
+        Set<Location> locations = world.getSurroundingTiles(Loc, 1);
         List<Location> list = new ArrayList<>(locations);
         Random r = new Random();
         int rnd_number = r.nextInt(list.size());

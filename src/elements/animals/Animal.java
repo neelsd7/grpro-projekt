@@ -64,7 +64,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         age++; 
         
         if(!is_sleeping && world.contains(this)) {
-            Object o = foodWithinRadius(radius); 
+           // Object o = foodWithinRadius(radius); 
             energy(); 
             eat(); 
             reproduce();  
@@ -84,7 +84,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             return; 
         }
         world.delete(this); 
-        world.setTile(l, new Carcass(true, nutrition)); 
+        //world.setTile(l, new Carcass(true, nutrition)); 
     }
 
     protected void eat() {
@@ -92,13 +92,12 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             energy++; 
         } else {
             hunt(); 
-            // husk at hunt skal give dyret energi
         }
     }
 
     protected boolean eatPlant() {
         Object o; 
-        try {
+        /*try {
             o = world.getNonBlocking(world.getLocation(this)); 
             if(food.contains("grass") && o instanceof Grass || food.contains("berry") && o instanceof Berry) {
                 world.delete(o); 
@@ -106,17 +105,26 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             }
         } catch (Exception e) {
             o = null; 
-        }
+        }*/
 
         Location g = searchSurroundingTiles(Grass.class); 
         Location b = searchSurroundingTiles(Berry.class); 
 
+        o = world.getNonBlocking(world.getLocation(this)); 
+
         if(food.contains("grass") && g != null) {
-            world.move(this, g); 
-            world.delete(world.getTile(g)); ///
+            world.move(this, g);
+            if (o instanceof Grass) {
+                world.delete(world.getNonBlocking(world.getLocation(this)));
+                energy = energy + 3;
+            }
+        
             return true; 
         } else if(food.contains("berry") && b != null){
-            // skal lige tænkes igennem ..... 
+            //Hvis busken har bær
+            //Move til busken
+            //energy = energy + 15 ----- samme mængde energy som hvis bjørnen spiser en kanin -----
+            //Dette if-statement skal nok rykkes øverst, ellers vil grass altid få første-prioritet
             return true; 
         } else {
             return false; 
