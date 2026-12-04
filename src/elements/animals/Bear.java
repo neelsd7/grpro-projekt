@@ -8,12 +8,12 @@ import java.util.Set;
 import java.util.Random;
 
 import elements.habitats.Burrow;
-import elements.vegetation.Berry;
+import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.World;
 import itumulator.world.Location;
- 
+
 /*
 K2-4a. Bjørne kan placeres på kortet når input filerne beskriver dette.
 K2-4b. Bjørne jager3 ligesom ulve, og spiser også alt.
@@ -23,61 +23,31 @@ Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
 */
  
 public class Bear extends Hunter  {
-    Location Loc;
+    Location start_location;
+
+    public Bear(int x, int y) {
+        List<Object> food = new ArrayList<>(); 
+        food.add("carcass"); food.add("rabbit"); food.add("berry"); food.add("grass"); food.add("wolf"); // evt. honning
+        
+        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 30);
+
+        start_location = new Location(x,y); 
+    }
 
     public Bear() {
-        List<String> food = new ArrayList<>(); 
+        List<Object> food = new ArrayList<>(); 
         food.add("carcass"); food.add("rabbit"); food.add("berry"); food.add("grass"); food.add("wolf"); // evt. honning
-        super(400, 60, food, 100);
+        
+        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 30);
     }
 
-    @Override    
-    public void act(World world) {
-        super.act(world);
-
-        /*if (energy <= 0 || age >= MAX_AGE) { 
-            die();
-        }*/
-
-        while (age == 1) {
-            //Loc = world.getLocation(this);  ---- Skaber problemer ----
-            break;
-        }
-
-        System.out.println(age);
-
-        if (!eatAnimals(world)) {
-            hunt(world);
-            //moveWithinTerritory(world); ---- Skaber problemer ----
-        }
+    public void setLocation(int x, int y) {
+        start_location = new Location(x,y); 
     }
 
-    //Hvis bjørne spiser græs får de 5 energy & hvis de spiser bær, så får de 15 energy
-    protected void eat(World world) {
-        Location currenLocation = world.getLocation(this);
-        Object object = world.getNonBlocking(currenLocation);
-        if (isTileEatable(world) && world.getNonBlocking(currenLocation) instanceof Grass) {
-                world.delete(object);
-                energy = energy + 5;
-            } else if (isTileEatable(world)) {
-                world.delete(object);
-                energy = energy + 15;
-            }
 
-        }
-
-
-    //Vurderer hvorvidt bjørnen står på vegetation der kan spises
-    private boolean isTileEatable(World world) {
-        Location currentLocation = world.getLocation(this);
-        Set<Location> surroundingTiles = world.getSurroundingTiles(currentLocation);
-            if((world.getNonBlocking(currentLocation) instanceof Grass || world.getNonBlocking(currentLocation) instanceof Berry) && !(world.getNonBlocking(currentLocation) instanceof Burrow )){ 
-                return true;
-            } else return false;
-    }
-
-    private void moveWithinTerritory(World world) {
-        Set<Location> locations = world.getSurroundingTiles(Loc, 1);
+    private void moveWithinTerritory() {
+        Set<Location> locations = world.getSurroundingTiles(start_location, 1);
         List<Location> list = new ArrayList<>(locations);
         Random r = new Random();
         int rnd_number = r.nextInt(list.size());
@@ -89,7 +59,7 @@ public class Bear extends Hunter  {
     // K2-4a: hvordan bjørnen vises på kortet
     @Override
     public DisplayInformation getInformation() {
-        if (age < 292) {
+        if (age < MAX_AGE/5) {
             return new DisplayInformation(Color.white, "bear-small", false);
         } else {
             return new DisplayInformation(Color.white, "bear", false);

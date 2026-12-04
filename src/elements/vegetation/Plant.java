@@ -1,6 +1,5 @@
 package elements.vegetation;
 
-import elements.Eatable; 
 
 import java.util.Random;
 
@@ -9,12 +8,10 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Plant implements Actor, Eatable, NonBlocking {
+public class Plant implements Actor, NonBlocking {
     protected World world; 
     protected final int GROW_SPEED; 
     protected Random r; 
-
-    int nutrition; 
 
     public Plant(int grow_speed) {
         if(grow_speed == 0) {
@@ -28,7 +25,6 @@ public class Plant implements Actor, Eatable, NonBlocking {
     @Override
     public void act(World world) {
         this.world = world; 
-
         if(world.isDay() && world.getCurrentTime() % GROW_SPEED == 0) {
             grow(); 
         }
@@ -40,13 +36,5 @@ public class Plant implements Actor, Eatable, NonBlocking {
                 world.setTile(neighbor, new Grass()); 
             }
         }
-    }
-
-    public void eatPlant() {
-    }
-
-    @Override
-    public int getNutrition() {
-        return nutrition; 
     }
 }

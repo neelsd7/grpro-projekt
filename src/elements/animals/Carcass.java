@@ -17,7 +17,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         this.hasFungi = hasFungi; 
 
         if(mass == 0) {
-            mass = 40; // default (til ådsler fra inputfiler)
+            this.mass = 40; // default (til ådsler fra inputfiler)
         } else {
             this.mass = mass; 
         }
@@ -56,7 +56,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         Location l = world.getLocation(this); 
         world.delete(this); 
         if(hasFungi) {
-            world.delete(world.getNonBlocking(l));
+            world.delete(world.getTile(l));
             world.setTile(l, new Fungi()); 
         }
     }

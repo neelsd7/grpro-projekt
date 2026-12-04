@@ -23,13 +23,7 @@ public class WolfDen extends Habitat{
             wolf.setHabitat(this); 
         }
     }
-   /*public WolfPack(World world ) {
-        this(new WolfDen());
-        world.setTile();
-    }
-
-   */
-   
+    
     public Wolf getLeader() {
         return leader;
     }

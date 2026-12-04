@@ -14,14 +14,15 @@ public class Hunter extends Animal {
 
     // protected Map<Object, Integer> prey_health;
 
-    public Hunter (int max_age, int start_energy, List<String> food, int attack_damage) {
-        super(150, 0, food, 15, 15);
+    public Hunter (boolean input, int max_age, int[] energy_levels, List<Object> food, int radius, int reproduce_timer, int attack_damage) {
+        super(false, max_age, new int[] {50, 70}, food, 2, 15);
+        
+        this.attack_damage = attack_damage; 
+        
+        // skal lige gennemtænkes
         prey = new ArrayList<>(); 
         prey.add(new Rabbit()); 
 
-        // skal lige gennemtænkes
-        prey.add(new Wolf()); 
-        prey.add(new Bear()); 
     }
 
     protected void eat() {

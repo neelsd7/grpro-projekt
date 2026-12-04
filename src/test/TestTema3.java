@@ -26,7 +26,7 @@ import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.Berry;
+import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 
 /*
@@ -126,8 +126,8 @@ public class TestTema3 {
 
         // dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
-        DisplayInformation bear = new Bear().getInformation();
-        DisplayInformation berries = new Berry().getInformation();
+        DisplayInformation bear = new Bear(1,1).getInformation();
+        DisplayInformation berries = new BerryBush().getInformation();
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         
@@ -135,7 +135,7 @@ public class TestTema3 {
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
-        p.setDisplayInformation(Berry.class, berries);
+        p.setDisplayInformation(BerryBush.class, berries);
         p.setDisplayInformation(Wolf.class, wolf);
         p.setDisplayInformation(WolfDen.class, wolfden);
         p.setDisplayInformation(Carcass.class, carcass);

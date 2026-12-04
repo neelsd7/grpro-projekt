@@ -2,21 +2,15 @@ package elements.animals;
 
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import elements.habitats.Burrow;
 import elements.vegetation.Grass;
 
-import java.util.Random;
-
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
-import itumulator.simulator.Actor;
 import itumulator.world.World; 
 import itumulator.world.Location;
-import itumulator.world.NonBlocking;
 
 /*
     - k1-2b. Kaniner kan dø, hvilket resulterer I at de fjernes fra verdenen.
@@ -33,93 +27,77 @@ public class Rabbit extends Animal {
     private Burrow burrow;
 
     public Rabbit() {
-        Set<String> food = new HashSet<>(); food.add("grass"); 
-        super(100, 50, food, 10, 15);
+        List<Object> food = new ArrayList<>(); food.add(new Grass());         
+        super(false, 100, new int[] {30, 50}, food, 3, 15);
+    }
+
+    public Rabbit(boolean input) {
+        List<Object> food = new ArrayList<>(); food.add(new Grass());         
+        super(true, 100, new int[] {30, 50}, food, 3, 15);
     }
 
     @Override
     public void act(World world) {
         super.act(world); 
 
-        if(!world.contains(this)) {
-            return; 
-        }
-
-        if (burrow != null && burrow.isInside(this)) {
-            wakeUp(world);
-            return;
-        }
-        // søger mod sit hul eller graver et hul når det bliver nat
-        if(world.isNight()) {
-            if(burrow != null) {
-                sleep(world); 
-            } else { 
-                dig(world); 
-                sleep(world); 
-            }
-        }
+        if(!world.contains(this)) return; // hvis den døde til sidst i super.act() 
+        if(world.isNight()) sleep(); 
+        if (world.isDay() && burrow != null && burrow.isInside(this)) wakeUp();
 
     }
-    
-    protected Object createBaby() {
-        return new Rabbit(); 
+
+    protected String findObjective() { 
+        if(world.isNight()) return "sleep"; 
+        if(is_sleeping && world.isDay()) return "wake_up"; 
+        return super.findObjective(); 
     }
 
-    //Kaninernes grave-funktion
-    private void dig(World world) {
-        Location rabbitLocation = world.getLocation(this);
-        Burrow newBurrow = new Burrow(world);
-        if (!world.containsNonBlocking(rabbitLocation)) {
-            burrow = newBurrow;
-            world.setTile(rabbitLocation, burrow);
-            return;
-        }
- 
-       /* for (Location neighbor : world.getSurroundingTiles(rabbitLocation)) {
-            if (!world.containsNonBlocking(neighbor)) {
-                burrow = newBurrow;
-                world.setTile(neighbor, burrow);
-                return;
-            }
-        }*/
-        burrow = null;
-    }
-
-    //Tjekker om en tile er græs - bruges til eat()-funktion
-    private boolean isTileGrass(World world) {
-        Location currenLocation = world.getLocation(this);
-        Set<Location> surroundingTiles = world.getSurroundingTiles(currenLocation);
-            if(world.getNonBlocking(currenLocation) instanceof Grass && !(world.getNonBlocking(currenLocation) instanceof Burrow)){ 
-                return true;
-            } else return false;
-    }
-
-    //Kaninen lægger sig til at sove vha. Burrow-klassens enter()-funktion
-    private void sleep(World world) {
-        if (world.isNight() && burrow != null) {
-            // try catch - hvis hullets kapacitet er fuld
+    // Kaninen lægger sig til at sove vha. Burrow-klassens enter()-funktion
+    @Override
+    protected void sleep() {
+        if (burrow != null && moveToX(burrow)) {
             burrow.enter(this);
-            is_sleeping = true; 
+            is_in_habitat = true; 
+        } else {
+            dig(); 
+            sleep(); 
+        }
+    }
+
+    // graver et kaninhul --- eller find en med kapacitet? 
+    private void dig() {
+        Location l = world.getLocation(this);
+        burrow = new Burrow(world);
+
+        if (!world.containsNonBlocking(l)) {
+            world.setTile(l, burrow);
+        } else {
+            for(Location l0 : world.getEmptySurroundingTiles(l)) {
+                if(world.containsNonBlocking(l0)) {
+                    world.setTile(l0, burrow);
+                    return; 
+                }
+            }
+            burrow = null; 
         }
     }
     
     //Kaninen våger vha. Burrow-klassens exit()-funktion
-    private void wakeUp(World world) {
-        if (burrow != null && burrow.isInside(this)) {
-            if (world.isDay()) {
-                burrow.exit(this);
-                is_sleeping = false; 
-            }
-        }
+    protected void wakeUp() {
+        burrow.exit(this);
+        is_sleeping = false; 
     }
 
-    //Information til DynamicDisplayInformationProvider
+    protected Object createBaby() {
+        return new Rabbit(); 
+    }
+
+    // Information til DynamicDisplayInformationProvider
     public DisplayInformation getInformation() {
-        DisplayInformation DI;
         if (age < super.MAX_AGE/5) {
-            return DI = new DisplayInformation(Color.white, "rabbit-small", false);
+            return new DisplayInformation(Color.white, "rabbit-small", false);
         } else {
-            return DI = new DisplayInformation(Color.white, "rabbit-large", false);
+            return new DisplayInformation(Color.white, "rabbit-large", false);
         }
     }
 }

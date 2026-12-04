@@ -6,7 +6,7 @@ import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
-import elements.vegetation.Berry;
+import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 
 import java.util.Random; 
@@ -69,9 +69,10 @@ public class Input {
             case "wolf": 
                 return new Wolf(); 
             case "bear": 
+                if(coordinates != null) return new Bear(coordinates[0], coordinates[1]); 
                 return new Bear(); 
             case "berry": 
-                return new Berry(); 
+                return new BerryBush(); 
             case "carcass": 
                 return new Carcass(hasFungi, 0); 
             default:

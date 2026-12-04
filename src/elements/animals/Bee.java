@@ -1,11 +1,9 @@
 package elements.animals;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
+import java.util.ArrayList;
 
 import itumulator.world.World;
-
-public class Bee extends Animal{
 
     /*
     Biers generelle funktionaliteter
@@ -18,9 +16,10 @@ public class Bee extends Animal{
     6. 
      */
 
+public class Bee extends Animal{
     public Bee() {
-        Set<String> food = new HashSet<>();
-        super(40, false, 50, food, 10, 20);
+        List<Object> food = new ArrayList<>();
+        super(false, 40, new int[] {10, 15}, food, 10, 20);
     }
 
     @Override

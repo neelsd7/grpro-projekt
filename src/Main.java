@@ -1,11 +1,11 @@
-import elements.*;
 import elements.animals.Bear;
 import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.Berry;
+import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import setup.*; 
 import itumulator.executable.DisplayInformation;
@@ -26,7 +26,7 @@ public class Main {
         int delay = 1000; 
 
         // henter info fra input-fil gennem InputReader objekt
-        File file = new File("resources/input/tf3-1a.txt");
+        File file = new File("resources/input/t3-2ab.txt");
         List<Input> input; 
         InputReader ir; 
         try {
@@ -60,11 +60,12 @@ public class Main {
         DisplayInformation burrow = new DisplayInformation(Color.black, "hole-small", true); 
         DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
         DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true); 
+        DisplayInformation berry = new DisplayInformation(Color.green, "bush-berries", true); 
+        DisplayInformation bush = new DisplayInformation(Color.green, "bush", true); 
 
         // dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
-        DisplayInformation bear = new Bear().getInformation();
-        DisplayInformation berries = new Berry().getInformation();
+        DisplayInformation bear = new Bear(1,1).getInformation();
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         
@@ -72,7 +73,8 @@ public class Main {
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
-        p.setDisplayInformation(Berry.class, berries);
+        p.setDisplayInformation(BerryBush.class, berry);
+        p.setDisplayInformation(Bush.class, bush);
         p.setDisplayInformation(Wolf.class, wolf);
         p.setDisplayInformation(WolfDen.class, wolfden);
         p.setDisplayInformation(Carcass.class, carcass);
