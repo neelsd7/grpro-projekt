@@ -27,6 +27,10 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         this.mass = mass; 
     }
 
+    public Carcass() {
+        
+    }
+
     @Override
     public void act(World world) {
         this.world = world; 
@@ -42,7 +46,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
 
     private void decompose() {
         if(hasFungi) {
-            mass -= 3; 
+            mass -= 3; // <--- K3-2a
         } else {
             mass--; 
         }
@@ -52,6 +56,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         Location l = world.getLocation(this); 
         world.delete(this); 
         if(hasFungi) {
+            world.delete(world.getNonBlocking(l));
             world.setTile(l, new Fungi()); 
         }
     }
