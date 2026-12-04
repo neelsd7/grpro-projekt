@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-import elements.Eatable;
 import elements.vegetation.Berry;
 import elements.vegetation.Grass;
 
@@ -30,14 +29,15 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected int[] age_energy; 
     protected int energy; 
 
-    protected Set<String> food; 
+    protected List<Object> food; 
     protected int eat_timer; 
     protected boolean eats_plants; 
     protected int reproduce_timer; 
     protected int radius; 
+    protected Object target; 
 
-    public Animal(int max_age, int start_energy, Set<String> food, int eat_timer, int reproduce_timer) {
-        age = 0; 
+    public Animal(int max_age, boolean random_age, int start_energy, List<Object> food, int eat_timer, int reproduce_timer) {
+        age = 0; // hvis random_age --> random 
         this.eat_timer = eat_timer; 
         this.reproduce_timer = reproduce_timer; 
         radius = 2; 
@@ -61,18 +61,34 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
-        age++; 
+        age++; energy --; 
         
         if(!is_sleeping && world.contains(this)) {
-           // Object o = foodWithinRadius(radius); 
-            energy(); 
-            eat(); 
-            reproduce();  
-
-            if(age > MAX_AGE || energy == 0) {
-                die();  
+            if(energy < age_energy[0] && age % 3 == 0) { // sløv 
+                move(); 
+            } else if (energy > age_energy[0] && energy < age_energy[1] && age % 2 == 0) { // mellemfrisk
+                move(); 
+            } else { // meget frisk 
+                move(); 
             }
         }
+        reproduce();  
+
+        if(age > MAX_AGE || energy == 0) {
+            die();  
+        }
+    }
+
+    // finder mad indenfor radius
+    protected Object foodWithinRadius(int radius) {
+        Object o; 
+        for(Object f : food) {
+            o = searchSurroundingTiles(f.getClass(), radius); 
+            if(o != null) {
+                return o; 
+            }
+        }
+        return null; 
     }
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
@@ -87,28 +103,48 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         //world.setTile(l, new Carcass(true, nutrition)); 
     }
 
-    protected void eat() {
-        if(eats_plants && eatPlant()) {
-            energy++; 
-        } else {
-            hunt(); 
+
+    // bestemmer om dyret skal bevæge mod target eller tilfældigt
+    protected void move() {
+        Object o = foodWithinRadius(radius); 
+        if(target indenfor rækkevidde) {
+            eat(); 
         }
+        if(target != null) {
+            moveToTarget(); 
+        } else if(o != null) {
+            target = o; 
+            moveToTarget(); 
+        } else {
+            moveRandomly(); 
+        }
+    }
+
+
+    /* 
+        1. tjekker om dyret er ved sit target: ---> kalder eat() <----
+        2. ellers: bevæger dyret mod target */ 
+    protected void moveToTarget() {
+        // 1. tjek om dyret er ved target: 
+        // hvis target er blocking: stå på surrounding tile
+        // hvis target er nonblocking: stå på samme tile
+            eat(); 
+
+        // 2. ryk: 
+        // afhængigt af energy: hvor mange skridt mod target den kan rykke sig
+    }
+
+    // spiser plante 
+    protected void eat() {
+        // hvis target er en plante
+        // spis plante kode her 
     }
 
     protected boolean eatPlant() {
         Object o; 
-        /*try {
-            o = world.getNonBlocking(world.getLocation(this)); 
-            if(food.contains("grass") && o instanceof Grass || food.contains("berry") && o instanceof Berry) {
-                world.delete(o); 
-                return true; 
-            }
-        } catch (Exception e) {
-            o = null; 
-        }*/
 
-        Location g = searchSurroundingTiles(Grass.class); 
-        Location b = searchSurroundingTiles(Berry.class); 
+        Location g = searchSurroundingTiles(Grass.class,1); 
+        Location b = searchSurroundingTiles(Berry.class,1); 
 
         o = world.getNonBlocking(world.getLocation(this)); 
 
@@ -146,11 +182,8 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         energy--; 
     }
 
-    protected void move() {
-        moveRandomly(); 
-    }
 
-    private void moveRandomly () { 
+    protected void moveRandomly () { 
         try {
             Location l = getRandomEmptySurroundingTile();
             world.move(this, l);
@@ -164,7 +197,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         så det andet dyrs reproduce_timer også passer
     */
     protected void reproduce() {
-        Location l = searchSurroundingTiles(this.getClass()); 
+        Location l = searchSurroundingTiles(this.getClass(), 1); 
         if(l != null && age > 10 && age < 50 && reproduce_timer > 15) { // reproduce_timer ville være mere intuitiv som cooldown
             reproduce_timer = 0; 
             try {
@@ -192,14 +225,14 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         return list.get(r.nextInt(list.size())); 
     }
 
-    protected Location searchSurroundingTiles(Class<?> type){
+    protected Location searchSurroundingTiles(Class<?> type, int radius){
         Location l = null; 
         try {
             l = world.getLocation(this);
         } catch (IllegalArgumentException e) {
             return null; 
         }
-        Set<Location> surroundingTiles = world.getSurroundingTiles(l);
+        Set<Location> surroundingTiles = world.getSurroundingTiles(l, radius);
 
         for (Location tile : surroundingTiles) {
             if (world.getTile(tile) != null && world.getTile(tile).getClass().equals(type)) {
@@ -211,10 +244,6 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     
     public DisplayInformation getInformation() {
         return null; 
-    }
-
-    public int getNutrition() {
-        return energy; 
     }
 
     // til test

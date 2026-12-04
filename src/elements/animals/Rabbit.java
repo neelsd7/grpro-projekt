@@ -116,7 +116,7 @@ public class Rabbit extends Animal {
     //Information til DynamicDisplayInformationProvider
     public DisplayInformation getInformation() {
         DisplayInformation DI;
-        if (age < 73) {
+        if (age < super.MAX_AGE/5) {
             return DI = new DisplayInformation(Color.white, "rabbit-small", false);
         } else {
             return DI = new DisplayInformation(Color.white, "rabbit-large", false);

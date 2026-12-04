@@ -2,18 +2,48 @@ package elements.animals;
 
 import itumulator.world.World;
 
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import itumulator.world.Location;
 
 public class Hunter extends Animal {
-    protected int energy;
+    protected int attack_damage; 
+    protected int target_health; 
+    protected List<Object> prey; 
 
-    public Hunter (int max_age, int start_energy, Set<String> food, int nutrition) {
+    // protected Map<Object, Integer> prey_health;
+
+    public Hunter (int max_age, int start_energy, List<String> food, int attack_damage) {
         super(150, 0, food, 15, 15);
+        prey = new ArrayList<>(); 
+        prey.add(new Rabbit()); 
+
+        // skal lige gennemtænkes
+        prey.add(new Wolf()); 
+        prey.add(new Bear()); 
     }
 
-    public void hunt(World world) {
+    protected void eat() {
+        super.eat(); // der sker kun noget hvis target er en plante
+
+        if(super.target instanceof Carcass) {
+            eatCarcass(); 
+        } else if (super.target instanceof Animal) {
+            attack(); 
+        }
+    }
+
+
+    public void attack() {   
+        // hvis ikke punkt 1 og 2 er lavet, så lav dem: 
+            // 1. tjek target type: instanceof ...
+            // 2. target_health = (afhænger af target type)
+            // 2.1: mass = target_health; 
+        // 3. attack: target_health -= attack_damage; 
+        // 4. hvis target_health <= 0 --> sæt new Carcass(mass); 
+
+
         Location here = world.getLocation(this);
         if(world.getTile(here) instanceof Wolf) {
         for (Location l : world.getSurroundingTiles(here, 3)) {
@@ -49,14 +79,21 @@ public class Hunter extends Animal {
 
     // brug kill metode for at få en carcass af korrekt størrelse på byttedyrets plads 
     // smallCarcass skal kun være true for kaniner
-    protected void kill(Location prey_location, boolean smallCarcass, int nutrition) {
+    protected void kill(Location prey_location, int energy) {
         world.delete(world.getTile(prey_location)); 
-        world.setTile(prey_location, new Carcass(smallCarcass)); 
+        world.setTile(prey_location, new Carcass(energy)); 
     }
 
-    public boolean eatAnimals(World world) {
+    // måske 
+    protected int attackDamage() {
+        // beregner tilfældig attack_damage (indenfor interval)
+        return attack_damage; 
+    }
+
+    public boolean eatCarcass() {
+        Object o = super.target; // carcass
+
         Location here = world.getLocation(this);
-        if (world.getTile(here) instanceof Bear || world.getTile(here) instanceof Wolf) {
         for (Location l : world.getSurroundingTiles(here)) {
             if (world.getTile(l) instanceof Rabbit) {
                 world.delete(world.getTile(l));
@@ -64,7 +101,6 @@ public class Hunter extends Animal {
                 return true;
                 }
             }
-        } 
         
         if (world.getTile(here) instanceof Bear) {
             for (Location l : world.getSurroundingTiles(here)) {

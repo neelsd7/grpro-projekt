@@ -10,16 +10,18 @@ import itumulator.world.World;
 
 
 public class WolfDen extends Habitat{
-    
     private List<Wolf> wolves;
-   
+    private Wolf leader; 
 
-// måske en liste til at holde styr på hulerne?
+    // måske en liste til at holde styr på hulerne?
 
     public WolfDen(List<Wolf> wolves) {
         super(); // opretter sleepingAnimals osv. i Holes (enter, exit og isInside arves derfra)
         this.wolves = wolves;
-    
+        
+        for(Wolf wolf : wolves) {
+            wolf.setHabitat(this); 
+        }
     }
    /*public WolfPack(World world ) {
         this(new WolfDen());
@@ -28,6 +30,10 @@ public class WolfDen extends Habitat{
 
    */
    
+    public Wolf getLeader() {
+        return leader;
+    }
+
 
     public List<Wolf> getWolves() {
         return wolves;

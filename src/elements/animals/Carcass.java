@@ -1,63 +1,43 @@
 package elements.animals;
 import java.awt.Color;
 
-import elements.Eatable;
+import elements.vegetation.Fungi;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.World;
+import itumulator.world.Location;
 
-public class Carcass implements Actor, Eatable, DynamicDisplayInformationProvider {
-    private boolean isSmall; 
+public class Carcass implements Actor, DynamicDisplayInformationProvider {
+    private World world; 
     private boolean hasFungi; 
     private int mass; 
-    private final int START_MASS; 
 
-    protected int nutrition; 
-
-    public Carcass (boolean hasFungi, int nutrition) {
+    public Carcass (boolean hasFungi, int mass) {
         this.hasFungi = hasFungi; 
 
-        if(nutrition == 0) {
-            nutrition = 40; // default (til ådsler fra inputfiler)
+        if(mass == 0) {
+            mass = 40; // default (til ådsler fra inputfiler)
         } else {
-            this.nutrition = nutrition; 
+            this.mass = mass; 
         }
-
-        START_MASS = nutrition; 
-        mass = START_MASS; 
-        isSmall(); 
     }
 
-    public Carcass() {
-        START_MASS = 0; 
-    }
-
-    // denne konstruktør udgår
-    public Carcass (boolean isSmall) {
-        this.isSmall = isSmall; 
-        hasFungi = false; 
-
-        if(isSmall) {
-            START_MASS = 30; 
-        } else {
-            START_MASS = 50; 
-        }
-
-        mass = START_MASS; 
+    public Carcass(int mass) {
+        this.mass = mass; 
     }
 
     @Override
     public void act(World world) {
-        decompose(); 
-        if(START_MASS - mass <= 0) {
-            world.delete(this); 
-        }
-    }
+        this.world = world; 
+        
+        // tjek om der er en svamp i nærheden her
 
-    // andre dyr kan kalde denne metode når de spiser ådslet <--- virker nok ikke alligevel
-    public void eatCarcass() {
-        mass -= 5; 
+        decompose(); 
+
+        if(mass <= 0) {
+            die(); 
+        }
     }
 
     private void decompose() {
@@ -68,20 +48,16 @@ public class Carcass implements Actor, Eatable, DynamicDisplayInformationProvide
         }
     }
 
-    private void isSmall() {
-        if(nutrition > 30) {
-            isSmall = true; 
-        } else {
-            isSmall = false; 
+    private void die() {
+        Location l = world.getLocation(this); 
+        world.delete(this); 
+        if(hasFungi) {
+            world.setTile(l, new Fungi()); 
         }
     }
 
-    public int getNutrition() {
-        return nutrition; 
-    }
-
     public DisplayInformation getInformation() {
-        if (isSmall) {
+        if (mass < 30) {
             return new DisplayInformation(Color.red, "carcass-small", false);
         } else {
             return new DisplayInformation(Color.red, "carcass", false);

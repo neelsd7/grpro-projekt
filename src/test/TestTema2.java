@@ -73,8 +73,9 @@ public class TestTema2 {
 
         
 
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < bear.getMaxAge(); i++) {
             p.simulate();
+            // tjek at location er indenfor radius world.getSurroundingTiles(l, radius)
         }
         
         assertTrue(world.contains(bear));
