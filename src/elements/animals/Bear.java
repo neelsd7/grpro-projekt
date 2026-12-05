@@ -23,13 +23,13 @@ Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
 */
  
 public class Bear extends Hunter  {
-    Location start_location;
+    private Location start_location;
 
     public Bear(int x, int y) {
         List<Object> food = new ArrayList<>(); 
         food.add("carcass"); food.add("rabbit"); food.add("berry"); food.add("grass"); food.add("wolf"); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 30);
+        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
 
         start_location = new Location(x,y); 
     }

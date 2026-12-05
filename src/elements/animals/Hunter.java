@@ -1,119 +1,93 @@
 package elements.animals; 
 
-import itumulator.world.World;
-
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import elements.Carcass;
 import itumulator.world.Location;
 
 public class Hunter extends Animal {
     protected int attack_damage; 
-    protected int target_health; 
-    protected List<Object> prey; 
-
-    // protected Map<Object, Integer> prey_health;
+    protected Integer target_health; 
+    protected Integer carcass_health;  
+    protected Map<Class<?>, Integer> animal_health; 
+    protected Object killed_target; 
 
     public Hunter (boolean input, int max_age, int[] energy_levels, List<Object> food, int radius, int reproduce_timer, int attack_damage) {
-        super(false, max_age, new int[] {50, 70}, food, 2, 15);
-        
+        super(false, max_age, new int[] {50, 70}, food, radius, reproduce_timer);
         this.attack_damage = attack_damage; 
-        
-        // skal lige gennemtænkes
-        prey = new ArrayList<>(); 
-        prey.add(new Rabbit()); 
+        animal_health = animalHealthSetup(); 
+    }
 
+    protected void live() {
+        if(objective.equals("hunt")) hunt(); 
+        super.live(); 
     }
 
     protected void eat() {
-        super.eat(); // der sker kun noget hvis target er en plante
+        super.eat(); 
+        eatCarcass(); 
+    }
 
-        if(super.target instanceof Carcass) {
-            eatCarcass(); 
-        } else if (super.target instanceof Animal) {
-            attack(); 
+    public void hunt() {
+        // 0. target_health setup (kun når en ny jagt starter)
+        if(target_health == null) {
+            target_health = animal_health.get(target.getClass()); 
         }
-    }
-
-
-    public void attack() {   
-        // hvis ikke punkt 1 og 2 er lavet, så lav dem: 
-            // 1. tjek target type: instanceof ...
-            // 2. target_health = (afhænger af target type)
-            // 2.1: mass = target_health; 
-        // 3. attack: target_health -= attack_damage; 
-        // 4. hvis target_health <= 0 --> sæt new Carcass(mass); 
-
-
-        Location here = world.getLocation(this);
-        if(world.getTile(here) instanceof Wolf) {
-        for (Location l : world.getSurroundingTiles(here, 3)) {
-            if (world.getTile(l) instanceof Rabbit) {
-                // et skridt mod kaninen: -1, 0 eller 1 i både x og y
-                int x = Integer.compare(l.getX(), here.getX());
-                int y = Integer.compare(l.getY(), here.getY());
-                Location next = new Location(here.getX() + x, here.getY() + y);
-                if (world.isTileEmpty(next)) {
-                    world.move(this, next);
-                    
-                    return;
-                }
-            }
-        }
-    }
-        if (world.getTile(here) instanceof Bear) {
-        for (Location l : world.getSurroundingTiles(here, 3)) {
-            if (world.getTile(l) instanceof Rabbit || world.getTile(l) instanceof Wolf) {
-                // et skridt mod kaninen eller ulven: -1, 0 eller 1 i både x og y
-                int x = Integer.compare(l.getX(), here.getX());
-                int y = Integer.compare(l.getY(), here.getY());
-                Location next = new Location(here.getX() + x, here.getY() + y);
- 
-                if (world.isTileEmpty(next)) {
-                    world.move(this, next);
-                    return;
-                }
-            }
-        }
-        }  
-    }
-
-    // brug kill metode for at få en carcass af korrekt størrelse på byttedyrets plads 
-    // smallCarcass skal kun være true for kaniner
-    protected void kill(Location prey_location, int energy) {
-        world.delete(world.getTile(prey_location)); 
-        world.setTile(prey_location, new Carcass(energy)); 
-    }
-
-    // måske 
-    protected int attackDamage() {
-        // beregner tilfældig attack_damage (indenfor interval)
-        return attack_damage; 
-    }
-
-    public boolean eatCarcass() {
-        Object o = super.target; // carcass
-
-        Location here = world.getLocation(this);
-        for (Location l : world.getSurroundingTiles(here)) {
-            if (world.getTile(l) instanceof Rabbit) {
-                world.delete(world.getTile(l));
-                energy = energy + 15;
-                return true;
-                }
-            }
         
-        if (world.getTile(here) instanceof Bear) {
-            for (Location l : world.getSurroundingTiles(here)) {
-            if (world.getTile(l) instanceof Wolf) {
-                world.delete(world.getTile(l));
-                energy = energy + 30;
-                return true;
-                }
-            }
+        // 1. bevæger sig mod target / hvis ved target: angriber 
+        if(moveToX(target)) {
+            target_health -= attack_damage; 
         }
 
-        return false;
+        // 2. tjekker om target er død
+        if(target_health <= 0) {
+            kill(); 
+        }
     }
 
+    protected void kill() {
+        Location l = world.getLocation(target); 
+        world.delete(target); 
+
+        Carcass c = new Carcass(animal_health.get(target.getClass())); 
+        world.setTile(l, new Carcass(energy)); 
+
+        // resetter !!meget vigtige!! ting 
+        target_health = null; 
+        killed_target = target; 
+        target = c; 
+        objective = "eat"; 
+    }
+
+    // denne metode virker meget urealistisk på nuværende tidspunkt 
+    public void eatCarcass() {
+        // 0. carcass_health setup 
+        if(carcass_health == null) {
+            carcass_health = killed_target == null ? 75 : animal_health.get(killed_target.getClass()); 
+            killed_target = null; // skal se om den giver fejl - så er noget lavet forkert 
+        }
+         
+        // 1. tag en bid af carcass og få energi
+        carcass_health -= food_energy.get(Carcass.class); 
+        energy += 0.5 * food_energy.get(Carcass.class);
+        
+        // 2. tjekker om carcass har mere mass, hvis ikke fjernes den
+        if(carcass_health <= 0) {
+            world.delete(target); 
+            target = null;
+            carcass_health = null; 
+            resetObjective(); 
+        }
+    }
+
+    private Map<Class<?>, Integer> animalHealthSetup() {
+        Map<Class<?>, Integer> map = new HashMap<>(); 
+        map.put(Rabbit.class, 50); 
+        map.put(Wolf.class, 150); 
+        map.put(Bear.class, 200); 
+        map.put(Bee.class, 1); 
+        return map; 
+    }
 }

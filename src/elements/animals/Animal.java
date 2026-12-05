@@ -15,21 +15,15 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
+import elements.Carcass;
+import elements.habitats.Habitat;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
+import elements.vegetation.Plant;
 
 /*
     Dyr ældes, spiser, bevæger sig, reproducerer, dør af gammel alder eller sult 
 */
-
-    /*
-    metode rækkefølge: 
-        act() --> move()                        (move() bruger foodWithinRadius(radius))
-            move() --> moveToTarget() 
-                moveToTarget() --> eat()
-                    eat() --> spiser plante     (husk eat override i Hunter)
-            move() --> moveRandomly() 
-    */
 
 public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected final int MAX_AGE; 
@@ -45,7 +39,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected boolean is_sleeping; 
 
     protected Object target; 
-    protected Object habitat; 
+    protected Habitat habitat; 
     protected String objective; 
     protected Object mate; 
 
@@ -67,30 +61,26 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         food_energy = foodEnergySetup(); 
     }
 
+    // !! subklasser bør ikke override act() !!
     @Override
     public void act(World world) {
         this.world = world; 
         age++; energy --; 
 
         objective = findObjective(); 
+        if(liveStep()) live(); 
 
-        if (energy < ENERGY_LEVELS[0] && age % 3 == 0 || energy > ENERGY_LEVELS[0] && energy < ENERGY_LEVELS[1] && age % 2 == 0 || energy > ENERGY_LEVELS[1]) {
-            live(); 
-        } 
-        
         if(age > MAX_AGE || energy == 0) die();  
     }
 
+    private boolean liveStep() {
+        return energy < ENERGY_LEVELS[0] && age % 3 == 0 || energy > ENERGY_LEVELS[0] && energy < ENERGY_LEVELS[1] && age % 2 == 0 || energy > ENERGY_LEVELS[1]; 
+    }
+
+    // BEMÆRK: hvis dyr overrider denne metode, skal unik kode komme FØR et super-kald 
     protected String findObjective() {
-        // 0. sleep (kun for Rabbit) ...
-
-        // 1. fortsæt med objective
-        if(objective != null) return objective; 
-
-        // 2. reproduce 
+        if(objective != null) return objective; // 1. prioritet: fortsæt med objective 
         if(age % reproduce_timer == 0) return "reproduce"; 
-
-        // 3. eat 
         return "eat"; 
     }
 
@@ -103,73 +93,54 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             case("reproduce"): 
                 reproduce(); 
             case("eat"): 
-                moveToFood(); 
+                eat(); 
             default: 
                 moveRandomly(); 
         }
     }
 
-    // bevæger dyr til target (mad), kalder derefter eat()
-    protected void moveToFood() {
-        // har allerede et target, bevæger sig mod target. hvis den er ved target: spis det
-        if(target != null && moveToX(target)) { 
-            eat(); 
+    // BEMÆRK: hvis dyr overrider denne metode, skal unik kode komme EFTER et super-kald 
+    protected void eat() {
+        Object potential_target = foodWithinRadius(); 
+        boolean target_alive = true; 
+        try {
+            world.contains(target);
+        } catch (IllegalArgumentException e) {
+            target_alive = false; 
+        }
+
+        // 0. target findes ikke længere
+        if(target != null && !target_alive) target = null; 
+
+        // 1. intet target: løb meningsløst rundt
+        if(target == null && potential_target == null) {
+            moveRandomly(); 
             return; 
         }
 
-        // finder (måske) et target
-        Object o = foodWithinRadius(radius); 
-        if(o != null) {
-            target = o;
-            moveToFood(); 
-        } else {
-            moveRandomly(); 
+        // 2. finder et target
+        if (target == null && potential_target != null) target = potential_target; 
+
+        // 3. dyret har et target
+        if(target instanceof Animal) { // target skal dræbes først  
+            objective = "hunt"; 
+            return; 
+        } 
+        // 1.2 target er en plant (håndteres her) eller Carcass (håndteres i Hunter)
+        if (moveToX(target)) {
+            if(target instanceof Plant) {
+                eatPlant(); 
+                return; 
+            }
         }
     }
 
-    // bevæger sig 1 tile (evt. diagonalt) mod o (et target (men ikke nødvendigvis selve target))
-    protected boolean moveToX(Object o) {
-        Location l = world.getLocation(this); 
-        Location lt = world.getLocation(o); 
-
-        if(l.equals(lt) || world.getSurroundingTiles(l).contains(lt)) return true; // dyret er ved o
-
-        int x = (l.equals(lt)) ? 0 : (l.getX() < lt.getX()) ? 1 : -1; 
-        int y = (l.equals(lt)) ? 0 : (l.getY() < lt.getY()) ? 1 : -1; 
+    private void eatPlant() {
+        world.delete(target); 
+        energy += food_energy.get(target.getClass());
         
-        Location l0 = new Location(l.getX() + x, l.getY() + y); 
-
-        try {
-            world.move(this, l0);    
-            if(l.equals(lt) || world.getSurroundingTiles(l0).contains(lt)) return true; // dyret er ved o
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage()); 
-
-        }
-
-        return false; 
-    }
-
-    protected void moveRandomly () { 
-        Location l = getRandomEmptySurroundingTile();
-        if(l != null) world.move(this, l);
-    }
-
-    protected void sleep() {}
-    protected void wakeUp() {}
-
-    // spiser plante 
-    protected void eat() {
-        if(target instanceof Grass) {
-            world.delete(target); 
-            energy += food_energy.get(Grass.class); 
-        } else if (target instanceof BerryBush) {
-            world.delete(target); 
-            energy += food_energy.get(Grass.class); 
-        }
-
-        objective = null; 
         target = null; 
+        resetObjective(); // dyret har spist op
     }
 
 
@@ -204,12 +175,53 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             world.delete(this); 
             world.setTile(l, new Carcass(true, energy)); 
         } catch (IllegalArgumentException e) {
-            System.out.println("Fejl i die()"); 
+            System.out.println("Fejl i die()");   //// <--- SKAL UNDERSØGES
         }
     }
 
+    protected void sleep() {
+        // hvis dyret har et habitat, er ved habitatet, men ikke er i habitatet --> enter 
+        if (habitat != null && moveToX(habitat) && !habitat.isInside(this)) {
+            habitat.enter(this);
+            return; 
+        }
+    }
+
+    protected void wakeUp() {
+        habitat.exit(this); 
+    }
+
+    // bevæger dyret 1 tile (evt. diagonalt) mod et objekt
+    // returnerer true hvis dyret er ved objektet 
+    protected boolean moveToX(Object o) {
+        Location l = world.getLocation(this); 
+        Location lt = world.getLocation(o); 
+
+        if(l.equals(lt) || world.getSurroundingTiles(l).contains(lt)) return true; // dyret er ved o
+
+        int x = (l.equals(lt)) ? 0 : (l.getX() < lt.getX()) ? 1 : -1; 
+        int y = (l.equals(lt)) ? 0 : (l.getY() < lt.getY()) ? 1 : -1; 
+        
+        Location l0 = new Location(l.getX() + x, l.getY() + y); 
+
+        try {
+            world.move(this, l0);    
+            if(l.equals(lt) || world.getSurroundingTiles(l0).contains(lt)) return true; // dyret er ved o
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage() + "    moveToX fejlede"); 
+
+        }
+
+        return false; 
+    }
+
+    protected void moveRandomly () { 
+        Location l = getRandomEmptySurroundingTile();
+        if(l != null) world.move(this, l);
+    }
+
     // finder mad indenfor radius
-    protected Object foodWithinRadius(int radius) {
+    protected Object foodWithinRadius() {
         Location l; 
         for(Object f : food) {
             l = searchSurroundingTiles(f, radius); 
@@ -253,6 +265,14 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     protected Object createBaby() {
         return null; 
+    }
+
+    protected void resetObjective() {
+        objective = null; 
+    }
+
+    public void setObjective(String s) {
+        objective = s; 
     }
 
     private Map<Class<?>, Integer> foodEnergySetup() {

@@ -20,8 +20,8 @@ import setup.InputReader;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
+import elements.Carcass;
 import elements.animals.Bear;
-import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;

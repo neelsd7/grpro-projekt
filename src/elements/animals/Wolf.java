@@ -26,47 +26,60 @@ hinanden*/
  
  
 public class Wolf extends Hunter {
-    WolfDen den; 
-    Wolf leader; 
-    boolean isLeader; 
+    private WolfDen den; 
+    private Wolf leader; 
+    private boolean hunt_ongoing; 
 
     public Wolf() {
         List<Object> food = new ArrayList<>(); 
         food.add("grass"); food.add("berry"); food.add("rabbit"); food.add("wolf"); food.add("carcass"); 
-        super(false, 400, new int[] {50, 70}, food, 3, 20, 20);
+        super(false, 400, new int[] {50, 70}, food, 3, 20, 25);
     }
 
-
-    // første ulv til at finde mad indenfor sin radius bliver leder 
-    @Override
-    protected void moveToFood() {
-        Object o = super.foodWithinRadius(radius); 
-
-        // hvis flokken har en leder (og dermed et target)
-        if(leader != null) {
-            super.moveToX(leader.target); 
-        } else if(o != null && leader == null) { // bliver leder
-            for(Wolf wolf : den.getWolves()) { // fortæller alle ulve hvem der er leder
-                wolf.setLeader(this); 
-                isLeader = true; 
-                wolf.setTarget(o); 
+    public void hunt() {
+        // 1. Første ulv, der finder et target, starter en jagt
+        if(!hunt_ongoing) {
+            hunt_ongoing = true; 
+            for(Wolf w : den.getWolves()) {
+                w.setObjective("hunt"); 
+                w.setTarget(target); 
             }
-        } else { // hvis den ikke finder et target
-            super.moveRandomly(); 
+        }
+        
+        // 2. Første ulv ved target bliver leder 
+        if(leader == null && world.getSurroundingTiles(world.getLocation(target)).contains(world.getLocation(this))) {
+            leader = this; 
+            for(Wolf w : den.getWolves()) {
+                w.setLeader(this); 
+            }
+        }
+
+        // 3. Lederen styrer target_health (en del kodedupliaktion her desværre)
+        if(leader.equals(this)) {
+            // 0. target_health setup (kun når en ny jagt starter)
+            if(target_health == null) target_health = animal_health.get(target.getClass()); 
+            
+            // 1. angriber 
+            target_health -= attack_damage * wolvesAtTarget(); 
+
+            // 2. tjekker om target er død
+            if(target_health <= 0) {
+                kill(); 
+            }
+        } else {
+            moveToX(target); 
         }
     }
 
-    public void attack() {
-        if(isLeader) {
-            int wolf_amount = 0; 
-            for(Wolf wolf : den.getWolves()) { // fortæller alle ulve hvem der er leder
-                // + hvis de er ved location af target
-                wolf_amount++; 
+    private int wolvesAtTarget() {
+        Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(target)); 
+        int amount = 0; 
+        for(Wolf wolf: den.getWolves()) {
+            if(surrounding_tiles.contains(world.getLocation(wolf))){
+                amount++; 
             }
-            attack_damage *= wolf_amount; 
-            
-            super.attack(); 
-        } 
+        }
+        return amount; 
     }
 
     @Override 
@@ -107,8 +120,8 @@ public class Wolf extends Hunter {
         }
     }
 
-    public void setTarget(Object t) {
-        super.target = t;
+    public void setTarget(Object target) {
+        super.target = target;
     }
 
     public void setLeader(Wolf l) {

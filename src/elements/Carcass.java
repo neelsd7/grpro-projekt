@@ -1,4 +1,4 @@
-package elements.animals;
+package elements;
 import java.awt.Color;
 
 import elements.vegetation.Fungi;

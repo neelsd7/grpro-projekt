@@ -1,5 +1,5 @@
+import elements.Carcass;
 import elements.animals.Bear;
-import elements.animals.Carcass;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;

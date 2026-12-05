@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import elements.animals.Animal;
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
@@ -18,7 +19,7 @@ import itumulator.world.World;
     kun et Burrow eller en WolfDen.
 */
 
-public abstract class Habitat implements NonBlocking {
+public abstract class Habitat implements Actor, NonBlocking {
     protected World world;
     protected List<Animal> sleepingAnimals;
     protected int capacity;
@@ -32,6 +33,16 @@ public abstract class Habitat implements NonBlocking {
     public Habitat(Location location) {
         sleepingAnimals = new ArrayList<>();
         capacity = 3;
+    }
+
+    @Override 
+    public void act(World world) {
+        // sørger for at fjerne dyr fra Habitat når de dør (for at undgå fejl fra World)
+        for(Animal sleeping_animal : sleepingAnimals) {
+            if(!world.contains(sleeping_animal)) {
+                sleepingAnimals.remove(sleeping_animal); 
+            }
+        }
     }
 
     public Habitat() {

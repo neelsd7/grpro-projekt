@@ -22,6 +22,7 @@ public class ElementPlacer {
     public ElementPlacer (World world, List<Input> elements) {
         this.world = world; 
         size = world.getSize(); 
+        r = new Random(); 
 
         elements = priority(elements); 
 
@@ -29,7 +30,7 @@ public class ElementPlacer {
         for(Input element : elements) {
             if(element.isWolf()) {
                 placeWolves(element); 
-            } else if (element.hasCoordinates()) {
+            } else if (element.hasCoordinates() || element.getType().equals("bear")) {
                 placeAtCoordinates(element); 
             } else {
                 placeRandomly(element); 
@@ -51,7 +52,7 @@ public class ElementPlacer {
         List<Input> p3 = new ArrayList<>(); 
 
         for(Input element : elements) {
-            if(element.hasCoordinates()) {
+            if(element.hasCoordinates() || element.getType().equals("bear")) {
                 p1.add(element); 
             } else if (element.isWolf()) {
                 p2.add(element); 
@@ -93,7 +94,7 @@ public class ElementPlacer {
     // placerer et enkelt element på en bestemt plads (bjørn)
     private void placeAtCoordinates(Input element) {
         Object object = element.createObject(); 
-        Location l = new Location(element.getCoordinates()[0], element.getCoordinates()[1]);
+        Location l = element.getCoordinates() == null ? new Location(r.nextInt(size), r.nextInt(size)) : new Location (element.getCoordinates()[0], element.getCoordinates()[1]); 
         world.setTile(l, object); 
     }
 

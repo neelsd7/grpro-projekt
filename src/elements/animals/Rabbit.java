@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import elements.habitats.Burrow;
+import elements.habitats.Habitat;
 import elements.vegetation.Grass;
 
 import itumulator.executable.DisplayInformation;
@@ -36,32 +37,19 @@ public class Rabbit extends Animal {
         super(true, 100, new int[] {30, 50}, food, 3, 15);
     }
 
-    @Override
-    public void act(World world) {
-        super.act(world); 
 
-        if(!world.contains(this)) return; // hvis den døde til sidst i super.act() 
-        if(world.isNight()) sleep(); 
-        if (world.isDay() && burrow != null && burrow.isInside(this)) wakeUp();
-
-    }
-
-    protected String findObjective() { 
+    protected String findObjective() {
         if(world.isNight()) return "sleep"; 
-        if(is_sleeping && world.isDay()) return "wake_up"; 
+        if(world.isDay() && burrow != null && burrow.isInside(this)) return "wake_up"; 
         return super.findObjective(); 
     }
 
-    // Kaninen lægger sig til at sove vha. Burrow-klassens enter()-funktion
     @Override
     protected void sleep() {
-        if (burrow != null && moveToX(burrow)) {
-            burrow.enter(this);
-            is_in_habitat = true; 
-        } else {
-            dig(); 
-            sleep(); 
-        }
+        super.habitat = burrow; 
+        super.sleep(); 
+        dig(); 
+        sleep();    
     }
 
     // graver et kaninhul --- eller find en med kapacitet? 

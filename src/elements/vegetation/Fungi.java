@@ -3,7 +3,7 @@ package elements.vegetation;
 import java.awt.Color;
 import java.util.Set;
 
-import elements.animals.Carcass;
+import elements.Carcass;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.world.World;
