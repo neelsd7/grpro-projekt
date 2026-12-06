@@ -23,10 +23,10 @@ public class Main {
         // indstillinger til verden og simulationen
         int size; 
         int display_size = 800; 
-        int delay = 1000; 
+        int delay = 1500; 
 
         // henter info fra input-fil gennem InputReader objekt
-        File file = new File("resources/input/t3-2ab.txt");
+        File file = new File("resources/input/t1-2cde.txt");
         List<Input> input; 
         InputReader ir; 
         try {

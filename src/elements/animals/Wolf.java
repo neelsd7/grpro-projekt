@@ -7,9 +7,12 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import elements.Carcass;
 import elements.habitats.Habitat;
 import elements.habitats.HabitatFullException;
 import elements.habitats.WolfDen;
+import elements.vegetation.BerryBush;
+import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
 import itumulator.world.World;
@@ -32,8 +35,8 @@ public class Wolf extends Hunter {
     private boolean hunt_ongoing; 
 
     public Wolf() {
-        List<Object> food = new ArrayList<>(); 
-        food.add("grass"); food.add("berry"); food.add("rabbit"); food.add("wolf"); food.add("carcass"); 
+        List<Class<?>> food = new ArrayList<>(); 
+        food.add(Grass.class); food.add(BerryBush.class); food.add(Rabbit.class); food.add(Carcass.class); 
         super(false, 400, new int[] {50, 70}, food, 3, 20, 25);
     }
 

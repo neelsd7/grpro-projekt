@@ -132,7 +132,7 @@ et krav at kaniner når hen til deres huller.
         world.setTile(l, grass);
         world.setTile(new Location(l.getX()+1, l.getY()), grass1);
 
-        for(int i = 0; i < 30; i++) {
+        for(int i = 0; i < 5; i++) {
             p.simulate(); 
         }
 

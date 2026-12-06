@@ -44,7 +44,7 @@ public class Bush extends Plant {
             // normal busk --> blomsterbusk 
             if(bush.equals(this)) {
                 bush = flower_bush; 
-            } else if(bush.equals(this)) { // blomsterbusk --> bærbusk
+            } else if(bush.equals(flower_bush)) { // blomsterbusk --> bærbusk
                 bush = berry_bush; 
             }
         }

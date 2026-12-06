@@ -11,14 +11,4 @@ enter(), exit() og isInside() arves fra Holes.
 */
 
 public class Burrow extends Habitat {
-
-    // bruges når en kanin graver et hul
-    public Burrow(World world) {
-        super(world);
-    }
-
-    // bruges når hullet kommer fra input-filen
-    public Burrow() {
-        super();
-    }
 }

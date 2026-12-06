@@ -24,8 +24,7 @@ public abstract class Habitat implements Actor, NonBlocking {
     protected List<Animal> sleepingAnimals;
     protected int capacity;
 
-    public Habitat(World world) {
-        this.world = world;
+    public Habitat() {
         sleepingAnimals = new ArrayList<>();
         capacity = 3;
     }
@@ -44,13 +43,6 @@ public abstract class Habitat implements Actor, NonBlocking {
                 sleepingAnimals.remove(sleeping_animal); 
             }
         }
-    }
-
-    public Habitat() {
-        // input opretter huller uden at de får en world
-        // bliver et problem hvis et dyr prøver at enter et hul som ikke er lavet af et dyr
-        sleepingAnimals = new ArrayList<>();
-        capacity = 3;
     }
 
     public void enter(Animal animal) {

@@ -14,20 +14,22 @@ public class Hunter extends Animal {
     protected Map<Class<?>, Integer> animal_health; 
     protected Object killed_target; 
 
-    public Hunter (boolean input, int max_age, int[] energy_levels, List<Object> food, int radius, int reproduce_timer, int attack_damage) {
+    public Hunter (boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer, int attack_damage) {
         super(false, max_age, new int[] {50, 70}, food, radius, reproduce_timer);
         this.attack_damage = attack_damage; 
         animal_health = animalHealthSetup(); 
     }
 
     protected void live() {
+                System.out.println(objective + " " + toString());
         if(objective.equals("hunt")) hunt(); 
         super.live(); 
     }
 
     protected boolean eat() {
-        if(super.eat()) return true; 
-        eatCarcass(); 
+        if(!super.eat()) {
+            eatCarcass(); 
+        }
         return true; 
     }
 

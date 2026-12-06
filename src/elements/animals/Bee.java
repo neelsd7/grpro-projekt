@@ -18,7 +18,7 @@ import itumulator.world.World;
 
 public class Bee extends Animal{
     public Bee() {
-        List<Object> food = new ArrayList<>();
+        List<Class<?>> food = new ArrayList<>();
         super(false, 40, new int[] {10, 15}, food, 10, 20);
     }
 

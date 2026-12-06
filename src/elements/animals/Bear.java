@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.Random;
 
+import elements.Carcass;
 import elements.habitats.Burrow;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
@@ -26,8 +27,8 @@ public class Bear extends Hunter  {
     private Location start_location;
 
     public Bear(int x, int y) {
-        List<Object> food = new ArrayList<>(); 
-        food.add("carcass"); food.add("rabbit"); food.add("berry"); food.add("grass"); food.add("wolf"); // evt. honning
+        List<Class<?>> food = new ArrayList<>(); 
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
         super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
 
@@ -35,10 +36,11 @@ public class Bear extends Hunter  {
     }
 
     public Bear() {
-        List<Object> food = new ArrayList<>(); 
-        food.add("carcass"); food.add("rabbit"); food.add("berry"); food.add("grass"); food.add("wolf"); // evt. honning
+        List<Class<?>> food = new ArrayList<>(); 
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 30);
+        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
+
     }
 
     public void setLocation(int x, int y) {

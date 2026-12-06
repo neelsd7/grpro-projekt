@@ -25,64 +25,51 @@ import itumulator.world.Location;
 */
 
 public class Rabbit extends Animal {
-    private Burrow burrow;
-
     public Rabbit() {
-        List<Object> food = new ArrayList<>(); food.add(new Grass());         
+        List<Class<?>> food = new ArrayList<>(); food.add(Grass.class);         
         super(false, 100, new int[] {30, 50}, food, 3, 15);
-    }
-
-    public Rabbit(boolean input) {
-        List<Object> food = new ArrayList<>(); food.add(new Grass());         
-        super(true, 100, new int[] {30, 50}, food, 3, 15);
     }
 
     @Override 
     protected String findObjective() {
         if(world.isNight()) return "sleep"; 
-        if(world.isDay() && burrow != null && burrow.isInside(this)) return "wake_up"; 
+        if(world.isDay() && habitat != null && habitat.isInside(this)) return "wake_up"; 
         return super.findObjective(); 
     }
 
     @Override
     protected boolean sleep() {
-        try {
-            super.habitat = burrow; 
-            if(super.sleep()) return true; 
-            dig(); 
-            sleep(); 
-            return true;    
-        } catch (Exception e) {
-            System.out.println(e.getMessage()); 
-            return false; 
+        while(!super.sleep()){
+            if(habitat == null) dig(); 
+            super.sleep(); 
         }
-         
+        return false; 
     }
 
     // graver et kaninhul --- eller find et med kapacitet? 
     private void dig() {
         Location l = world.getLocation(this);
-        burrow = new Burrow(world);
+        habitat = new Burrow();
 
         // 1. prøver at grave direkte under kaninen
         if (!world.containsNonBlocking(l)) {
-            world.setTile(l, burrow);
+            world.setTile(l, habitat);
         } else {
         // 2. prøver at grave i omkringliggende tiles
             for(Location l0 : world.getEmptySurroundingTiles(l)) {
                 if(!world.containsNonBlocking(l0)) {
-                    world.setTile(l0, burrow);
+                    world.setTile(l0, habitat);
                     return; 
                 }
             }
             // 3. ingen succes med 1. eller 2. 
-            burrow = null; 
+            habitat = null; 
         }
     }
     
     //Kaninen våger vha. Burrow-klassens exit()-funktion
     protected void wakeUp() {
-        burrow.exit(this);
+        habitat.exit(this);
         is_sleeping = false; 
     }
 
