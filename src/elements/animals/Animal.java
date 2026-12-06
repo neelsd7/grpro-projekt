@@ -16,6 +16,7 @@ import java.util.Random;
 import java.util.Set;
 
 import elements.Carcass;
+import elements.Honey;
 import elements.habitats.Habitat;
 import elements.habitats.HabitatFullException;
 import elements.vegetation.BerryBush;
@@ -282,6 +283,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         map.put(Carcass.class, 20); // per bid
         map.put(Grass.class, 5); 
         map.put(BerryBush.class, 15); 
+        map.put(Honey.class, 10);
         return map; 
     }
 

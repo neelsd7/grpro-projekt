@@ -1,7 +1,10 @@
 import elements.Carcass;
+import elements.Honey;
 import elements.animals.Bear;
+import elements.animals.Bee;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
+import elements.habitats.Beehive;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.BerryBush;
@@ -26,7 +29,11 @@ public class Main {
         int delay = 1500; 
 
         // henter info fra input-fil gennem InputReader objekt
+<<<<<<< Updated upstream
         File file = new File("resources/input/t1-2cde.txt");
+=======
+        File file = new File("resources/input/t1-1a.txt");
+>>>>>>> Stashed changes
         List<Input> input; 
         InputReader ir; 
         try {
@@ -59,18 +66,24 @@ public class Main {
         // statiske displays
         DisplayInformation burrow = new DisplayInformation(Color.black, "hole-small", true); 
         DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
-        DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true); 
+        DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true);
+        DisplayInformation beehive = new DisplayInformation(Color.yellow, "ground-hive", false);
         DisplayInformation berry = new DisplayInformation(Color.green, "bush-berries", true); 
-        DisplayInformation bush = new DisplayInformation(Color.green, "bush", true); 
+        DisplayInformation bush = new DisplayInformation(Color.green, "bush", true);
+        DisplayInformation honey = new DisplayInformation(Color.yellow, "grass-honey", false);
 
         // dynamiske displays 
         DisplayInformation rabbit = new Rabbit().getInformation();
         DisplayInformation bear = new Bear(1,1).getInformation();
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
+        DisplayInformation bee = new Bee().getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
+        p.setDisplayInformation(Bee.class, bee);
+        p.setDisplayInformation(Honey.class, honey);
+        p.setDisplayInformation(Beehive.class, beehive);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
         p.setDisplayInformation(BerryBush.class, berry);

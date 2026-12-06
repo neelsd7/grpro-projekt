@@ -1,8 +1,15 @@
 package elements.animals;
 
 import java.util.List;
+
+import elements.habitats.Beehive;
+import elements.habitats.WolfDen;
+import elements.vegetation.FlowerBush;
+
+import java.awt.Color;
 import java.util.ArrayList;
 
+import itumulator.executable.DisplayInformation;
 import itumulator.world.World;
 
     /*
@@ -17,14 +24,37 @@ import itumulator.world.World;
      */
 
 public class Bee extends Animal{
+    private Beehive beehive;
+
     public Bee() {
+<<<<<<< Updated upstream
         List<Class<?>> food = new ArrayList<>();
+=======
+        List<Object> food = new ArrayList<>(); food.add(new FlowerBush());
+>>>>>>> Stashed changes
         super(false, 40, new int[] {10, 15}, food, 10, 20);
     }
 
-    @Override
-    public void act(World world) {
-        super.act(world);
+    public void setHabitat(Beehive b) {
+        beehive = b; 
     }
+
+    public boolean HasBeenOnFlowerBush(World world) {
+        if (world.getNonBlocking(world.getLocation(this)) instanceof FlowerBush) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    @Override 
+    public DisplayInformation getInformation() {
+        if (age > 10) {
+            return new DisplayInformation(Color.yellow, "bee-small", false);
+        } else {
+            return new DisplayInformation(Color.yellow, "bee", false);
+        }
+    }
+
     
 }

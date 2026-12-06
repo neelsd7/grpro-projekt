@@ -2,6 +2,7 @@ package setup;
 
 import elements.*;
 import elements.animals.Bear;
+import elements.animals.Bee;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
@@ -74,6 +75,8 @@ public class Input {
                 return new BerryBush(); 
             case "carcass": 
                 return new Carcass(hasFungi, 0); 
+            case "bee":
+                return new Bee();
             default:
                 return null; 
         }
