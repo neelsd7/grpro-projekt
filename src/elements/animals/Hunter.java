@@ -25,9 +25,10 @@ public class Hunter extends Animal {
         super.live(); 
     }
 
-    protected void eat() {
-        super.eat(); 
+    protected boolean eat() {
+        if(super.eat()) return true; 
         eatCarcass(); 
+        return true; 
     }
 
     public void hunt() {
@@ -52,11 +53,11 @@ public class Hunter extends Animal {
         world.delete(target); 
 
         Carcass c = new Carcass(animal_health.get(target.getClass())); 
-        world.setTile(l, new Carcass(energy)); 
+        world.setTile(l, c); 
 
         // resetter !!meget vigtige!! ting 
         target_health = null; 
-        killed_target = target; 
+        killed_target = target; // ??? 
         target = c; 
         objective = "eat"; 
     }

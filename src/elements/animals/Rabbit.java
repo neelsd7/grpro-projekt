@@ -37,7 +37,7 @@ public class Rabbit extends Animal {
         super(true, 100, new int[] {30, 50}, food, 3, 15);
     }
 
-
+    @Override 
     protected String findObjective() {
         if(world.isNight()) return "sleep"; 
         if(world.isDay() && burrow != null && burrow.isInside(this)) return "wake_up"; 
@@ -45,27 +45,37 @@ public class Rabbit extends Animal {
     }
 
     @Override
-    protected void sleep() {
-        super.habitat = burrow; 
-        super.sleep(); 
-        dig(); 
-        sleep();    
+    protected boolean sleep() {
+        try {
+            super.habitat = burrow; 
+            if(super.sleep()) return true; 
+            dig(); 
+            sleep(); 
+            return true;    
+        } catch (Exception e) {
+            System.out.println(e.getMessage()); 
+            return false; 
+        }
+         
     }
 
-    // graver et kaninhul --- eller find en med kapacitet? 
+    // graver et kaninhul --- eller find et med kapacitet? 
     private void dig() {
         Location l = world.getLocation(this);
         burrow = new Burrow(world);
 
+        // 1. prøver at grave direkte under kaninen
         if (!world.containsNonBlocking(l)) {
             world.setTile(l, burrow);
         } else {
+        // 2. prøver at grave i omkringliggende tiles
             for(Location l0 : world.getEmptySurroundingTiles(l)) {
-                if(world.containsNonBlocking(l0)) {
+                if(!world.containsNonBlocking(l0)) {
                     world.setTile(l0, burrow);
                     return; 
                 }
             }
+            // 3. ingen succes med 1. eller 2. 
             burrow = null; 
         }
     }
