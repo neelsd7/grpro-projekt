@@ -8,6 +8,7 @@ import java.util.Random;
 import java.util.Set;
 
 import elements.habitats.Habitat;
+import elements.habitats.HabitatFullException;
 import elements.habitats.WolfDen;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
@@ -103,7 +104,17 @@ public class Wolf extends Hunter {
 
         // 2. rykker til habitat (bemærk kun et & - det er smart her)
         if(moveToX(den) & w_mate.moveToX(den)) {
-            den.enter(this); den.enter(w_mate); 
+            boolean thisEntered = false;
+            try {
+                den.enter(this);
+                thisEntered = true;
+                den.enter(w_mate);
+            } catch (HabitatFullException e) {
+                if(thisEntered) {
+                    den.exit(this);
+                }
+                return;
+            }
             Location l = getRandomEmptySurroundingTile(); 
             if(l != null) {
                 Wolf baby = new Wolf(); 

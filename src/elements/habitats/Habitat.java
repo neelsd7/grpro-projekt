@@ -37,6 +37,7 @@ public abstract class Habitat implements Actor, NonBlocking {
 
     @Override 
     public void act(World world) {
+        this.world = world;
         // sørger for at fjerne dyr fra Habitat når de dør (for at undgå fejl fra World)
         for(Animal sleeping_animal : sleepingAnimals) {
             if(!world.contains(sleeping_animal)) {
@@ -53,9 +54,12 @@ public abstract class Habitat implements Actor, NonBlocking {
     }
 
     public void enter(Animal animal) {
-        // hvis sleepingAnimals.size() > capacity, rejs exception som skal håndteres i dyret
+        if(sleepingAnimals.size() >= capacity) {
+            throw new HabitatFullException("Habitat er fyldt");
+        }
         world.remove(animal);
         sleepingAnimals.add(animal);
+        capacity++;
     }
 
     public void exit(Animal animal) {
