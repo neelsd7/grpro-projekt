@@ -17,6 +17,7 @@ import java.util.Set;
 
 import elements.Carcass;
 import elements.habitats.Habitat;
+import elements.habitats.HabitatFullException;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 import elements.vegetation.Plant;
@@ -185,7 +186,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         // hvis dyret har et habitat, er ved habitatet, men ikke er i habitatet --> enter 
         if (habitat != null && moveToX(habitat) && !habitat.isInside(this)) {
             habitat.enter(this);
-            return true; 
+            return; 
         }
         return false; 
     }
