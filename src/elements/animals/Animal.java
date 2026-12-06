@@ -18,7 +18,6 @@ import java.util.Set;
 import elements.Carcass;
 import elements.Honey;
 import elements.habitats.Habitat;
-import elements.habitats.HabitatFullException;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 import elements.vegetation.Plant;
@@ -45,6 +44,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected String objective; 
     protected Object mate; 
 
+    protected Map<Class<?>, Integer> animal_health; 
     protected Map<Class<?>, Integer> food_energy; 
 
     public Animal(boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer) {
@@ -55,12 +55,13 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
         // input er ikke implementeret endnu 
         age = input ? r.nextInt(MAX_AGE/2) : 0; 
-        energy = input ? r.nextInt(ENERGY_LEVELS[0]) + ENERGY_LEVELS[0]/2 : ENERGY_LEVELS[1]; 
+        energy = input ? r.nextInt(ENERGY_LEVELS[1]) + ENERGY_LEVELS[0] : ENERGY_LEVELS[1]+10; 
         
         this.food = food;
         this.radius = radius; 
         this.reproduce_timer = reproduce_timer; 
 
+        animal_health = animalHealthSetup(); 
         food_energy = foodEnergySetup(); 
     }
 
@@ -68,7 +69,8 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
-        age++; energy --; 
+        age++; 
+        if(!is_sleeping) energy --; 
 
         objective = findObjective(); 
         if(liveStep()) live(); 
@@ -87,23 +89,22 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     protected void live() {
-                System.out.println(objective + " " + toString());
         switch(objective) {
             case("sleep"): 
                 sleep(); 
-                System.out.println(objective + "sleep");
+                break; 
             case("wake_up"): 
                 wakeUp(); 
-                System.out.println(objective + "wake_up");
+                resetObjective(); 
+                break; 
             case("reproduce"): 
                 reproduce(); 
-                System.out.println(objective + "reproduce");
+                break; 
             case("eat"): 
                 eat(); 
-                System.out.println(objective + "eat");
+                break; 
             default: 
-                return; 
-
+                break; 
         }
     }
 
@@ -111,7 +112,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Object potential_target = foodWithinRadius(); 
         boolean target_alive = false; 
         try {
-            world.contains(target);
+            world.isOnTile(target);
             target_alive = true; 
         } catch (IllegalArgumentException e) {}
         if(target == null && target_alive) throw new IllegalArgumentException("noget er sket i eat() som ikke burde være muligt"); 
@@ -121,7 +122,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             moveRandomly(); 
             return true; 
         }
-        if(target == null || !target_alive && potential_target != null) {
+        if((target == null || !target_alive) && potential_target != null) {
             target = potential_target; 
         }
 
@@ -156,14 +157,14 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected void reproduce() {
         // 1. leder efter artsfælle inden for udvidet radius
         if(mate == null) {
-            mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
-            if(mate == null) {
+            try {
+                mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
+            } catch (NullPointerException e) { // ingen mate fundet 
                 moveRandomly(); 
                 return; 
             }
-        }
         // 2. rykker hen til artsfællen 
-        if(moveToX(mate)) {
+        } else if(moveToX(mate)) { 
             Location l = getRandomEmptySurroundingTile(); 
             if(l != null) world.setTile(l, createBaby());
             objective = null; // målet er opnået 
@@ -172,27 +173,28 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
     protected void die() {
-        Location l; 
-        try {
-            l = world.getLocation(this); 
-            world.delete(this); 
-            world.setTile(l, new Carcass(true, energy)); 
-        } catch (IllegalArgumentException e) {
-            System.out.println("Fejl i die()");   //// <--- SKAL UNDERSØGES
-        }
+        Location l = world.getLocation(this); 
+        world.delete(this); 
+        world.setTile(l, new Carcass(true, animal_health.get(this.getClass()))); 
     }
 
+    // returnerer true når dyret sover (til override)
     protected boolean sleep() {
-        // hvis dyret har et habitat, er ved habitatet, men ikke er i habitatet --> enter 
+        if(is_sleeping) return true; 
+        
         if (habitat != null && moveToX(habitat) && !habitat.isInside(this)) {
+            habitat.setWorld(world); 
             habitat.enter(this);
+            is_sleeping = true; 
             return true; 
         }
+
         return false; 
     }
 
     protected void wakeUp() {
         habitat.exit(this); 
+        is_sleeping = false; 
     }
 
     // bevæger dyret 1 tile (evt. diagonalt) mod et objekt
@@ -201,20 +203,31 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Location l = world.getLocation(this); 
         Location lt = world.getLocation(o); 
 
-        if(l.equals(lt) || world.getSurroundingTiles(l).contains(lt)) return true; // dyret er ved o
+        if(compareLocations(l, lt, false)) return true; // dyret er ved o
 
         int x = (l.getX() == lt.getX()) ? 0 : (l.getX() < lt.getX()) ? 1 : -1; 
         int y = (l.getY() == lt.getY()) ? 0 : (l.getY() < lt.getY()) ? 1 : -1; 
-        
-        Location l0 = new Location(l.getX() + x, l.getY() + y); 
+        l = new Location(l.getX() + x, l.getY() + y); 
 
-        try {
-            world.move(this, l0);    
-            if(l.equals(lt) || world.getSurroundingTiles(l0).contains(lt)) return true; // dyret er ved o
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage() + "    moveToX fejlede"); 
+        // juster l hvis der ikke er plads (to måder)
+        if(!world.isTileEmpty(l)) {
+            l = new Location(l.getX() - x, l.getY()); 
+            if(!world.isTileEmpty(l)) {
+                l = new Location(l.getX() + x, l.getY() - y); 
+            }
+        }
+
+        if(world.isTileEmpty(l)) {
+            world.move(this, l);    
+            if(compareLocations(l, lt, false)) return true; // dyret er ved o
         }
         return false; 
+    }
+
+    protected boolean compareLocations(Location l1, Location l2, boolean onlySameTile) {
+        boolean same_location = l1.equals(l2); 
+        if(onlySameTile) return same_location; 
+        return same_location || world.getSurroundingTiles(l1).contains(l2); 
     }
 
     protected void moveRandomly () { 
@@ -246,21 +259,24 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     // returnerer null hvis den ikke finder noget
     protected Location searchSurroundingTiles(Object type, int radius){
-        Set<Location> surroundingTiles = null; 
-        try {
-        surroundingTiles = world.getSurroundingTiles(world.getLocation(this), radius);
-
-        } catch (IllegalArgumentException e) {
-            return null; 
-        }
         boolean nb = type instanceof NonBlocking; 
-        Object type_class = type instanceof Class ? type : type.getClass(); // bliver et Class object
+        Object type_class = type instanceof Class ? type : type.getClass(); // type_class er altid et Class object
+        Object o = null; 
+        
+        for(int i = 0; i < radius; i++) { // søger først tætteste tiles
+            Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(this), i);
+            
+            for (Location tile : surrounding_tiles) {
+                try {
+                    o = nb ? world.getNonBlocking(tile) : world.getTile(tile);
+                } catch (Exception e) {
+                    o = null; 
+                }
 
-        for (Location tile : surroundingTiles) {
-            Object o = nb ? world.getNonBlocking(tile) : world.getTile(tile); 
-            // hvis der findes et objekt på tile && det svarer til type
-            if (o != null && o.getClass().equals(type_class)) {
-                return tile; 
+                // hvis der findes et objekt på tile && det svarer til type
+                if (o != null && o.getClass().equals(type_class)) {
+                    return tile; 
+                }
             }
         }
         return null; 
@@ -306,6 +322,15 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     @Override
     public String toString(){
-        return this.getClass().getName() + " " + world.getLocation(this).toString();
+        return this.getClass().getName();
+    }
+
+    private Map<Class<?>, Integer> animalHealthSetup() {
+        Map<Class<?>, Integer> map = new HashMap<>(); 
+        map.put(Rabbit.class, 50); 
+        map.put(Wolf.class, 150); 
+        map.put(Bear.class, 200); 
+        map.put(Bee.class, 1); 
+        return map; 
     }
 }

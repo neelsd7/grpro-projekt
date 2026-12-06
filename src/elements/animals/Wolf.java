@@ -59,9 +59,9 @@ public class Wolf extends Hunter {
         }
 
         // 3. Lederen styrer target_health (en del kodedupliaktion her desværre)
-        if(leader.equals(this)) {
+        if(leader != null && leader.equals(this)) {
             // 0. target_health setup (kun når en ny jagt starter)
-            if(target_health == null) target_health = animal_health.get(target.getClass()); 
+            if(target_health == null) target_health = super.animal_health.get(target.getClass()); 
             
             // 1. angriber 
             target_health -= attack_damage * wolvesAtTarget(); 
@@ -69,6 +69,10 @@ public class Wolf extends Hunter {
             // 2. tjekker om target er død
             if(target_health <= 0) {
                 kill(); 
+                for(Wolf w : den.getWolves()) {
+                w.setObjective("eat"); 
+                w.setLeader(null); 
+            }
             }
         } else {
             moveToX(target); 

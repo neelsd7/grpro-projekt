@@ -33,7 +33,8 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
 
     @Override
     public void act(World world) {
-        this.world = world; 
+        if(this.world == null) this.world = world; 
+        if(!world.isOnTile(this)) return; 
         
         // tjek om der er en svamp i nærheden her
 
@@ -56,7 +57,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         Location l = world.getLocation(this); 
         world.delete(this); 
         if(hasFungi) {
-            world.delete(world.getTile(l));
+            if(world.containsNonBlocking(l)) world.delete(world.getNonBlocking(l)); 
             world.setTile(l, new Fungi()); 
         }
     }

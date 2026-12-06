@@ -1,8 +1,6 @@
 package elements.animals; 
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import elements.Carcass;
 import itumulator.world.Location;
@@ -11,17 +9,14 @@ public class Hunter extends Animal {
     protected int attack_damage; 
     protected Integer target_health; 
     protected Integer carcass_health;  
-    protected Map<Class<?>, Integer> animal_health; 
     protected Object killed_target; 
 
     public Hunter (boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer, int attack_damage) {
         super(false, max_age, new int[] {50, 70}, food, radius, reproduce_timer);
         this.attack_damage = attack_damage; 
-        animal_health = animalHealthSetup(); 
     }
 
     protected void live() {
-                System.out.println(objective + " " + toString());
         if(objective.equals("hunt")) hunt(); 
         super.live(); 
     }
@@ -69,7 +64,6 @@ public class Hunter extends Animal {
         // 0. carcass_health setup 
         if(carcass_health == null) {
             carcass_health = killed_target == null ? 75 : animal_health.get(killed_target.getClass()); 
-            killed_target = null; // skal se om den giver fejl - så er noget lavet forkert 
         }
          
         // 1. tag en bid af carcass og få energi
@@ -83,14 +77,5 @@ public class Hunter extends Animal {
             carcass_health = null; 
             resetObjective(); 
         }
-    }
-
-    private Map<Class<?>, Integer> animalHealthSetup() {
-        Map<Class<?>, Integer> map = new HashMap<>(); 
-        map.put(Rabbit.class, 50); 
-        map.put(Wolf.class, 150); 
-        map.put(Bear.class, 200); 
-        map.put(Bee.class, 1); 
-        return map; 
     }
 }

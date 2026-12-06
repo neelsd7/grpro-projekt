@@ -39,10 +39,8 @@ public class Rabbit extends Animal {
 
     @Override
     protected boolean sleep() {
-        while(!super.sleep()){
-            if(habitat == null) dig(); 
-            super.sleep(); 
-        }
+        if(habitat == null) dig(); 
+        if(super.sleep()) return true; 
         return false; 
     }
 
