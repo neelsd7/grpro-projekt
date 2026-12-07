@@ -10,6 +10,7 @@ import java.awt.Color;
 import java.util.ArrayList;
 
 import itumulator.executable.DisplayInformation;
+import itumulator.world.Location;
 import itumulator.world.World;
 
     /*
@@ -25,10 +26,43 @@ import itumulator.world.World;
 
 public class Bee extends Animal{
     private Beehive beehive;
+    private boolean has_honey; 
 
     public Bee() {
         List<Class<?>> food = new ArrayList<>(); food.add(FlowerBush.class);
         super(false, 40, new int[] {10, 15}, food, 10, 20);
+        has_honey = false; 
+    }
+
+    protected void live() { 
+        if(objective.equals("deposit")) {
+            if(moveToX(beehive)) {
+                beehive.enter(this); 
+                beehive.addHoney(); 
+                has_honey = false; 
+                objective = "sleep"; // tag pause
+            }
+        }
+        if(objective.equals("sleep")) {
+            // sleep(5); // 5 steps 
+
+            // reproduce i bikuben 
+            if(beehive.getBees().size() > 1) {
+                Bee baby = new Bee(); 
+                world.setTile(new Location(1,1), baby);  // find en location 
+                beehive.addBee(baby); 
+            }
+        }
+    }
+    // hunger?? 
+
+    @Override 
+    protected void eatPlant() {
+        world.delete(target); 
+        has_honey = true; 
+        
+        target = null; 
+        objective = "deposit"; 
     }
 
     public void setHabitat(Beehive b) {

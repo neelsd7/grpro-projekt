@@ -18,7 +18,7 @@ import itumulator.world.World;
 
 public class Beehive extends Habitat {
     private List<Bee> bees;
-    private int amount;
+    private int honey_amount;
 
     public Beehive(List<Bee> bees) {
         super();
@@ -32,7 +32,7 @@ public class Beehive extends Habitat {
     //Placerer honning hvis størrelsen på bikuben er over 2
     public void PlaceHoney(World world) {
         Set<Location> locations = world.getEmptySurroundingTiles(world.getLocation(this));
-        if (AmountOfPollen(world) > 3) {
+        if (honey_amount > 3) {
             for (Location location : locations) {
 
                 if (world.isTileEmpty(location)) {
@@ -43,16 +43,9 @@ public class Beehive extends Habitat {
         }
     }
 
-    protected int AmountOfPollen(World world) {
-        int amount = 0;
-        for (Bee bee : bees) {
-            if (bee.HasBeenOnFlowerBush(world) == true) {
-                amount++;
-            }
-        }
-        return amount;
+    public void addHoney() {
+        honey_amount ++; 
     }
-
 
     public List<Bee> getBees() {
         return bees;

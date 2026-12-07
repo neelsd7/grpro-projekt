@@ -141,7 +141,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         return world.getEntities().get(target) != null; 
     }
 
-    private void eatPlant() {
+    protected void eatPlant() {
         world.delete(target); 
         hunger -= food_energy.get(target.getClass());
         
