@@ -37,7 +37,7 @@ public class Wolf extends Hunter {
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Grass.class); food.add(BerryBush.class); food.add(Rabbit.class); food.add(Carcass.class); 
-        super(false, 400, new int[] {50, 70}, food, 3, 20, 25);
+        super(false, 300, new int[] {50, 70}, food, 3, 20, 25);
     }
 
     public void hunt() {
@@ -135,7 +135,7 @@ public class Wolf extends Hunter {
                 den.addWolf(baby); 
                 world.setTile(l, baby);
             }
-            energy += 20; 
+            hunger += 20; 
 
             // nedenstående burde være noget i stil med: this.sleep(3); w_mate.sleep(3); 
             // så man kan se, at de går ind og ud af hulen. 

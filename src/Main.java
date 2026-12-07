@@ -75,7 +75,7 @@ public class Main {
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         DisplayInformation bee = new Bee().getInformation();
-        DisplayInformation fungi = new Fungi().getInformation();
+        DisplayInformation fungi = new Fungi(0).getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);

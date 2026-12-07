@@ -86,15 +86,6 @@ public class TestTema1 {
         world.setTile(l, grass);
     }
 
-    /*
-- K1-2c. Kaniner lever af græs som de spiser i løbet af dagen, uden mad dør en kanin.
-- k1-2d. Kaniners alder bestemmer hvor meget energi de har.
-- K1-2e. Kaniner kan reproducere.
-- k1-2f. Kaniner kan grave huller, eller dele eksisterende huller med andre kaniner.
-Kaniner kan kun være knyttet til et hul.
-- K1-2g. Kaniner søger mod deres huller2 når det bliver aften, hvor de sover. Det er ikke
-et krav at kaniner når hen til deres huller.
- */
 
     @RepeatedTest(2)
     public void k12b_rabbits_die() {
@@ -138,6 +129,41 @@ et krav at kaniner når hen til deres huller.
         assertFalse(world.contains(grass)); 
         assertFalse(world.contains(grass1)); 
     }
+
+    @Test
+    public void k12d_rabbit_age_energy() {
+        Program p = createEmptyProgram(); 
+        World world = p.getWorld();       
+
+        Rabbit rabbit = new Rabbit(); 
+        Grass grass = new Grass();
+        Grass grass1 = new Grass();
+
+        Random r = new Random(); 
+        int size = world.getSize(); 
+
+        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1)); 
+        world.setTile(l, rabbit);
+        world.setTile(l, grass);
+        world.setTile(new Location(l.getX()+1, l.getY()), grass1);
+
+        for(int i = 0; i < 5; i++) {
+            p.simulate(); 
+        }
+
+        assertFalse(world.contains(grass)); 
+        assertFalse(world.contains(grass1)); 
+    }
+
+
+    /*
+- k1-2d. Kaniners alder bestemmer hvor meget energi de har.
+- K1-2e. Kaniner kan reproducere.
+- k1-2f. Kaniner kan grave huller, eller dele eksisterende huller med andre kaniner.
+Kaniner kan kun være knyttet til et hul.
+- K1-2g. Kaniner søger mod deres huller2 når det bliver aften, hvor de sover. Det er ikke
+et krav at kaniner når hen til deres huller.
+ */
 
 
     /* hjælpemetoder */

@@ -68,7 +68,7 @@ public class Hunter extends Animal {
          
         // 1. tag en bid af carcass og få energi
         carcass_health -= food_energy.get(Carcass.class); 
-        energy += 0.5 * food_energy.get(Carcass.class);
+        hunger += 0.5 * food_energy.get(Carcass.class);
         
         // 2. tjekker om carcass har mere mass, hvis ikke fjernes den
         if(carcass_health <= 0) {

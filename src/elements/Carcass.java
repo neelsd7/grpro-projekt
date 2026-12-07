@@ -11,7 +11,6 @@ import itumulator.world.Location;
 
 public class Carcass implements Actor, DynamicDisplayInformationProvider {
     private World world; 
-    private boolean hasFungi; 
     private Fungi fungi; 
     private int mass; 
 
@@ -76,7 +75,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     }
 
     private void decompose() {
-        if(hasFungi) {
+        if(fungi != null) {
             mass -= 3; // <--- K3-2a
         } else {
             mass--; 

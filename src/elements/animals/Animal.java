@@ -30,7 +30,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected final int MAX_AGE; 
     protected int age; 
     protected final int[] ENERGY_LEVELS; 
-    protected int energy; 
+    protected int hunger; 
     protected List<Class<?>> food; 
     protected int reproduce_timer; 
     protected int radius; 
@@ -55,7 +55,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
         // input er ikke implementeret endnu 
         age = input ? r.nextInt(MAX_AGE/2) : 0; 
-        energy = input ? r.nextInt(ENERGY_LEVELS[1]) + ENERGY_LEVELS[0] : ENERGY_LEVELS[1]+10; 
+        hunger = input ? r.nextInt(ENERGY_LEVELS[1]) + ENERGY_LEVELS[0] : ENERGY_LEVELS[1]+10; 
         
         this.food = food;
         this.radius = radius; 
@@ -70,16 +70,16 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     public void act(World world) {
         this.world = world; 
         age++; 
-        if(!is_sleeping) energy --; 
+        if(!is_sleeping) hunger --; 
 
         objective = findObjective(); 
         if(liveStep()) live(); 
 
-        if(age > MAX_AGE || energy == 0) die();  
+        if(age > MAX_AGE || hunger == 0) die();  
     }
 
     private boolean liveStep() {
-        return energy < ENERGY_LEVELS[0] && age % 3 == 0 || energy > ENERGY_LEVELS[0] && energy < ENERGY_LEVELS[1] && age % 2 == 0 || energy > ENERGY_LEVELS[1]; 
+        return hunger < ENERGY_LEVELS[0] && age % 3 == 0 || hunger > ENERGY_LEVELS[0] && hunger < ENERGY_LEVELS[1] && age % 2 == 0 || hunger > ENERGY_LEVELS[1]; 
     }
 
     protected String findObjective() {
@@ -147,7 +147,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     private void eatPlant() {
         world.delete(target); 
-        energy += food_energy.get(target.getClass());
+        hunger += food_energy.get(target.getClass());
         
         target = null; 
         resetObjective(); // dyret har spist op
@@ -176,10 +176,10 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
-    protected void die() {
+    private void die() {
         Location l = world.getLocation(this); 
         world.delete(this); 
-        world.setTile(l, new Carcass(true, animal_health.get(this.getClass()))); 
+        world.setTile(l, new Carcass(false, age)); 
     }
 
     // returnerer true når dyret sover (til override)
