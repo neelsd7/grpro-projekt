@@ -46,6 +46,7 @@ public class Wolf extends Hunter {
             target = null; 
             objective = "eat"; 
             hunt_ongoing = false; 
+            return; 
         }
 
         // 1. Første ulv, der finder et target, starter en jagt
@@ -89,7 +90,7 @@ public class Wolf extends Hunter {
     private int wolvesAtTarget() {
         Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(target)); 
         int amount = 0; 
-        for(Wolf wolf: den.getWolves()) {
+        for(Wolf wolf : den.getWolves()) {
             if(surrounding_tiles.contains(world.getLocation(wolf))){
                 amount++; 
             }
@@ -101,7 +102,8 @@ public class Wolf extends Hunter {
     protected void reproduce() {
         // 1. leder efter artsfælle inden for udvidet radius
         if(mate == null) {
-            mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
+            Location l = searchSurroundingTiles(this, radius+2); 
+            if(l != null) mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
             if(mate == null || !(den.getWolves().contains(mate))) {
                 moveRandomly(); 
                 return; 

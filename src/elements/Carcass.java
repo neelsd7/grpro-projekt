@@ -13,6 +13,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     private World world; 
     private Fungi fungi; 
     private int mass; 
+    private boolean fungi_setup; 
 
     public Carcass (boolean hasFungi, int mass) {
         if(mass == 0) {
@@ -21,6 +22,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
             this.mass = mass; 
         }
         fungi = new Fungi(mass); 
+        fungi_setup = false; 
     }
 
     public Carcass(int mass) {
@@ -40,8 +42,9 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         }
 
         // fungi setup (kun til input-filer)
-        if(fungi != null && !world.isOnTile(fungi)) {
+        if(fungi != null && !fungi_setup) {
             placeFungi(); 
+            fungi_setup = true; 
         }
 
         if(fungi == null && hasFungiSpore()) {

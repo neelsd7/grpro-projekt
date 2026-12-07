@@ -155,7 +155,6 @@ public class TestTema1 {
         assertFalse(world.contains(grass1)); 
     }
 
-
     /*
 - k1-2d. Kaniners alder bestemmer hvor meget energi de har.
 - K1-2e. Kaniner kan reproducere.
@@ -164,7 +163,6 @@ Kaniner kan kun være knyttet til et hul.
 - K1-2g. Kaniner søger mod deres huller2 når det bliver aften, hvor de sover. Det er ikke
 et krav at kaniner når hen til deres huller.
  */
-
 
     /* hjælpemetoder */
     public int count(Set<Object> keys, Class<?> cl) {
