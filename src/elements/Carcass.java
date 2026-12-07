@@ -54,11 +54,10 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
 
     private void die() {
         Location l = world.getLocation(this); 
+        world.delete(this); 
         if(hasFungi) {
-            world.delete(this);
+            if(world.containsNonBlocking(l)) world.delete(world.getNonBlocking(l)); 
             world.setTile(l, new Fungi()); 
-        } else {
-            world.delete(this); 
         }
     }
 
