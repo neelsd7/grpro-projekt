@@ -28,6 +28,7 @@ import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Beehive;
 import elements.habitats.Burrow;
+import elements.habitats.Habitat;
 import elements.habitats.WolfDen;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
@@ -63,7 +64,7 @@ public class TestTema2 {
     // --------------- Stadig i gang med at forstå det, blot indsat så jeg kunne pushe ---------------
 
     @Test 
-    public void BearsAreTerritorial() {
+    public void k2_5a_BearsAreTerritorial() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
@@ -87,6 +88,56 @@ public class TestTema2 {
 
         
 
+    }
+
+    @Test 
+    public void k2_2a_WolvesArePackAnimals() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf wolf1 = new Wolf();
+        Wolf wolf2 = new Wolf();
+
+        Location l1 = new Location(1,1);
+        Location l2 = new Location(2,2);
+
+        world.setTile(l1, wolf1);
+        world.setTile(l2, wolf2);
+
+        for (int i = 0; i < 10; i++) {
+            p.simulate();
+            // world.getSurroundingTiles(l, radius) er området ulvene burde være 
+            assertTrue(world.getSurroundingTiles(l1, wolf1.getRadius()).contains(world.getLocation(wolf1))); 
+            assertTrue(world.getSurroundingTiles(l2, wolf2.getRadius()).contains(world.getLocation(wolf2))); 
+        }
+        
+        assertTrue(world.contains(wolf1));
+        assertTrue(world.contains(wolf2));
+    }
+
+    @Test 
+    public void k2_3a_WolvesHaveDens() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf wolf = new Wolf();
+        WolfDen den = new WolfDen();
+
+        Location l1 = new Location(1,1);
+        Location l2 = new Location(2,2);
+
+        world.setTile(l1, wolf);
+        world.setTile(l2, den);
+
+        for (int i = 0; i < 10; i++) {
+            p.simulate();
+            // world.getSurroundingTiles(l, radius) er området ulvene burde være 
+            assertTrue(world.getSurroundingTiles(l1, wolf.getRadius()).contains(world.getLocation(wolf))); 
+            assertTrue(world.getSurroundingTiles(l2, den.getRadius()).contains(world.getLocation(den))); 
+        }
+        
+        assertTrue(world.contains(wolf));
+        assertTrue(world.contains(den));
     }
 
     /* hjælpemetoder */
