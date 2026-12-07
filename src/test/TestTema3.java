@@ -61,7 +61,11 @@ før bær gror tilbage. */
 
 public class TestTema3 {
 
-    // --------------- Stadig i gang med at forstå det, blot indsat så jeg kunne pushe ---------------
+    @Test 
+    public void CheckToSeeIfCarcassSpawnsFromInputFiles() { //K3-1a
+        File file = new File("resources/input/t3-1a.txt");
+        Program p = createProgramFromFile(file);
+    }
 
     @Test 
     public void CheckToSeeIfCarcassSpawns() {
@@ -85,30 +89,105 @@ public class TestTema3 {
         assertTrue(world.contains(c));
     }
 
+    @Test 
+    public void CheckToSeeIfAnimalsDropsACarcassUponDeath() { //K3-1b
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf w = new Wolf();
+
+        Random r = new Random();
+        int size = world.getSize();
+        Location l = new Location(1,1);
+        world.setTile(l, w);
+
+        for (int i = 0; i < 110; i++) {
+            p.simulate();
+        }
+        
+        Map<Object, Location> map = world.getEntities();
+        int NewCarcass = count(map.keySet(), Carcass.class);
+
+        assertTrue(NewCarcass == 1);
+    }
+
+    @Test 
+    public void CheckToSeeIfCarcassDecomposes() { //K3-1c
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Carcass c = new Carcass(40);
+
+        Random r = new Random();
+        int size = world.getSize();
+
+        Location l = new Location(1,1);
+        world.setTile(l, c);
+
+        int amount = 0;
+
+        for (int i = 0; i < 50; i++) {
+            p.simulate();
+
+            if (world.contains(c)) {
+            amount++;
+            }
+        }
+        
+        Map<Object, Location> map = world.getEntities();
+        int NewCarcass = count(map.keySet(), Carcass.class);
+
+        assertTrue(amount > NewCarcass);
+
+    }
+
     @Test
-    public void CheckToSeeIfFungiSpreads() {
+    public void CheckToSeeIfFungiSpreads() { // K3-2b
         Program p = new Program(3, 800, 0);
         World world = p.getWorld();
 
         Carcass cf = new Carcass(true, 40);
         Carcass c = new Carcass(40);
-        Fungi f = new Fungi();
 
         Location l = new Location(0,0);
         world.setTile(l, cf);
 
         int amount = 0;
-        for (int i = 0; i < 25; i++){
+        for (int i = 0; i < 30; i++){
             p.simulate();
-            if (i == 13) 
+            if (i == 5) 
                 world.setTile(new Location(1,1), c);
+        }
+        /*Tjekker lokationen uden carcass med fungi, hvorvidt der står en svamp på dens plads,
+         efter det er rådnet væk */
+        assertTrue(world.getNonBlocking(new Location(1,1)) instanceof Fungi);
+    }
 
-            if (world.contains(f))
-            amount++;
+    @Test 
+    public void CheckToSeeIfCarcassWithFungiDecomposesFaster() { //K3-2a
+        Program p = new Program(3, 800, 0);
+        World world = p.getWorld();
+
+        Carcass cf = new Carcass(true, 40);
+        Carcass c = new Carcass(40);
+
+        Location l = new Location(0,0);
+        Location lo = new Location(1, 1);
+
+        world.setTile(l, cf);
+        world.setTile(lo, c);
+
+        for (int i = 0; i < 30; i++){
+            p.simulate();
         }
 
-        assertTrue(world.contains(c));
-        //assertTrue(amount >= 1);
+        Map<Object, Location> map = world.getEntities();
+        int AmountOfCarcass = count(map.keySet(), Carcass.class);
+
+        assertTrue(AmountOfCarcass == 1);
+
+
+    
     }
 
     /* hjælpemetoder */
