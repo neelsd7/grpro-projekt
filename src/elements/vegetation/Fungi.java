@@ -22,37 +22,30 @@ import itumulator.world.Location;
 
 public class Fungi extends Plant implements DynamicDisplayInformationProvider{
     private int mass; 
-    private int radius = 3; 
+    private static int radius = 3; 
+    private boolean active; 
 
-    public Fungi() {
+    public Fungi(int mass) {
         super(1);
-        mass = 20; 
+        this.mass = mass; 
+        active = false; 
     }
 
     @Override 
     protected void grow() {
-        Location l = locateCarcass(); 
-        if(l != null) {
-            if(world.containsNonBlocking(l)) {
-                world.delete(world.getNonBlocking(l));
-            } 
-            world.setTile(l, new Fungi()); 
+        if(active) {
+            mass--; 
         }
-
-        mass--; 
     }
 
-    //Lokaliserer et nærliggende Carcass
-    protected Location locateCarcass() {
-        Set<Location> locations = world.getSurroundingTiles(world.getLocation(this),radius);
-        for (Location location : locations) {
-            if (world.getTile(location) instanceof Carcass) {
-                return location;
-            }
-        }
-        return null;
+    public void activate() {
+        active = true; 
     }
 
+
+    public static int radius() {
+        return radius; 
+    }
 
     @Override
     public DisplayInformation getInformation() {
@@ -61,6 +54,4 @@ public class Fungi extends Plant implements DynamicDisplayInformationProvider{
         else
             return new DisplayInformation(Color.red, "fungi-small", false);
     }
-
-
-    }
+}

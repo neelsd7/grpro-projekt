@@ -2,6 +2,7 @@ package elements.habitats;
 
 import java.util.Set;
 
+import elements.animals.Animal;
 import elements.animals.Wolf;
 
 import java.util.List;
@@ -28,6 +29,10 @@ public class WolfDen extends Habitat{
         return leader;
     }
 
+
+    public void animalDeath(Animal animal) {
+        wolves.remove(animal); 
+    }
 
     public List<Wolf> getWolves() {
         return wolves;

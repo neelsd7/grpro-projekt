@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import elements.animals.Animal;
+import elements.animals.Wolf;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
@@ -20,6 +21,8 @@ import itumulator.world.World;
 */
 
 public abstract class Habitat implements Actor, NonBlocking {
+    private List<Animal> animals;
+ 
     protected World world;
     protected List<Animal> sleepingAnimals;
     protected int capacity;
@@ -36,12 +39,11 @@ public abstract class Habitat implements Actor, NonBlocking {
 
     @Override 
     public void act(World world) {
-        // sørger for at fjerne dyr fra Habitat når de dør (for at undgå fejl fra World)
-        for(Animal sleeping_animal : sleepingAnimals) {
-            if(!world.contains(sleeping_animal)) {
-                sleepingAnimals.remove(sleeping_animal); 
-            }
-        }
+        this.world = world; 
+    }
+
+    public void animalDeath(Animal animal) {
+        animals.remove(animal); 
     }
 
     public void enter(Animal animal) {

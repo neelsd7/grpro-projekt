@@ -37,7 +37,7 @@ public class Wolf extends Hunter {
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Grass.class); food.add(BerryBush.class); food.add(Rabbit.class); food.add(Carcass.class); 
-        super(false, 400, new int[] {50, 70}, food, 3, 20, 25);
+        super(false, 300, new int[] {50, 70}, food, 3, 20, 25);
     }
 
     public void hunt() {
@@ -46,6 +46,7 @@ public class Wolf extends Hunter {
             target = null; 
             objective = "eat"; 
             hunt_ongoing = false; 
+            return; 
         }
 
         // 1. Første ulv, der finder et target, starter en jagt
@@ -89,7 +90,7 @@ public class Wolf extends Hunter {
     private int wolvesAtTarget() {
         Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(target)); 
         int amount = 0; 
-        for(Wolf wolf: den.getWolves()) {
+        for(Wolf wolf : den.getWolves()) {
             if(surrounding_tiles.contains(world.getLocation(wolf))){
                 amount++; 
             }
@@ -101,7 +102,8 @@ public class Wolf extends Hunter {
     protected void reproduce() {
         // 1. leder efter artsfælle inden for udvidet radius
         if(mate == null) {
-            mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
+            Location l = searchSurroundingTiles(this, radius+2); 
+            if(l != null) mate = world.getTile(searchSurroundingTiles(this, radius+2)); 
             if(mate == null || !(den.getWolves().contains(mate))) {
                 moveRandomly(); 
                 return; 
@@ -135,7 +137,7 @@ public class Wolf extends Hunter {
                 den.addWolf(baby); 
                 world.setTile(l, baby);
             }
-            energy += 20; 
+            hunger += 20; 
 
             // nedenstående burde være noget i stil med: this.sleep(3); w_mate.sleep(3); 
             // så man kan se, at de går ind og ud af hulen. 

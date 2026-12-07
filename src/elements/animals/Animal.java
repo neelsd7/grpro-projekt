@@ -29,8 +29,7 @@ import elements.vegetation.Plant;
 public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected final int MAX_AGE; 
     protected int age; 
-    protected final int[] ENERGY_LEVELS; 
-    protected int energy; 
+    protected int hunger; 
     protected List<Class<?>> food; 
     protected int reproduce_timer; 
     protected int radius; 
@@ -51,11 +50,10 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Random r = new Random(); 
 
         MAX_AGE = max_age; 
-        ENERGY_LEVELS = energy_levels; 
 
         // input er ikke implementeret endnu 
         age = input ? r.nextInt(MAX_AGE/2) : 0; 
-        energy = input ? r.nextInt(ENERGY_LEVELS[1]) + ENERGY_LEVELS[0] : ENERGY_LEVELS[1]+10; 
+        hunger = age; 
         
         this.food = food;
         this.radius = radius; 
@@ -70,16 +68,19 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     public void act(World world) {
         this.world = world; 
         age++; 
-        if(!is_sleeping) energy --; 
+        if(!is_sleeping) hunger++; 
 
         objective = findObjective(); 
         if(liveStep()) live(); 
 
-        if(age > MAX_AGE || energy == 0) die();  
+        if(age > MAX_AGE || hunger > MAX_AGE) die();  
     }
 
+    // unge dyr og gamle dyr er langsommere end voksne dyr 
     private boolean liveStep() {
-        return energy < ENERGY_LEVELS[0] && age % 3 == 0 || energy > ENERGY_LEVELS[0] && energy < ENERGY_LEVELS[1] && age % 2 == 0 || energy > ENERGY_LEVELS[1]; 
+        boolean young = age > MAX_AGE/0.25; 
+        boolean old = age > MAX_AGE/0.75; 
+        return (!young && !old) || (young || old) && age % 2 == 0; 
     }
 
     protected String findObjective() {
@@ -137,17 +138,12 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     protected boolean targetAlive() {
-        try {
-            world.isOnTile(target);
-            return true; 
-        } catch (IllegalArgumentException e) {
-            return false; 
-        }
+        return world.getEntities().get(target) != null; 
     }
 
-    private void eatPlant() {
+    protected void eatPlant() {
         world.delete(target); 
-        energy += food_energy.get(target.getClass());
+        hunger -= food_energy.get(target.getClass());
         
         target = null; 
         resetObjective(); // dyret har spist op
@@ -176,10 +172,11 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
-    protected void die() {
+    private void die() {
         Location l = world.getLocation(this); 
         world.delete(this); 
-        world.setTile(l, new Carcass(true, animal_health.get(this.getClass()))); 
+        world.setTile(l, new Carcass(age)); 
+        if(habitat != null) habitat.animalDeath(this);
     }
 
     // returnerer true når dyret sover (til override)
