@@ -3,7 +3,6 @@ package elements.animals;
 import java.util.List;
 
 import elements.habitats.Beehive;
-import elements.habitats.WolfDen;
 import elements.vegetation.FlowerBush;
 
 import java.awt.Color;
@@ -36,6 +35,7 @@ public class Bee extends Animal{
         sleep_timer = 0; 
     }
 
+    @Override
     protected void live() { 
         if(objective.equals("deposit")) {
             if(moveToX(beehive)) {
@@ -63,8 +63,8 @@ public class Bee extends Animal{
                 }
             }
         }
+        super.live(); 
     }
-
 
     @Override 
     protected void eatPlant() {
@@ -87,12 +87,6 @@ public class Bee extends Animal{
 
     @Override 
     public DisplayInformation getInformation() {
-        if (age > 10) {
-            return new DisplayInformation(Color.yellow, "bee-small", false);
-        } else {
-            return new DisplayInformation(Color.yellow, "bee", false);
-        }
+        return new DisplayInformation(Color.yellow, "bee-small", false);
     }
-
-    
 }

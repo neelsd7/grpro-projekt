@@ -1,6 +1,8 @@
 package setup;
 
+import elements.animals.Bee;
 import elements.animals.Wolf;
+import elements.habitats.Beehive;
 import elements.habitats.WolfDen;
 
 import java.util.ArrayList;
@@ -30,48 +32,14 @@ public class ElementPlacer {
         for(Input element : elements) {
             if(element.isWolf()) {
                 placeWolves(element); 
+            } else if (element.getType().equals("bee")) {
+                placeBees(element); 
             } else if (element.hasCoordinates() || element.getType().equals("bear")) {
                 placeAtCoordinates(element); 
             } else {
                 placeRandomly(element); 
             }
         }
-    }
-
-    /*
-    ElementPlacer skal tage prioritere visse elementer for at undgå IllegalArgumentException fra World: 
-        1. elementer med bestemte koordinater
-        2. pladskrævende elementer (ulve, da de skal have en den)
-        3. sæt til sidst de tilfældige elementer
-
-    brug public boolean randomPlacement() fra Input
-    */
-    private List<Input> priority(List<Input> elements) {
-        List<Input> p1 = new ArrayList<>(); 
-        List<Input> p2 = new ArrayList<>(); 
-        List<Input> p3 = new ArrayList<>(); 
-
-        for(Input element : elements) {
-            if(element.hasCoordinates() || element.getType().equals("bear")) {
-                p1.add(element); 
-            } else if (element.isWolf()) {
-                p2.add(element); 
-            } else {
-                p3.add(element); 
-            }
-        }
-
-        elements = new ArrayList<>(); 
-        for(Input p : p1) {
-            elements.add(p); 
-        }
-        for(Input p : p2) {
-            elements.add(p); 
-        }
-        for(Input p : p3) {
-            elements.add(p); 
-        }
-        return elements; 
     }
 
     // placerer en række elementer på tilfældige pladser 
@@ -127,6 +95,35 @@ public class ElementPlacer {
             world.setTile(neighbors.removeFirst(), wolf); 
         }
     }
+    
+    private void placeBees(Input element) {
+        int amount = element.getAmount();
+
+        // opretter alle wolf objekter i flokken og samler i en list
+        List<Bee> bees = new ArrayList<>(); 
+        for(int i = 0; i < amount; i++) {
+            bees.add(new Bee()); 
+        }
+
+        // 1. placer WolfDen -- tilfældigt men med betingelser
+        Beehive bh = new Beehive(bees); // skal være WolfDen(pack)
+        r = new Random(); 
+        Location l = new Location(r.nextInt(size), r.nextInt(size)); 
+        world.setCurrentLocation(l);
+
+        // pladsen er optager || ikke nok frie pladser til alle ulve || anden flok for tæt på
+        while(!(world.isTileEmpty(l)) || amount > world.getEmptySurroundingTiles().size() || packNearby() ) {
+            l = new Location(r.nextInt(size), r.nextInt(size));  
+            world.setCurrentLocation(l);
+        }
+        world.setTile(l, bh); 
+
+        // 2. placer alle ulve i flokken i nabotiles til deres WolfDen
+        List<Location> neighbors = new LinkedList<>(world.getEmptySurroundingTiles()); 
+        for(Bee bee : bees) {
+            world.setTile(neighbors.removeFirst(), bee); 
+        }
+    }
 
     private boolean packNearby() {
         // der må ikke være en ulveflok i nærheden (radius 2)
@@ -136,5 +133,41 @@ public class ElementPlacer {
             }
         }
         return false; 
+    }
+
+    /*
+    ElementPlacer skal tage prioritere visse elementer for at undgå IllegalArgumentException fra World: 
+        1. elementer med bestemte koordinater
+        2. pladskrævende elementer (ulve, da de skal have en den)
+        3. sæt til sidst de tilfældige elementer
+
+    brug public boolean randomPlacement() fra Input
+    */
+    private List<Input> priority(List<Input> elements) {
+        List<Input> p1 = new ArrayList<>(); 
+        List<Input> p2 = new ArrayList<>(); 
+        List<Input> p3 = new ArrayList<>(); 
+
+        for(Input element : elements) {
+            if(element.hasCoordinates() || element.getType().equals("bear")) {
+                p1.add(element); 
+            } else if (element.isWolf() || element.getType().equals("bee")) {
+                p2.add(element); 
+            } else {
+                p3.add(element); 
+            }
+        }
+
+        elements = new ArrayList<>(); 
+        for(Input p : p1) {
+            elements.add(p); 
+        }
+        for(Input p : p2) {
+            elements.add(p); 
+        }
+        for(Input p : p3) {
+            elements.add(p); 
+        }
+        return elements; 
     }
 }
