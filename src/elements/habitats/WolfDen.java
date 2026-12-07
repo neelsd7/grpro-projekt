@@ -4,7 +4,6 @@ import java.util.Set;
 
 import elements.animals.Animal;
 import elements.animals.Wolf;
-
 import java.util.List;
 
 import itumulator.world.World;
@@ -21,6 +20,7 @@ public class WolfDen extends Habitat{
     public WolfDen(List<Wolf> wolves) {
         super(); // opretter sleepingAnimals osv. i Holes (enter, exit og isInside arves derfra)
         this.wolves = wolves;
+        
         
         for(Wolf wolf : wolves) {
             wolf.setHabitat(this); 
