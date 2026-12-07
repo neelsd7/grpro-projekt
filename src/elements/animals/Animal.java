@@ -110,12 +110,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     protected boolean eat() {
         Object potential_target = foodWithinRadius(); 
-        boolean target_alive = false; 
-        try {
-            world.isOnTile(target);
-            target_alive = true; 
-        } catch (IllegalArgumentException e) {}
-        if(target == null && target_alive) throw new IllegalArgumentException("noget er sket i eat() som ikke burde være muligt"); 
+        boolean target_alive = targetAlive(); 
 
         if(!target_alive && potential_target == null){
             target = null; 
@@ -139,6 +134,15 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             }
         }
         return false; // target er Carcass
+    }
+
+    protected boolean targetAlive() {
+        try {
+            world.isOnTile(target);
+            return true; 
+        } catch (IllegalArgumentException e) {
+            return false; 
+        }
     }
 
     private void eatPlant() {

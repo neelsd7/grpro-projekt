@@ -41,6 +41,13 @@ public class Wolf extends Hunter {
     }
 
     public void hunt() {
+        if(!targetAlive()) { // dette skal gøres på en bedre måde
+            System.out.println("hunt/wolf : !targetAlive()"); 
+            target = null; 
+            objective = "eat"; 
+            hunt_ongoing = false; 
+        }
+
         // 1. Første ulv, der finder et target, starter en jagt
         if(!hunt_ongoing) {
             hunt_ongoing = true; 
