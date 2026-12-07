@@ -13,6 +13,8 @@ import itumulator.world.World;
 public class WolfDen extends Habitat{
     private List<Wolf> wolves;
     private Wolf leader; 
+    private int radius = 3; // radius for hvor langt ulvene kan ses fra deres den, bruges i testen
+    
 
     // måske en liste til at holde styr på hulerne?
 
@@ -40,6 +42,9 @@ public class WolfDen extends Habitat{
 
     public void addWolf(Wolf wolf) {
         wolves.add(wolf);
+    }
+    public int getRadius(){
+        return radius; 
     }
 
     public boolean removeWolf(Wolf wolf) {
