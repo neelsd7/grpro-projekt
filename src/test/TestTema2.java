@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.ArrayList;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
@@ -41,10 +42,10 @@ import elements.vegetation.Grass;
 - K2-1c. Ulve jager andre dyr og spiser dem for at opnå energi.
 - K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken. Når inputfilen
 beskriver (på en enkelt linje) at der skal placeres flere ulve, bør disse automatisk være
-i samme flok.
+i samme flok. ----- test lavet
 - K2-3a. Ulve og deres flok, tilhører en ulvehule, det er også her de formerer sig. Ulve
 ’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
-hinanden.
+hinanden. ----- test lavet
 
 ----------------Bjørne----------------
 - K2-4a. Bjørne kan placeres på kortet når input filerne beskriver dette.
@@ -52,7 +53,7 @@ hinanden.
 ligesom ulve, og spiser også alt.
 - K2-5a. Bjørnen er meget territoriel, og har som udgangspunkt ikke et bestemt sted den
 ’bor’. Den knytter sig derimod til et bestemt område og bevæger sig sjældent ud herfra.
-Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
+Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet. ------ test lavet
 - K2-6a. Dertil spiser bjørne også bær fra buske (såsom blåbær og hindbær) når de gror
 i området. Bær er en god ekstra form for næring for bjørnen (om end det ikke giver
 samme mængde energi som når de spiser kød), men som det er med buske går der tid
@@ -121,8 +122,10 @@ public class TestTema2 {
         World world = p.getWorld();
 
         Wolf wolf = new Wolf();
-        WolfDen den = new WolfDen();
-
+        List<Wolf> pack = new ArrayList<>();
+        pack.add(wolf);
+        WolfDen den = new WolfDen(pack);
+     
         Location l1 = new Location(1,1);
         Location l2 = new Location(2,2);
 
