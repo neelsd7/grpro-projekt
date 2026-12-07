@@ -9,6 +9,7 @@ import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
+import elements.vegetation.Fungi;
 import elements.vegetation.Grass;
 import setup.*; 
 import itumulator.executable.DisplayInformation;
@@ -74,9 +75,11 @@ public class Main {
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         DisplayInformation bee = new Bee().getInformation();
+        DisplayInformation fungi = new Fungi().getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
+        p.setDisplayInformation(Fungi.class, fungi);
         p.setDisplayInformation(Bee.class, bee);
         p.setDisplayInformation(Honey.class, honey);
         p.setDisplayInformation(Beehive.class, beehive);

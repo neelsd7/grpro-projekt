@@ -37,7 +37,6 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
         if(!world.isOnTile(this)) return; 
         
         // tjek om der er en svamp i nærheden her
-
         decompose(); 
 
         if(mass <= 0) {
@@ -55,10 +54,15 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
 
     private void die() {
         Location l = world.getLocation(this); 
-        world.delete(this); 
         if(hasFungi) {
+<<<<<<< Updated upstream
             if(world.containsNonBlocking(l)) world.delete(world.getNonBlocking(l)); 
+=======
+            world.delete(this);
+>>>>>>> Stashed changes
             world.setTile(l, new Fungi()); 
+        } else {
+            world.delete(this); 
         }
     }
 

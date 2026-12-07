@@ -27,7 +27,11 @@ public class Bee extends Animal{
     private Beehive beehive;
 
     public Bee() {
+<<<<<<< Updated upstream
         List<Class<?>> food = new ArrayList<>();
+=======
+        List<Class<?>> food = new ArrayList<>(); food.add(FlowerBush.class);
+>>>>>>> Stashed changes
         super(false, 40, new int[] {10, 15}, food, 10, 20);
     }
 

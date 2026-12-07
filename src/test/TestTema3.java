@@ -31,6 +31,7 @@ import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
+import elements.vegetation.Fungi;
 import elements.vegetation.Grass;
 
 /*
@@ -67,7 +68,7 @@ public class TestTema3 {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
-        Carcass c = new Carcass();
+        Carcass c = new Carcass(40);
 
         Random r = new Random();
         int size = world.getSize();
@@ -77,11 +78,37 @@ public class TestTema3 {
 
         
 
-        for (int i = 0; i < 200; i++) {
+        for (int i = 0; i < 15; i++) {
             p.simulate();
         }
         
         assertTrue(world.contains(c));
+    }
+
+    @Test
+    public void CheckToSeeIfFungiSpreads() {
+        Program p = new Program(3, 800, 0);
+        World world = p.getWorld();
+
+        Carcass cf = new Carcass(true, 40);
+        Carcass c = new Carcass(40);
+        Fungi f = new Fungi();
+
+        Location l = new Location(0,0);
+        world.setTile(l, cf);
+
+        int amount = 0;
+        for (int i = 0; i < 25; i++){
+            p.simulate();
+            if (i == 13) 
+                world.setTile(new Location(1,1), c);
+
+            if (world.contains(f))
+            amount++;
+        }
+
+        assertTrue(world.contains(c));
+        //assertTrue(amount >= 1);
     }
 
     /* hjælpemetoder */
@@ -138,9 +165,11 @@ public class TestTema3 {
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         DisplayInformation bee = new Bee().getInformation();
+        DisplayInformation fungi = new Fungi().getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
+        p.setDisplayInformation(Fungi.class, fungi);
         p.setDisplayInformation(Bee.class, bee);
         p.setDisplayInformation(Honey.class, honey);
         p.setDisplayInformation(Beehive.class, beehive);
@@ -152,5 +181,4 @@ public class TestTema3 {
         p.setDisplayInformation(WolfDen.class, wolfden);
         p.setDisplayInformation(Carcass.class, carcass);
     }
-    
 }

@@ -32,15 +32,19 @@ public class Fungi extends Plant implements DynamicDisplayInformationProvider{
 
     @Override 
     public void act(World world) {
+        super.act(world);
         grow_speed++;
 
         LocateCarcass();
+        if (CarcassLocatedSucessfully())
         PlaceFungi();
     }
 
     //Lokaliserer et nærliggende Carcass
     protected Location LocateCarcass() {
+        System.out.println("Pre-loc");
         Location l = world.getLocation(this);
+        System.out.println("After-loc");
         Set<Location> locations = world.getSurroundingTiles(l,3);
         for (Location location : locations) {
             if (world.getTile(location) instanceof Carcass) {
@@ -50,15 +54,26 @@ public class Fungi extends Plant implements DynamicDisplayInformationProvider{
         return CarcassLocation;
     }
 
+
     //Placerer en ny fungi på lokationen af en carcass
     protected void PlaceFungi() {
         Location l = world.getLocation(this);
         Location CarcassLocation = LocateCarcass();
-        if (!(world.getTile(CarcassLocation) instanceof Carcass)) {
+
+        if (world.isTileEmpty(CarcassLocation) && !world.containsNonBlocking(CarcassLocation)) {
              world.setTile(CarcassLocation, new Fungi());
         } else if (world.getNonBlocking(CarcassLocation) instanceof Grass) {
             world.delete(world.getNonBlocking(CarcassLocation));
             world.setTile(CarcassLocation, new Fungi());
+        }
+    }
+
+    private boolean CarcassLocatedSucessfully() {
+        Location l = LocateCarcass();
+        if (l != null) {
+            return true;
+        } else {
+            return false;
         }
     }
 

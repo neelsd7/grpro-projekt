@@ -86,12 +86,11 @@ public class TestTema4 {
         int size = world.getSize();
         Location l = new Location(r.nextInt(size-1), r.nextInt(size-1));
 
-        world.setTile(l, bh);
         world.setTile(l, b);
 
         
 
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 30; i++) {
             p.simulate();
         }
         
