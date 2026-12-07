@@ -100,7 +100,7 @@ et krav at kaniner når hen til deres huller.
     public void k12b_rabbits_die() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
-
+        
         Rabbit r1 = new Rabbit();
         int max_age = r1.getMaxAge(); 
         world.setTile(new Location(1,1), r1);  
@@ -108,7 +108,6 @@ et krav at kaniner når hen til deres huller.
         for(int i = 0; i < max_age + 10; i++) {
             p.simulate(); 
         }
-
         Map<Object, Location> map = world.getEntities(); 
         int rabbits = count(map.keySet(), Rabbit.class); 
         assertTrue(rabbits == 0); 

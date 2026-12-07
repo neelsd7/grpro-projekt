@@ -1,5 +1,6 @@
 package elements;
 import java.awt.Color;
+import java.util.Set;
 
 import elements.vegetation.Fungi;
 import itumulator.executable.DisplayInformation;
@@ -11,16 +12,16 @@ import itumulator.world.Location;
 public class Carcass implements Actor, DynamicDisplayInformationProvider {
     private World world; 
     private boolean hasFungi; 
+    private Fungi fungi; 
     private int mass; 
 
     public Carcass (boolean hasFungi, int mass) {
-        this.hasFungi = hasFungi; 
-
         if(mass == 0) {
             this.mass = 40; // default (til ådsler fra inputfiler)
         } else {
             this.mass = mass; 
         }
+        fungi = new Fungi(mass); 
     }
 
     public Carcass(int mass) {
@@ -34,14 +35,44 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         if(this.world == null) this.world = world; 
-        if(!world.isOnTile(this)) return; 
-        
-        // tjek om der er en svamp i nærheden her
-        decompose(); 
+        if(!world.isOnTile(this)) {
+            System.out.println("carcass findes ikke i world??"); 
+            return; 
+        }
 
+        // fungi setup (kun til input-filer)
+        if(fungi != null && !world.isOnTile(fungi)) {
+            placeFungi(); 
+        }
+
+        if(fungi == null && hasFungiSpore()) {
+            fungi = new Fungi(mass); 
+            placeFungi(); 
+        }
+        
+        decompose(); 
         if(mass <= 0) {
             die(); 
         }
+    }
+
+    private void placeFungi() {
+        Location l = world.getLocation(this); 
+        if(world.containsNonBlocking(l)) {
+            world.delete(world.getNonBlocking(l));
+        } 
+        world.setTile(l, fungi); 
+    }
+
+    // Lokaliserer en nærliggende fungi
+    private boolean hasFungiSpore() {
+        Set<Location> locations = world.getSurroundingTiles(world.getLocation(this), Fungi.radius());
+        for (Location location : locations) {
+            if (world.getTile(location) instanceof Fungi) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void decompose() {
@@ -53,12 +84,8 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     }
 
     private void die() {
-        Location l = world.getLocation(this); 
+        fungi.activate(); 
         world.delete(this); 
-        if(hasFungi) {
-            if(world.containsNonBlocking(l)) world.delete(world.getNonBlocking(l)); 
-            world.setTile(l, new Fungi()); 
-        }
     }
 
     public DisplayInformation getInformation() {
