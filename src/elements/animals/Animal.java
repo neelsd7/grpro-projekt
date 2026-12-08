@@ -79,7 +79,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     // unge dyr og gamle dyr er langsommere end voksne dyr 
     private boolean liveStep() {
-        boolean young = age > MAX_AGE/0.25; 
+        boolean young = age < MAX_AGE/0.25; 
         boolean old = age > MAX_AGE/0.75; 
         return (!young && !old) || (young || old) && age % 2 == 0; 
     }
