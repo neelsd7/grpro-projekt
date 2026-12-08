@@ -31,7 +31,7 @@ public class Bee extends Animal{
 
     public Bee() {
         List<Class<?>> food = new ArrayList<>(); food.add(FlowerBush.class);
-        super(false, 40, new int[] {10, 15}, food, 10, 20);
+        super(false, 40, food, 10, 20);
         made_baby = false; 
         sleep_timer = 0; 
     }

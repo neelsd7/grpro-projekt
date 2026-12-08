@@ -11,8 +11,8 @@ public class Hunter extends Animal {
     protected Integer carcass_health;  
     protected Object killed_target; 
 
-    public Hunter (boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer, int attack_damage) {
-        super(false, max_age, new int[] {50, 70}, food, radius, reproduce_timer);
+    public Hunter (boolean input, int max_age, List<Class<?>> food, int radius, int reproduce_timer, int attack_damage) {
+        super(false, max_age, food, radius, reproduce_timer);
         this.attack_damage = attack_damage; 
     }
 

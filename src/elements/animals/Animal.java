@@ -47,7 +47,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected Map<Class<?>, Integer> animal_health; 
     protected Map<Class<?>, Integer> food_energy; 
 
-    public Animal(boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer) {
+    public Animal(boolean input, int max_age, List<Class<?>> food, int radius, int reproduce_timer) {
         Random r = new Random(); 
 
         MAX_AGE = max_age; 
@@ -320,6 +320,10 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     public int getAge(){
         return age; 
+    }
+
+    public void setAge(int age) {
+        this.age = age; 
     }
 
     public int getRadius() {

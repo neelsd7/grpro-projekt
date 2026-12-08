@@ -27,7 +27,7 @@ import itumulator.world.Location;
 public class Rabbit extends Animal {
     public Rabbit() {
         List<Class<?>> food = new ArrayList<>(); food.add(Grass.class);         
-        super(false, 100, new int[] {30, 50}, food, 3, 15);
+        super(false, 100, food, 3, 15);
     }
 
     @Override 

@@ -37,7 +37,7 @@ public class Wolf extends Hunter {
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Grass.class); food.add(BerryBush.class); food.add(Rabbit.class); food.add(Carcass.class); 
-        super(false, 300, new int[] {50, 70}, food, 3, 20, 25);
+        super(false, 300, food, 3, 20, 25);
     }
 
     public void hunt() {

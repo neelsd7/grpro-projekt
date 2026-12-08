@@ -30,7 +30,7 @@ public class Bear extends Hunter  {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
+        super(false, 400, food, 5, Integer.MAX_VALUE, 50);
 
         start_location = new Location(x,y); 
     }
@@ -39,7 +39,8 @@ public class Bear extends Hunter  {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
+        super(false, 400, food, 5, Integer.MAX_VALUE, 50);
+
     }
 
     public void setLocation(int x, int y) {
