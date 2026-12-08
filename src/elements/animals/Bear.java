@@ -40,7 +40,6 @@ public class Bear extends Hunter  {
         food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
         super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
-
     }
 
     public void setLocation(int x, int y) {

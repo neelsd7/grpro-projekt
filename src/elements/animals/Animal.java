@@ -68,7 +68,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
-        age++; 
+        age++; hunger --; 
         if(!is_sleeping) hunger++; 
 
         objective = findObjective(); 

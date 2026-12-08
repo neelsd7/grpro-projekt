@@ -64,12 +64,6 @@ public class Rabbit extends Animal {
             habitat = null; 
         }
     }
-    
-    //Kaninen våger vha. Burrow-klassens exit()-funktion
-    protected void wakeUp() {
-        habitat.exit(this);
-        is_sleeping = false; 
-    }
 
     protected Object createBaby() {
         return new Rabbit(); 

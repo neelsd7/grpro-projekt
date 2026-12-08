@@ -25,8 +25,6 @@ public class Input {
         this.type = type.toLowerCase(); 
         this.amount = amount; 
         this.hasFungi = hasFungi; 
-
-        typeIsWolf(); 
     }
 
     // eksempel: grass 10-15
@@ -36,8 +34,6 @@ public class Input {
 
         Random r = new Random(); 
         amount =  min + r.nextInt(max - min); 
-        
-        typeIsWolf(); 
     }
 
     // eksempel: Bear 1 (3,5)
@@ -45,12 +41,10 @@ public class Input {
         this.type = type.toLowerCase(); 
         this.hasFungi = hasFungi; 
         amount = 1; 
-
         this.coordinates = coordinates; 
-        typeIsWolf(); 
     }
 
-    private void typeIsWolf()  {
+    public void typeIsWolf()  {
         if(type.equals("wolf")) {
             isWolf = true; 
         } else {
