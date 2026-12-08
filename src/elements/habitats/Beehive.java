@@ -55,6 +55,10 @@ public class Beehive extends Habitat {
         bees.add(bee);
     }
 
+    public void setTile(Bee bee) {
+        world.setTile(world.getLocation(this), bee);
+    }
+
     public boolean removeBee(Bee bee) {
         if (!this.bees.contains(bee)) {
             return false;

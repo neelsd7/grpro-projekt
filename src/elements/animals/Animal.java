@@ -19,6 +19,7 @@ import elements.Carcass;
 import elements.Honey;
 import elements.habitats.Habitat;
 import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import elements.vegetation.Plant;
 
@@ -142,7 +143,11 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     protected void eatPlant() {
-        world.delete(target); 
+        if(target instanceof Bush) {
+            world.remove(target); 
+        } else {
+            world.delete(target); 
+        }
         hunger -= food_energy.get(target.getClass());
         
         target = null; 
@@ -172,7 +177,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     }
 
     // fjerner dette dyr fra verden og sætter en carcass på pladsen 
-    private void die() {
+    protected void die() {
         Location l = world.getLocation(this); 
         world.delete(this); 
         world.setTile(l, new Carcass(age)); 

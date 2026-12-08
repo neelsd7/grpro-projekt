@@ -9,8 +9,9 @@ public class Bush extends Plant {
 
     protected BerryBush berry_bush; 
     protected FlowerBush flower_bush; 
+    protected Bush empty_bush; 
     
-    protected Bush bush; 
+    protected Bush current_bush; 
 
     public Bush() {
         super(10); 
@@ -24,14 +25,14 @@ public class Bush extends Plant {
         grow_cooldown--; 
 
         if(world.getNonBlocking(location) == null) {
-            world.setTile(location, bush); 
+            world.setTile(location, current_bush); 
         }
     }
 
     // tjekker om bær er blevet spist
     private void removeBerries() {
-        if(bush.equals(berry_bush) && !world.contains(berry_bush)) { 
-            bush = this; 
+        if(current_bush.equals(berry_bush) && !world.isOnTile(berry_bush)) { 
+            current_bush = empty_bush; 
         } 
     }
 
@@ -42,10 +43,10 @@ public class Bush extends Plant {
             grow_cooldown = GROW_SPEED; 
 
             // normal busk --> blomsterbusk 
-            if(bush.equals(this)) {
-                bush = flower_bush; 
-            } else if(bush.equals(flower_bush)) { // blomsterbusk --> bærbusk
-                bush = berry_bush; 
+            if(current_bush.equals(this)) {
+                current_bush = flower_bush; 
+            } else if(current_bush.equals(flower_bush)) { // blomsterbusk --> bærbusk
+                current_bush = berry_bush; 
             }
         }
     }
