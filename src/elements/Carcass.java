@@ -86,7 +86,7 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     }
 
     private void die() {
-        fungi.activate(); 
+        if(fungi != null) fungi.activate(); 
         world.delete(this); 
     }
 

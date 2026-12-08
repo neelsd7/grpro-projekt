@@ -2,6 +2,7 @@ package elements.animals;
 
 import java.util.List;
 
+import elements.Carcass;
 import elements.habitats.Beehive;
 import elements.vegetation.FlowerBush;
 
@@ -35,6 +36,13 @@ public class Bee extends Animal{
         sleep_timer = 0; 
     }
 
+    @Override 
+    protected void die() { // bier bør ikke efterlade et carcass
+        world.delete(this); 
+        if(habitat != null) habitat.animalDeath(this);
+    }
+
+
     @Override
     protected void live() { 
         if(objective.equals("deposit")) {
@@ -57,8 +65,8 @@ public class Bee extends Animal{
                 // reproduce i bikuben 
                 if(beehive.getBees().size() > 1) {
                     Bee baby = new Bee(); 
-                    world.setTile(new Location(1,1), baby);  // find en location 
                     beehive.addBee(baby); 
+                    beehive.setTile(baby); 
                     made_baby = true; 
                 }
             }

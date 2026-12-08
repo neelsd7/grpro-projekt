@@ -9,6 +9,7 @@ import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
+import elements.vegetation.FlowerBush;
 import elements.vegetation.Fungi;
 import elements.vegetation.Grass;
 import setup.*; 
@@ -21,6 +22,10 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
 
+
+/*
+ 2. bjørne skal have territorie */
+
 public class Main {
 
     public static void main(String[] args) { 
@@ -30,7 +35,7 @@ public class Main {
         int delay = 1700; 
 
         // henter info fra input-fil gennem InputReader objekt
-        File file = new File("resources/input/t3-2ab.txt");
+        File file = new File("resources/input/bees.txt");
         List<Input> input; 
         InputReader ir; 
         try {
@@ -65,8 +70,9 @@ public class Main {
         DisplayInformation grass = new DisplayInformation(Color.green, "grass", true); 
         DisplayInformation wolfden = new DisplayInformation(Color.green, "hole", true);
         DisplayInformation beehive = new DisplayInformation(Color.yellow, "ground-hive", false);
-        DisplayInformation berry = new DisplayInformation(Color.green, "bush-berries", true); 
-        DisplayInformation bush = new DisplayInformation(Color.green, "bush", true);
+        DisplayInformation berry = new DisplayInformation(Color.green, "bush-berries", false); 
+        DisplayInformation bush = new DisplayInformation(Color.green, "bush", false);
+        DisplayInformation flower = new DisplayInformation(Color.green, "bush", false);
         DisplayInformation honey = new DisplayInformation(Color.yellow, "grass-honey", false);
 
         // dynamiske displays 
@@ -85,6 +91,7 @@ public class Main {
         p.setDisplayInformation(Beehive.class, beehive);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
+        p.setDisplayInformation(FlowerBush.class, flower);
         p.setDisplayInformation(BerryBush.class, berry);
         p.setDisplayInformation(Bush.class, bush);
         p.setDisplayInformation(Wolf.class, wolf);

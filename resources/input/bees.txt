@@ -1,5 +1,5 @@
 10
 bee 3
 bee 2
-berry 3
+berry 7
 bear 1
