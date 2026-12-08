@@ -30,6 +30,7 @@ public abstract class Habitat implements Actor, NonBlocking {
     public Habitat() {
         sleepingAnimals = new ArrayList<>();
         capacity = 3;
+        this.animals = new ArrayList<>();
     }
 
     public Habitat(Location location) {
