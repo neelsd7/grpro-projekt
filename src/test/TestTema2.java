@@ -92,6 +92,65 @@ public class TestTema2 {
     }
 
     @Test 
+    public void k2_1b_WolvesDie() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+        
+        Wolf w1 = new Wolf();
+        int max_age = w1.getMaxAge(); 
+        world.setTile(new Location(1,1), w1);  
+
+        for(int i = 0; i < max_age + 10; i++) {
+            p.simulate(); 
+        }
+        Map<Object, Location> map = world.getEntities(); 
+        int Wolf = count(map.keySet(), Wolf.class); 
+        assertTrue(Wolf == 0); 
+        assertTrue(w1.getAge() == max_age + 1); 
+       
+    }
+
+    @Test 
+    public void DoseBearsDie(){
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+        
+        Bear b1 = new Bear();
+        int max_age = b1.getMaxAge(); 
+        world.setTile(new Location(1,1), b1);  
+
+        for(int i = 0; i < max_age + 10; i++) {
+            p.simulate(); 
+        }
+        Map<Object, Location> map = world.getEntities(); 
+        int Bear = count(map.keySet(), Bear.class); 
+        assertTrue(Bear == 0); 
+        assertTrue(b1.getAge() == max_age + 1); 
+    }
+
+    @Test 
+    public void k2_6a_BearsEatBerries() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear = new Bear(1,1);
+        BerryBush bush = new BerryBush();
+
+        Random r = new Random();
+        int size = world.getSize();
+
+        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1));
+        world.setTile(l, bear);
+        world.setTile(l, bush);
+
+        for (int i = 0; i < 10; i++) {
+            p.simulate();
+        }
+
+        assertFalse(world.contains(bush));
+    }
+
+    @Test 
     public void k2_2a_WolvesArePackAnimals() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
@@ -116,31 +175,77 @@ public class TestTema2 {
         assertTrue(world.contains(wolf2));
     }
 
-    @Test 
+    @Test
     public void k2_3a_WolvesHaveDens() {
-        Program p = createEmptyProgram();
-        World world = p.getWorld();
 
         Wolf wolf = new Wolf();
         List<Wolf> pack = new ArrayList<>();
         pack.add(wolf);
         WolfDen den = new WolfDen(pack);
-     
+
+        // ulven hører til hulen
+        assertEquals(den, wolf.getHabitat());
+        // hulen kender ulven
+        assertTrue(den.getWolves().contains(wolf));
+    }
+
+    @Test 
+    public void k2_1a_WolvesCanBePlacedOnMap() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf wolf = new Wolf();
+        Location l = new Location(1,1);
+        world.setTile(l, wolf);
+
+        assertTrue(world.contains(wolf));
+        assertEquals(l, world.getLocation(wolf));
+    }
+
+    @Test 
+    public void k2_4a_BearsCanBePlacedOnMap() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear = new Bear(1,1);
+        Location l = new Location(1,1);
+        world.setTile(l, bear);
+
+        assertTrue(world.contains(bear));
+        assertEquals(l, world.getLocation(bear));
+    }
+
+    @Test 
+    public void k2_3a2_WolvesFightOtherPacks() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf wolf1 = new Wolf();
+        Wolf wolf2 = new Wolf();
+
+        List<Wolf> pack1 = new ArrayList<>();
+        pack1.add(wolf1);
+        WolfDen den1 = new WolfDen(pack1);
+
+        List<Wolf> pack2 = new ArrayList<>();
+        pack2.add(wolf2);
+        WolfDen den2 = new WolfDen(pack2);
+
         Location l1 = new Location(1,1);
         Location l2 = new Location(2,2);
 
-        world.setTile(l1, wolf);
-        world.setTile(l2, den);
+        world.setTile(l1, den1);
+        world.setTile(l2, den2);
 
         for (int i = 0; i < 10; i++) {
             p.simulate();
             // world.getSurroundingTiles(l, radius) er området ulvene burde være 
-            assertTrue(world.getSurroundingTiles(l1, wolf.getRadius()).contains(world.getLocation(wolf))); 
-            assertTrue(world.getSurroundingTiles(l2, den.getRadius()).contains(world.getLocation(den))); 
+            assertTrue(world.getSurroundingTiles(l1, den1.getRadius()).contains(world.getLocation(den1))); 
+            assertTrue(world.getSurroundingTiles(l2, den2.getRadius()).contains(world.getLocation(den2))); 
         }
         
-        assertTrue(world.contains(wolf));
-        assertTrue(world.contains(den));
+        assertTrue(world.contains(den1));
+        assertTrue(world.contains(den2));
     }
 
     /* hjælpemetoder */
