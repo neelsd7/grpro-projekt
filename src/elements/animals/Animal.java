@@ -180,7 +180,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected void die() {
         Location l = world.getLocation(this); 
         world.delete(this); 
-        world.setTile(l, new Carcass(age)); 
+        world.setTile(l, new Carcass(age/4)); 
         if(habitat != null) habitat.animalDeath(this);
     }
 

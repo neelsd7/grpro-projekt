@@ -35,29 +35,26 @@ import elements.vegetation.Fungi;
 import elements.vegetation.Grass;
 
 /*
-----------------Ulve----------------
-- K2-1a. Ulve kan placeres på kortet når input filerne beskriver dette.
-- K2-1b. Ulve kan dø, hvilket resulterer I at de fjernes fra verdenen.
-- K2-1c. Ulve jager andre dyr og spiser dem for at opnå energi.
-- K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken. Når inputfilen
-beskriver (på en enkelt linje) at der skal placeres flere ulve, bør disse automatisk være
-i samme flok.
-- K2-3a. Ulve og deres flok, tilhører en ulvehule, det er også her de formerer sig. Ulve
-’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
-hinanden.
+----------- Ådsler -----------
+- K3-1a. Opret ådsler, som placeres på kortet når input filerne beskriver dette.
+- K3-1b. Når dyr dør nu, skal de efterlade et ådsel. Ådsler kan spises ligesom dyr kunne tidligere, dog afhænger mængden af ’kød’ af hvor stort dyret der døde er.
+Således spises dyr ikke direkte længere når det slås ihjel, i stedet spises ådslet.
+Alle dyr som er kødædende spiser ådsler.
 
-----------------Bjørne----------------
-- K2-4a. Bjørne kan placeres på kortet når input filerne beskriver dette.
-- K2-4b. Bjørne jager3
-ligesom ulve, og spiser også alt.
-- K2-5a. Bjørnen er meget territoriel, og har som udgangspunkt ikke et bestemt sted den
-’bor’. Den knytter sig derimod til et bestemt område og bevæger sig sjældent ud herfra.
-Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
-- K2-6a. Dertil spiser bjørne også bær fra buske (såsom blåbær og hindbær) når de gror
-i området. Bær er en god ekstra form for næring for bjørnen (om end det ikke giver
-samme mængde energi som når de spiser kød), men som det er med buske går der tid
-før bær gror tilbage. */
+- K3-1c. Ådsler bliver dårligere med tiden og nedbrydes helt – selvom det ikke er spist op (altså forsvinder det)! 
+Det forsvinder naturligvis også hvis det hele er spist.
 
+----------- Svampe -----------
+- K3-2a. Udover at ådsler nedbrydes, så hjælper svampene til. 
+Således kan der opstå svampe I et ådsel. Dette kan ikke ses på selve kortet, men svampen lever I selve ådslet.
+Når ådslet er nedbrudt (og forsvinder), kan den ses som en svamp placeret på kortet, der hvor ådslet lå.
+For at læse inputfilerne skal du sikre dig, at et ådsel kan indlæses med svamp.
+
+- K3-2b. Svampe kan kun overleve, hvis der er andre ådsler den kan sprede sig til i nærheden. 
+Er dette ikke tilfældet, vil svampen også dø efter lidt tid. 
+Desto større ådslet er, desto længere vil svampen leve efter ådslet er væk. 
+Da svampen kan udsende sporer, kan den række lidt længere end kun de omkringliggende pladser.
+*/
 
 public class TestTema3 {
 
@@ -65,6 +62,17 @@ public class TestTema3 {
     public void CheckToSeeIfCarcassSpawnsFromInputFiles() { //K3-1a
         File file = new File("resources/input/t3-1a.txt");
         Program p = createProgramFromFile(file);
+        World world = p.getWorld();
+
+
+        for (int i = 0; i < 10; i++) {
+            p.simulate();
+        }
+
+        Map<Object, Location> map = world.getEntities();
+        int NewCarcassAmount = count(map.keySet(), Carcass.class);
+
+        assertTrue(NewCarcassAmount >= 2 && NewCarcassAmount <= 5);
     }
 
     @Test 
@@ -101,7 +109,8 @@ public class TestTema3 {
         Location l = new Location(1,1);
         world.setTile(l, w);
 
-        for (int i = 0; i < 110; i++) {
+        //Testen kører til ulven har nået sin MaxAge
+        for (int i = 0; i < 305; i++) {
             p.simulate();
         }
         
@@ -177,7 +186,7 @@ public class TestTema3 {
         world.setTile(l, cf);
         world.setTile(lo, c);
 
-        for (int i = 0; i < 30; i++){
+        for (int i = 0; i < 20; i++){
             p.simulate();
         }
 
@@ -244,7 +253,7 @@ public class TestTema3 {
         DisplayInformation wolf = new Wolf().getInformation();
         DisplayInformation carcass = new Carcass().getInformation();
         DisplayInformation bee = new Bee().getInformation();
-        DisplayInformation fungi = new Fungi().getInformation();
+        DisplayInformation fungi = new Fungi(1).getInformation();
         
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
