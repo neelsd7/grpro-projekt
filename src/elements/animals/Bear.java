@@ -40,20 +40,25 @@ public class Bear extends Hunter  {
 
     }
 
+    @Override 
+    protected String findObjective() {
+        Location l = world.getLocation(this); 
+        if(!world.getSurroundingTiles(l, radius).contains(l)) {
+            return "move_to_territory"; 
+        }
+        return super.findObjective(); 
+    }
+
+    @Override 
+    protected void live() {
+        if(objective.equals("move_to_territory") && moveToX(start_location)) {
+            resetObjective(); 
+        }
+    }
+
     public void setLocation(int x, int y) {
         start_location = new Location(x,y); 
     }
-
-
-    private void moveWithinTerritory() {
-        Set<Location> locations = world.getSurroundingTiles(start_location, 1);
-        List<Location> list = new ArrayList<>(locations);
-        Random r = new Random();
-        int rnd_number = r.nextInt(list.size());
-        Location l = list.get(rnd_number);
-        world.move(this,l);
-    }
-
 
     // K2-4a: hvordan bjørnen vises på kortet
     @Override
