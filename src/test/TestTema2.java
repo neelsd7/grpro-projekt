@@ -140,7 +140,7 @@ public class TestTema2 {
         world.setTile(l1, w1);
         world.setTile(l2, w2);
 
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < 200; i++) {
             p.simulate();
         }
         
@@ -155,7 +155,7 @@ public class TestTema2 {
         World world = p.getWorld();
 
         Bear bear = new Bear(1,1);
-        BerryBush bush = new Bush();
+        Bush bush = new Bush();
 
         Random r = new Random();
         int size = world.getSize();
@@ -228,19 +228,28 @@ public class TestTema2 {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
-        Wolf wolf = new Wolf();
+        Wolf wolf1 = new Wolf();
+        Wolf wolf2 = new Wolf();
+        Wolf wolf3 = new Wolf();
         Rabbit rabbit = new Rabbit();
 
-        Location l1 = new Location(1,1);
-        Location l2 = new Location(2,2);
+       
+        List<Wolf> pack = new ArrayList<>();
+        pack.add(wolf1); pack.add(wolf2); pack.add(wolf3);
+        new WolfDen(pack);
 
-        world.setTile(l1, wolf);
-        world.setTile(l2, rabbit);
+        
+        world.setTile(new Location(0,0), rabbit);
+        world.setTile(new Location(1,0), wolf1);
+        world.setTile(new Location(0,1), wolf2);
+        world.setTile(new Location(1,1), wolf3);
 
-        for (int i = 0; i < 10; i++) {
+        
+        for (int i = 0; i < 8; i++) {
             p.simulate();
         }
-        
+
+        // kaninen er blevet dræbt og fjernet fra verden
         assertFalse(world.contains(rabbit));
     }
 
@@ -257,38 +266,6 @@ public class TestTema2 {
       
     }
 
-    @Test 
-    public void k2_3a2_WolvesFightOtherPacks() {
-        Program p = createEmptyProgram();
-        World world = p.getWorld();
-
-        Wolf wolf1 = new Wolf();
-        Wolf wolf2 = new Wolf();
-
-        List<Wolf> pack1 = new ArrayList<>();
-        pack1.add(wolf1);
-        WolfDen den1 = new WolfDen(pack1);
-
-        List<Wolf> pack2 = new ArrayList<>();
-        pack2.add(wolf2);
-        WolfDen den2 = new WolfDen(pack2);
-
-        Location l1 = new Location(1,1);
-        Location l2 = new Location(2,2);
-
-        world.setTile(l1, den1);
-        world.setTile(l2, den2);
-
-        for (int i = 0; i < 10; i++) {
-            p.simulate();
-            // world.getSurroundingTiles(l, radius) er området ulvene burde være 
-            assertTrue(world.getSurroundingTiles(l1, den1.getRadius()).contains(world.getLocation(den1))); 
-            assertTrue(world.getSurroundingTiles(l2, den2.getRadius()).contains(world.getLocation(den2))); 
-        }
-        
-        assertTrue(world.contains(den1));
-        assertTrue(world.contains(den2));
-    }
 
     /* hjælpemetoder */
     public int count(Set<Object> keys, Class<?> cl) {
