@@ -17,7 +17,6 @@ import java.util.Set;
 
 import elements.Carcass;
 import elements.habitats.Habitat;
-import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import elements.vegetation.Plant;
@@ -303,8 +302,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Map<Class<?>, Integer> map = new HashMap<>(); 
         map.put(Carcass.class, 20); // per bid
         map.put(Grass.class, 5); 
-        map.put(BerryBush.class, 15); 
-        map.put(Honey.class, 10);
+        map.put(Bush.class, 5); 
         return map; 
     }
 

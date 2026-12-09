@@ -1,17 +1,11 @@
 package elements.animals;
 
-import java.util.List;
-
-import elements.Carcass;
 import elements.habitats.Beehive;
-import elements.vegetation.FlowerBush;
 
 import java.awt.Color;
 import java.util.ArrayList;
 
 import itumulator.executable.DisplayInformation;
-import itumulator.world.Location;
-import itumulator.world.World;
 
     /*
     Biers generelle funktionaliteter
@@ -25,15 +19,8 @@ import itumulator.world.World;
      */
 
 public class Bee extends Animal{
-    private Beehive beehive;
-    private boolean made_baby; 
-    private int sleep_timer; 
-
     public Bee() {
-        List<Class<?>> food = new ArrayList<>(); food.add(FlowerBush.class);
-        super(false, 40, food, 10, 20);
-        made_baby = false; 
-        sleep_timer = 0; 
+        super(false, 40, new ArrayList<>(), 10, 20);
     }
 
     @Override 
@@ -42,55 +29,8 @@ public class Bee extends Animal{
         if(habitat != null) habitat.animalDeath(this);
     }
 
-
-    @Override
-    protected void live() { 
-        if(objective.equals("deposit")) {
-            if(moveToX(beehive)) {
-                beehive.enter(this); 
-                beehive.addHoney(); 
-                objective = "sleep"; // tag pause
-            }
-        }
-        if(objective.equals("sleep")) {
-            sleep_timer++; 
-            if(sleep_timer < 5) {
-                super.sleep(); 
-            } else {
-                sleep_timer = 0; 
-                objective = "wake_up"; 
-                return; 
-            }
-            if(!made_baby) {
-                // reproduce i bikuben 
-                if(beehive.getBees().size() > 1) {
-                    Bee baby = new Bee(); 
-                    beehive.addBee(baby); 
-                    beehive.setTile(baby); 
-                    made_baby = true; 
-                }
-            }
-        }
-        super.live(); 
-    }
-
-    @Override 
-    protected void eatPlant() {
-        world.delete(target);         
-        target = null; 
-        objective = "deposit"; 
-    }
-
     public void setHabitat(Beehive b) {
-        beehive = b; 
-    }
-
-    public boolean HasBeenOnFlowerBush(World world) {
-        if (world.getNonBlocking(world.getLocation(this)) instanceof FlowerBush) {
-            return true;
-        } else {
-            return false;
-        }
+        super.habitat = b; 
     }
 
     @Override 

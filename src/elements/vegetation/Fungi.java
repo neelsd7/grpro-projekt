@@ -1,13 +1,7 @@
 package elements.vegetation;
 
 import java.awt.Color;
-import java.util.Set;
-
-import elements.Carcass;
 import itumulator.executable.DisplayInformation;
-import itumulator.executable.DynamicDisplayInformationProvider;
-import itumulator.world.World;
-import itumulator.world.Location;
 
 /*
     - K3-2a. Udover at ådsler nedbrydes, så hjælper svampene til. Således kan der opstå
@@ -20,7 +14,7 @@ import itumulator.world.Location;
     er, desto længere vil svampen leve efter ådslet er væk. Da svampen kan udsende
     sporer, kan den række lidt længere end kun de omkringliggende pladser. */
 
-public class Fungi extends Plant implements DynamicDisplayInformationProvider{
+public class Fungi extends Plant {
     private int mass; 
     private static int radius = 3; 
     private boolean active; 

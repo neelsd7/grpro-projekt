@@ -2,17 +2,14 @@ package elements.animals;
  
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.Random;
 
 import elements.Carcass;
-import elements.habitats.Burrow;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
-import itumulator.world.World;
 import itumulator.world.Location;
 
 /*
@@ -28,7 +25,7 @@ public class Bear extends Hunter  {
 
     public Bear(int x, int y) {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
         super(false, 400, food, 5, Integer.MAX_VALUE, 50);
 
@@ -37,7 +34,7 @@ public class Bear extends Hunter  {
 
     public Bear() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
         super(false, 400, food, 5, Integer.MAX_VALUE, 50);
 

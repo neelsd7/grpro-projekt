@@ -25,7 +25,6 @@ import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.BerryBush;
 import elements.vegetation.Grass;
 
 /*
