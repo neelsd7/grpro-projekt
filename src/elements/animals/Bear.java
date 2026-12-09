@@ -3,8 +3,6 @@ package elements.animals;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import java.util.Random;
 
 import elements.Carcass;
 import elements.vegetation.Bush;
