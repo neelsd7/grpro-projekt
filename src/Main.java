@@ -6,7 +6,6 @@ import elements.animals.Wolf;
 import elements.habitats.Beehive;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
 import elements.vegetation.Fungi;
 import elements.vegetation.Grass;
@@ -21,8 +20,6 @@ import java.io.FileNotFoundException;
 import java.util.List;
 
 
-/*
- 2. bjørne skal have territorie */
 
 public class Main {
 
