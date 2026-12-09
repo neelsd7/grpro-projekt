@@ -22,7 +22,6 @@ import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
 import elements.vegetation.Grass; 
-import elements.vegetation.BerryBush; 
 
 /*
     tester om verden bliver oprettet korrekt ved at tjekke: 

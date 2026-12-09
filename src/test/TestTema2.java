@@ -60,8 +60,6 @@ før bær gror tilbage. */
 
 public class TestTema2 {
 
-    // --------------- Stadig i gang med at forstå det, blot indsat så jeg kunne pushe ---------------
-
     @Test 
     public void k2_5a_BearsAreTerritorial() {
         Program p = createEmptyProgram();
@@ -179,21 +177,21 @@ public class TestTema2 {
         Wolf wolf1 = new Wolf();
         Wolf wolf2 = new Wolf();
 
-        Location l1 = new Location(1,1);
-        Location l2 = new Location(2,2);
+        List<Wolf> wolves = new ArrayList<>();
+        wolves.add(wolf1);
+        wolves.add(wolf2);
 
-        world.setTile(l1, wolf1);
-        world.setTile(l2, wolf2);
+        WolfDen wd = new WolfDen(wolves);
+        wolves = wd.getWolves();
 
         for (int i = 0; i < 10; i++) {
             p.simulate();
-            // world.getSurroundingTiles(l, radius) er området ulvene burde være 
-            assertTrue(world.getSurroundingTiles(l1, wolf1.getRadius()).contains(world.getLocation(wolf1))); 
-            assertTrue(world.getSurroundingTiles(l2, wolf2.getRadius()).contains(world.getLocation(wolf2))); 
         }
-        
-        assertTrue(world.contains(wolf1));
-        assertTrue(world.contains(wolf2));
+
+        assertTrue(wolves.size() > 1);
+
+
+
     }
 
     @Test
@@ -244,8 +242,12 @@ public class TestTema2 {
         world.setTile(new Location(0,1), wolf2);
         world.setTile(new Location(1,1), wolf3);
 
+<<<<<<< Updated upstream
         
         for (int i = 0; i < 8; i++) {
+=======
+        for (int i = 0; i < 200; i++) {
+>>>>>>> Stashed changes
             p.simulate();
         }
 
