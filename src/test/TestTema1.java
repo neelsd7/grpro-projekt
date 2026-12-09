@@ -54,6 +54,32 @@ kaniner. Huller bliver tilfældigt placeret når de indgår i en input fil.
 */
 public class TestTema1 {
 
+    @RepeatedTest(3)
+    public void test_t1_1a_place_grass(RepetitionInfo repetitionInfo) {
+        File file = new File("resources/input/t1-1a.txt"); 
+        World world = createWorldFromFile(file); 
+
+        // test size
+        int size_in_file = 5; 
+        assertEquals(size_in_file, world.getSize()); 
+
+        // test antal græs 
+        int grass_in_file = 3; 
+
+        Map<Object, Location> map = world.getEntities(); 
+
+        int grass_counted = count(map.keySet(), Grass.class); 
+        assertEquals(grass_in_file, grass_counted); 
+
+        // printer locations for at vise de er forskellige hver gang
+        System.out.println(repetitionInfo.getCurrentRepetition()); 
+        for(Object o : map.keySet()) {
+            if(o instanceof Grass) {
+                System.out.println(world.getLocation(o)); 
+            }
+        }
+    }
+
     @RepeatedTest(2)
     public void k11b_grass_speads() {
         File file = new File("resources/input/t1-1b.txt"); 
@@ -120,7 +146,7 @@ public class TestTema1 {
         Location l = new Location(r.nextInt(size-1), r.nextInt(size-1)); 
         world.setTile(l, rabbit);
         world.setTile(l, grass);
-        world.setTile(new Location(l.getX()+1, l.getY()), grass1);
+        world.setTile(new Location(l.getX()+2, l.getY()+2), grass1);
 
         for(int i = 0; i < 5; i++) {
             p.simulate(); 
@@ -133,26 +159,53 @@ public class TestTema1 {
     @Test
     public void k12d_rabbit_age_energy() {
         Program p = createEmptyProgram(); 
-        World world = p.getWorld();       
-
-        Rabbit rabbit = new Rabbit(); 
-        Grass grass = new Grass();
-        Grass grass1 = new Grass();
-
+        World world = p.getWorld();      
         Random r = new Random(); 
         int size = world.getSize(); 
 
-        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1)); 
-        world.setTile(l, rabbit);
-        world.setTile(l, grass);
-        world.setTile(new Location(l.getX()+1, l.getY()), grass1);
+        Rabbit rabbit = new Rabbit(); 
+        rabbit.setAge(0);
+        Location l = new Location(r.nextInt(size), r.nextInt(size)); 
+        world.setTile(l, rabbit); 
 
-        for(int i = 0; i < 5; i++) {
+
+        for(int i = 0; i < 8; i++) {
             p.simulate(); 
+        System.out.println(world.getLocation(rabbit)); 
+            
+            if(rabbit.getAge() % 2 == 0) {
+                assertFalse(world.getLocation(rabbit).equals(l)); 
+                l = world.getLocation(rabbit); 
+            }
         }
 
-        assertFalse(world.contains(grass)); 
-        assertFalse(world.contains(grass1)); 
+        System.out.println(world.getLocation(rabbit)); 
+        world.setDay();  
+        rabbit.setAge(26); 
+        for(int i = 0; i < 8; i++) {
+            p.simulate(); 
+        System.out.println(world.getLocation(rabbit)); 
+
+            assertFalse(world.getLocation(rabbit).equals(l)); 
+            l = world.getLocation(rabbit); 
+        }
+    }
+
+    @Test
+    public void k12e_rabbit_reproduce() {
+        Program p = createEmptyProgram(); 
+        World world = p.getWorld();       
+
+        Rabbit r0 = new Rabbit(); r0.setObjective("reproduce"); 
+        Rabbit r1 = new Rabbit(); r1.setObjective("reproduce"); 
+
+        world.setTile(new Location(1,1), r0);
+        world.setTile(new Location(1,2), r1);
+        
+        p.simulate(); 
+        p.simulate(); 
+
+        assertTrue(2 < count(world.getEntities().keySet(), Rabbit.class)); 
     }
 
     /*
@@ -214,5 +267,25 @@ et krav at kaniner når hen til deres huller.
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Rabbit.class, rabbit);
+    }
+
+    public World createWorldFromFile(File file) {
+        int size; int display_size = 800; int delay = 1000; 
+        List<Input> input; InputReader ir; 
+        try {
+            ir = new InputReader(file); 
+            size = ir.getSize(); 
+            input = ir.getInput(); 
+        } catch (FileNotFoundException e) {
+            size = 0; input = null; 
+            System.out.println("Fejl i file i Main.java. Lukker program. " + e.getMessage()); 
+            System.exit(0); 
+        }
+        Program p = new Program(size, display_size, delay);
+        World world = p.getWorld();         
+        
+        new ElementPlacer(world, input); // <--- vigtig for testen
+
+        return world; 
     }
 }

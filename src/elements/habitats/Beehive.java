@@ -2,7 +2,6 @@ package elements.habitats;
 
 import java.util.*;
 
-import elements.Honey;
 import elements.animals.Bee;
 import elements.animals.Wolf;
 import itumulator.world.Location;
@@ -29,19 +28,6 @@ public class Beehive extends Habitat {
         }
     }
 
-    //Placerer honning hvis størrelsen på bikuben er over 2
-    public void PlaceHoney(World world) {
-        Set<Location> locations = world.getEmptySurroundingTiles(world.getLocation(this));
-        if (honey_amount > 3) {
-            for (Location location : locations) {
-
-                if (world.isTileEmpty(location)) {
-                    world.setTile(location, new Honey());
-                    break;
-                }
-            }
-        }
-    }
 
     public void addHoney() {
         honey_amount ++; 

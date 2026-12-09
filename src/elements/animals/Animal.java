@@ -16,7 +16,6 @@ import java.util.Random;
 import java.util.Set;
 
 import elements.Carcass;
-import elements.Honey;
 import elements.habitats.Habitat;
 import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
@@ -188,7 +187,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected boolean sleep() {
         if(is_sleeping) return true; 
         
-        if (habitat != null && moveToX(habitat) && !habitat.isInside(this)) {
+        if (habitat != null && !habitat.isInside(this) && moveToX(habitat)) {
             habitat.setWorld(world); 
             habitat.enter(this);
             is_sleeping = true; 

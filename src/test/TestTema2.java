@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
 import elements.Carcass;
-import elements.Honey;
 import elements.animals.Bear;
 import elements.animals.Bee;
 import elements.animals.Rabbit;
