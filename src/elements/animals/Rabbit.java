@@ -3,14 +3,11 @@ package elements.animals;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import elements.habitats.Burrow;
-import elements.habitats.Habitat;
 import elements.vegetation.Grass;
 
 import itumulator.executable.DisplayInformation;
-import itumulator.world.World; 
 import itumulator.world.Location;
 
 /*
@@ -27,7 +24,7 @@ import itumulator.world.Location;
 public class Rabbit extends Animal {
     public Rabbit() {
         List<Class<?>> food = new ArrayList<>(); food.add(Grass.class);         
-        super(false, 100, new int[] {30, 50}, food, 3, 15);
+        super(false, 100, food, 3, 15);
     }
 
     @Override 
@@ -63,12 +60,6 @@ public class Rabbit extends Animal {
             // 3. ingen succes med 1. eller 2. 
             habitat = null; 
         }
-    }
-    
-    //Kaninen våger vha. Burrow-klassens exit()-funktion
-    protected void wakeUp() {
-        habitat.exit(this);
-        is_sleeping = false; 
     }
 
     protected Object createBaby() {

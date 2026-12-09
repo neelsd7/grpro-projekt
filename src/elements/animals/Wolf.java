@@ -11,7 +11,7 @@ import elements.Carcass;
 import elements.habitats.Habitat;
 import elements.habitats.HabitatFullException;
 import elements.habitats.WolfDen;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
@@ -36,8 +36,8 @@ public class Wolf extends Hunter {
 
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Grass.class); food.add(BerryBush.class); food.add(Rabbit.class); food.add(Carcass.class); 
-        super(false, 300, new int[] {50, 70}, food, 3, 20, 25);
+        food.add(Grass.class); food.add(Bush.class); food.add(Rabbit.class); food.add(Carcass.class); 
+        super(false, 300, food, 3, 20, 25);
     }
 
     public void hunt() {

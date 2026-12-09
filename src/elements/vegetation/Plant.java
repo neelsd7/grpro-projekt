@@ -3,12 +3,14 @@ package elements.vegetation;
 
 import java.util.Random;
 
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Plant implements Actor, NonBlocking {
+public class Plant implements Actor, NonBlocking, DynamicDisplayInformationProvider {
     protected World world; 
     protected final int GROW_SPEED; 
     protected Random r; 
@@ -36,5 +38,10 @@ public class Plant implements Actor, NonBlocking {
                 world.setTile(neighbor, new Grass()); 
             }
         }
+    }
+
+    @Override
+    public DisplayInformation getInformation() {
+        return null;
     }
 }

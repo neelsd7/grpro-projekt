@@ -16,9 +16,7 @@ import java.util.Random;
 import java.util.Set;
 
 import elements.Carcass;
-import elements.Honey;
 import elements.habitats.Habitat;
-import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import elements.vegetation.Plant;
@@ -47,7 +45,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected Map<Class<?>, Integer> animal_health; 
     protected Map<Class<?>, Integer> food_energy; 
 
-    public Animal(boolean input, int max_age, int[] energy_levels, List<Class<?>> food, int radius, int reproduce_timer) {
+    public Animal(boolean input, int max_age, List<Class<?>> food, int radius, int reproduce_timer) {
         Random r = new Random(); 
 
         MAX_AGE = max_age; 
@@ -68,7 +66,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
-        age++; 
+        age++; hunger --; 
         if(!is_sleeping) hunger++; 
 
         objective = findObjective(); 
@@ -79,7 +77,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     // unge dyr og gamle dyr er langsommere end voksne dyr 
     private boolean liveStep() {
-        boolean young = age > MAX_AGE/0.25; 
+        boolean young = age < MAX_AGE/0.25; 
         boolean old = age > MAX_AGE/0.75; 
         return (!young && !old) || (young || old) && age % 2 == 0; 
     }
@@ -180,7 +178,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected void die() {
         Location l = world.getLocation(this); 
         world.delete(this); 
-        world.setTile(l, new Carcass(age)); 
+        world.setTile(l, new Carcass(age/4)); 
         if(habitat != null) habitat.animalDeath(this);
     }
 
@@ -188,7 +186,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected boolean sleep() {
         if(is_sleeping) return true; 
         
-        if (habitat != null && moveToX(habitat) && !habitat.isInside(this)) {
+        if (habitat != null && !habitat.isInside(this) && moveToX(habitat)) {
             habitat.setWorld(world); 
             habitat.enter(this);
             is_sleeping = true; 
@@ -304,8 +302,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         Map<Class<?>, Integer> map = new HashMap<>(); 
         map.put(Carcass.class, 20); // per bid
         map.put(Grass.class, 5); 
-        map.put(BerryBush.class, 15); 
-        map.put(Honey.class, 10);
+        map.put(Bush.class, 5); 
         return map; 
     }
 
@@ -320,6 +317,10 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     public int getAge(){
         return age; 
+    }
+
+    public void setAge(int age) {
+        this.age = age; 
     }
 
     public int getRadius() {

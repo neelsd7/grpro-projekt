@@ -2,17 +2,14 @@ package elements.animals;
  
 import java.awt.Color;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.Random;
 
 import elements.Carcass;
-import elements.habitats.Burrow;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
-import itumulator.world.World;
 import itumulator.world.Location;
 
 /*
@@ -28,35 +25,40 @@ public class Bear extends Hunter  {
 
     public Bear(int x, int y) {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
+        super(false, 400, food, 5, Integer.MAX_VALUE, 50);
 
         start_location = new Location(x,y); 
     }
 
     public Bear() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Carcass.class); food.add(Rabbit.class); food.add(BerryBush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
+        food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
-        super(false, 400, new int[] {50, 70}, food, 5, Integer.MAX_VALUE, 50);
+        super(false, 400, food, 5, Integer.MAX_VALUE, 50);
 
+    }
+
+    @Override 
+    protected String findObjective() {
+        Location l = world.getLocation(this); 
+        if(!world.getSurroundingTiles(l, radius).contains(l)) {
+            return "move_to_territory"; 
+        }
+        return super.findObjective(); 
+    }
+
+    @Override 
+    protected void live() {
+        if(objective.equals("move_to_territory") && moveToX(start_location)) {
+            resetObjective(); 
+        }
     }
 
     public void setLocation(int x, int y) {
         start_location = new Location(x,y); 
     }
-
-
-    private void moveWithinTerritory() {
-        Set<Location> locations = world.getSurroundingTiles(start_location, 1);
-        List<Location> list = new ArrayList<>(locations);
-        Random r = new Random();
-        int rnd_number = r.nextInt(list.size());
-        Location l = list.get(rnd_number);
-        world.move(this,l);
-    }
-
 
     // K2-4a: hvordan bjørnen vises på kortet
     @Override

@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.*;
 
 import elements.Carcass;
-import elements.Honey;
 import elements.animals.Bear;
 import elements.animals.Bee;
 import elements.animals.Rabbit;
@@ -30,7 +29,6 @@ import elements.animals.Wolf;
 import elements.habitats.Beehive;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
-import elements.vegetation.BerryBush;
 import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 
@@ -156,11 +154,9 @@ public class TestTema4 {
         p.setDisplayInformation(Burrow.class, burrow);
         p.setDisplayInformation(Grass.class, grass);
         p.setDisplayInformation(Bee.class, bee);
-        p.setDisplayInformation(Honey.class, honey);
         p.setDisplayInformation(Beehive.class, beehive);
         p.setDisplayInformation(Rabbit.class, rabbit);
         p.setDisplayInformation(Bear.class, bear);
-        p.setDisplayInformation(BerryBush.class, berry);
         p.setDisplayInformation(Bush.class, bush);
         p.setDisplayInformation(Wolf.class, wolf);
         p.setDisplayInformation(WolfDen.class, wolfden);

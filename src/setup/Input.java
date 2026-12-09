@@ -6,7 +6,7 @@ import elements.animals.Bee;
 import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
-import elements.vegetation.BerryBush;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 
 import java.util.Random; 
@@ -15,7 +15,6 @@ import java.util.Random;
 public class Input {
     private String type; 
     private int amount; 
-    private boolean hasCoordinates; 
     private int[] coordinates;  
     private boolean isWolf; 
     private boolean hasFungi; 
@@ -25,8 +24,6 @@ public class Input {
         this.type = type.toLowerCase(); 
         this.amount = amount; 
         this.hasFungi = hasFungi; 
-
-        typeIsWolf(); 
     }
 
     // eksempel: grass 10-15
@@ -36,8 +33,6 @@ public class Input {
 
         Random r = new Random(); 
         amount =  min + r.nextInt(max - min); 
-        
-        typeIsWolf(); 
     }
 
     // eksempel: Bear 1 (3,5)
@@ -45,12 +40,10 @@ public class Input {
         this.type = type.toLowerCase(); 
         this.hasFungi = hasFungi; 
         amount = 1; 
-
         this.coordinates = coordinates; 
-        typeIsWolf(); 
     }
 
-    private void typeIsWolf()  {
+    public void typeIsWolf()  {
         if(type.equals("wolf")) {
             isWolf = true; 
         } else {
@@ -72,7 +65,7 @@ public class Input {
                 if(coordinates != null) return new Bear(coordinates[0], coordinates[1]); 
                 return new Bear(); 
             case "berry": 
-                return new BerryBush(); 
+                return new Bush(); 
             case "carcass": 
                 return new Carcass(hasFungi, 0); 
             case "bee":
