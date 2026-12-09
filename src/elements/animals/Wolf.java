@@ -98,8 +98,8 @@ public class Wolf extends Hunter {
         return amount; 
     }
 
-    @Override 
-    protected void reproduce() {
+    @Override
+    public void reproduce() {
         // 1. leder efter artsfælle inden for udvidet radius
         if(mate == null) {
             Location l = searchSurroundingTiles(this, radius+2); 
