@@ -24,7 +24,7 @@ public class Bush extends Plant {
     @Override
     public void act(World world) {
         super.act(world);
-        removeBerries(); 
+        if(location == null) location = world.getLocation(this); 
         grow_cooldown--; 
 
         if(world.getNonBlocking(location) == null) {
@@ -32,15 +32,11 @@ public class Bush extends Plant {
         }
     }
 
-    // tjekker om bær er blevet spist
-    private void removeBerries() {
-            current_bush = empty_bush; 
-    }
-
     // normal busk --> blomsterbusk --> bærbusk */
     @Override
     protected void grow() {
-        if(grow_cooldown == 0) {
+        if(!world.isOnTile(this) && grow_cooldown == 0) {
+            world.setTile(location, this); 
             grow_cooldown = GROW_SPEED; 
         }
     }
