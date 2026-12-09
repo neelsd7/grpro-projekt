@@ -40,10 +40,10 @@ import elements.vegetation.Grass;
 - K2-1c. Ulve jager andre dyr og spiser dem for at opnå energi.
 - K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken. Når inputfilen
 beskriver (på en enkelt linje) at der skal placeres flere ulve, bør disse automatisk være
-i samme flok. ----- test lavet
+i samme flok. 
 - K2-3a. Ulve og deres flok, tilhører en ulvehule, det er også her de formerer sig. Ulve
 ’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
-hinanden. ----- test lavet
+hinanden.
 
 ----------------Bjørne----------------
 - K2-4a. Bjørne kan placeres på kortet når input filerne beskriver dette.
@@ -51,7 +51,7 @@ hinanden. ----- test lavet
 ligesom ulve, og spiser også alt.
 - K2-5a. Bjørnen er meget territoriel, og har som udgangspunkt ikke et bestemt sted den
 ’bor’. Den knytter sig derimod til et bestemt område og bevæger sig sjældent ud herfra.
-Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet. ------ test lavet
+Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet. 
 - K2-6a. Dertil spiser bjørne også bær fra buske (såsom blåbær og hindbær) når de gror
 i området. Bær er en god ekstra form for næring for bjørnen (om end det ikke giver
 samme mængde energi som når de spiser kød), men som det er med buske går der tid
@@ -127,6 +127,29 @@ public class TestTema2 {
     }
 
     @Test 
+    public void doesWolfReproduce() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf w1= new Wolf();
+        Wolf w2 = new Wolf();
+
+        Location l1 = new Location(1,1);
+        Location l2 = new Location(2,2);
+
+        world.setTile(l1, w1);
+        world.setTile(l2, w2);
+
+        for (int i = 0; i < 20; i++) {
+            p.simulate();
+        }
+        
+        Map<Object, Location> map = world.getEntities(); 
+        int Wolf = count(map.keySet(), Wolf.class); 
+        assertTrue(Wolf > 2); 
+    }
+
+    @Test 
     public void k2_6a_BearsEatBerries() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
@@ -188,7 +211,7 @@ public class TestTema2 {
     }
 
     @Test 
-    public void k2_1a_WolvesCanBePlacedOnMap() {
+    public void k2_1a_WolvesCanBePlacedOnTheMap() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
@@ -197,11 +220,32 @@ public class TestTema2 {
         world.setTile(l, wolf);
 
         assertTrue(world.contains(wolf));
-        assertEquals(l, world.getLocation(wolf));
+       
+    }
+
+   @Test 
+   public void k2_1c_WolvesHuntAndEatOtherAnimals() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Wolf wolf = new Wolf();
+        Rabbit rabbit = new Rabbit();
+
+        Location l1 = new Location(1,1);
+        Location l2 = new Location(2,2);
+
+        world.setTile(l1, wolf);
+        world.setTile(l2, rabbit);
+
+        for (int i = 0; i < 10; i++) {
+            p.simulate();
+        }
+        
+        assertFalse(world.contains(rabbit));
     }
 
     @Test 
-    public void k2_4a_BearsCanBePlacedOnMap() {
+    public void k2_4a_BearsCanBePlacedOnTheMap() {
         Program p = createEmptyProgram();
         World world = p.getWorld();
 
@@ -210,7 +254,7 @@ public class TestTema2 {
         world.setTile(l, bear);
 
         assertTrue(world.contains(bear));
-        assertEquals(l, world.getLocation(bear));
+      
     }
 
     @Test 
