@@ -270,6 +270,20 @@ public class TestTema1 {
         
         assertTrue(entities == 0);
 
+        //Simulationen fortsætter, for at teste om kaninen vågner igen
+        for (int i = 0; i < 5; i++) {
+            p.simulate();
+        }
+
+        locations = world.getSurroundingTiles();
+        for (Location l : locations) {
+            if (world.getTile(l) instanceof Rabbit) {
+                entities++;
+            }
+        }
+        
+        assertTrue(entities >= 1);
+
     }
 
     /*
