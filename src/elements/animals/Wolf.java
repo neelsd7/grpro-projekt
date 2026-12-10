@@ -96,11 +96,13 @@ public class Wolf extends Hunter {
     private int wolvesAtTarget() {
         Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(target)); 
         int amount = 0; 
+        if (den.getWolves().size() > 1) {
         for(Wolf wolf : den.getWolves()) {
             if(surrounding_tiles.contains(world.getLocation(wolf))){
                 amount++; 
             }
         }
+    }
         return amount; 
     }
 

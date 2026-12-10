@@ -129,7 +129,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
             return true; 
         } 
         // 1.2 target er en plant (håndteres her) eller Carcass (håndteres i Hunter)
-        if(moveToX(target)) {
+        if(moveToX(target) && target != null) {
             if(target instanceof Plant) {
                 eatPlant(); 
                 return true; 
@@ -175,7 +175,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
                 return; 
             }
         // 2. rykker hen til artsfællen 
-        } else if(moveToX(mate)) { 
+        } else if(moveToX(mate) && mate != null) { 
             Location l = getRandomEmptySurroundingTile(); 
             if(l != null) world.setTile(l, createBaby());
             objective = null; // målet er opnået 
