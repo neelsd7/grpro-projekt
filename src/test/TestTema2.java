@@ -242,19 +242,126 @@ public class TestTema2 {
         world.setTile(new Location(0,1), wolf2);
         world.setTile(new Location(1,1), wolf3);
 
-<<<<<<< Updated upstream
-        
-        for (int i = 0; i < 8; i++) {
-=======
         for (int i = 0; i < 200; i++) {
->>>>>>> Stashed changes
             p.simulate();
         }
 
         // kaninen er blevet dræbt og fjernet fra verden
         assertFalse(world.contains(rabbit));
     }
+    @Test 
+   public void k2_1c_BearsHuntAndEatRabbit() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
 
+        Bear bear1 = new Bear();
+        Bear bear2 = new Bear();
+        Bear bear3= new Bear();
+        Rabbit rabbit = new Rabbit();
+
+        world.setTile(new Location(0,0), rabbit);
+        world.setTile(new Location(1,0), bear1);
+        world.setTile(new Location(0,1), bear2);
+        world.setTile(new Location(1,1), bear3);
+
+        for (int i = 0; i < 200; i++) {
+            p.simulate();
+        }
+
+        // kaninen er blevet dræbt og fjernet fra verden
+        assertFalse(world.contains(rabbit));
+    }
+     @Test 
+   public void k2_1c_BearsHuntAndEatWolf() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear1 = new Bear();
+        Bear bear2 = new Bear();
+        Bear bear3= new Bear();
+        Wolf wolf = new Wolf();
+
+        world.setTile(new Location(0,0), wolf);
+        world.setTile(new Location(1,0), bear1);
+        world.setTile(new Location(0,1), bear2);
+        world.setTile(new Location(1,1), bear3);
+
+        for (int i = 0; i < 200; i++) {
+            p.simulate();
+        }
+
+        // kaninen er blevet dræbt og fjernet fra verden
+        assertFalse(world.contains(wolf));
+    }
+
+    @Test 
+   public void k2_1c_BearsHuntAndEatBush() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear1 = new Bear();
+        Bear bear2 = new Bear();
+        Bear bear3= new Bear();
+        Bush bush = new Bush();
+
+        world.setTile(new Location(0,0), bush);
+        world.setTile(new Location(1,0), bear1);
+        world.setTile(new Location(0,1), bear2);
+        world.setTile(new Location(1,1), bear3);
+
+        for (int i = 0; i < 200; i++) {
+            p.simulate();
+        }
+
+        // kaninen er blevet dræbt og fjernet fra verden
+        assertFalse(world.contains(bush));
+    }
+ @Test 
+   public void k2_1c_BearsHuntAndEatGrass() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear1 = new Bear();
+        Bear bear2 = new Bear();
+        Bear bear3= new Bear();
+        Grass grass = new Grass();
+
+        world.setTile(new Location(0,0), grass);
+        world.setTile(new Location(1,0), bear1);
+        world.setTile(new Location(0,1), bear2);
+        world.setTile(new Location(1,1), bear3);
+
+        for (int i = 0; i < 200; i++) {
+            p.simulate();
+        }
+
+        // kaninen er blevet dræbt og fjernet fra verden
+        assertFalse(world.contains(grass));
+    }
+
+     @Test 
+   public void k2_1c_BearsHuntAndEatCarcass() {
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Bear bear1 = new Bear();
+        Bear bear2 = new Bear();
+        Bear bear3= new Bear();
+        Carcass carcass = new Carcass();
+
+        world.setTile(new Location(0,0), carcass);
+        world.setTile(new Location(1,0), bear1);
+        world.setTile(new Location(0,1), bear2);
+        world.setTile(new Location(1,1), bear3);
+
+        for (int i = 0; i < 200; i++) {
+            p.simulate();
+        }
+
+        // kaninen er blevet dræbt og fjernet fra verden
+        assertFalse(world.contains(carcass));
+    }
+    
     @Test 
     public void k2_4a_BearsCanBePlacedOnTheMap() {
         Program p = createEmptyProgram();
