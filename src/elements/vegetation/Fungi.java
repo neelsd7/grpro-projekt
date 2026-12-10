@@ -20,7 +20,7 @@ public class Fungi extends Plant {
     private boolean active; 
 
     public Fungi(int mass) {
-        super(1);
+        super(3);
         this.mass = mass; 
         active = false; 
     }

@@ -19,18 +19,14 @@ Dette territories centrum bestemmes ud fra bjørnens startplacering på kortet.
 */
  
 public class Bear extends Hunter  {
-    private Location start_location;
-
     public Bear(int x, int y) {
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
         super(false, 400, food, 5, Integer.MAX_VALUE, 50);
-
-        start_location = new Location(x,y); 
     }
 
-    public Bear() {
+    public Bear() { // til test 
         List<Class<?>> food = new ArrayList<>(); 
         food.add(Carcass.class); food.add(Rabbit.class); food.add(Bush.class); food.add(Grass.class); food.add(Wolf.class); // evt. honning
         
@@ -41,7 +37,7 @@ public class Bear extends Hunter  {
     @Override 
     protected String findObjective() {
         Location l = world.getLocation(this); 
-        if(!world.getSurroundingTiles(l, radius).contains(l)) {
+        if(!l.equals(start_location) && !world.getSurroundingTiles(l, radius).contains(start_location)) {
             return "move_to_territory"; 
         }
         return super.findObjective(); 
@@ -49,9 +45,11 @@ public class Bear extends Hunter  {
 
     @Override 
     protected void live() {
+        System.out.println(objective); 
         if(objective.equals("move_to_territory") && moveToX(start_location)) {
             resetObjective(); 
         }
+        super.live(); 
     }
 
     public void setLocation(int x, int y) {

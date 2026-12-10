@@ -13,6 +13,7 @@ import itumulator.world.World;
 public class Plant implements Actor, NonBlocking, DynamicDisplayInformationProvider {
     protected World world; 
     protected final int GROW_SPEED; 
+    protected Location location; 
     protected Random r; 
 
     public Plant(int grow_speed) {
@@ -27,6 +28,7 @@ public class Plant implements Actor, NonBlocking, DynamicDisplayInformationProvi
     @Override
     public void act(World world) {
         this.world = world; 
+        if(location == null) location = world.getLocation(this); 
         if(world.isDay() && world.getCurrentTime() % GROW_SPEED == 0) {
             grow(); 
         }
