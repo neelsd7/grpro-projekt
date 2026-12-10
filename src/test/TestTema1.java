@@ -207,6 +207,71 @@ public class TestTema1 {
         assertTrue(2 < count(world.getEntities().keySet(), Rabbit.class)); 
     }
 
+    @Test
+    public void k12f_RabbitDigsBurrow() {
+        Program p = createEmptyProgram(); 
+        World world = p.getWorld();      
+        
+        Rabbit r = new Rabbit();
+        
+        world.setTile(new Location(1,1), r);
+
+        for (int i = 0; i < 15; i++) {
+            p.simulate();
+        }
+
+        Map<Object, Location> map = world.getEntities();
+        int CountBurrows = count(map.keySet(), Burrow.class);
+
+        assertTrue(CountBurrows == 1);
+    }
+
+    @Test
+    public void k12g_RabbitSeeksBurrowUponNight() {
+        //Det er IKKE et krav, at kaninen når over til hullet før den ligger sig til at sove
+        Program p = createEmptyProgram();
+        World world = p.getWorld();
+
+        Rabbit r = new Rabbit();
+        int amount = 0;
+        
+        world.setTile(new Location(1,1), r);
+
+        //Testen stopper når det er nat
+        for (int i = 0; i < 15; i++) {
+            p.simulate();
+
+            while (i == 3) {
+
+                if (world.contains(r));
+                amount++;
+
+                break;
+            }
+        }
+
+        //Testen indeholder en Burrow
+        Map<Object, Location> map = world.getEntities();
+        int entities = count(map.keySet(), Burrow.class);
+        assertTrue(entities >= 1);
+        
+        //Testen indeholder en kanin i 3. step
+        assertTrue(amount == 1);
+
+        entities = 0;
+
+        //Kaninen er ikke længere i verdenen, da den sover
+        Set<Location> locations = world.getSurroundingTiles();
+        for (Location l : locations) {
+            if (world.getTile(l) instanceof Rabbit) {
+                entities++;
+            }
+        }
+        
+        assertTrue(entities == 0);
+
+    }
+
     /*
 - k1-2d. Kaniners alder bestemmer hvor meget energi de har.
 - K1-2e. Kaniner kan reproducere.

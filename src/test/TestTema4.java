@@ -42,7 +42,12 @@ import elements.vegetation.Grass;
 
 - K4-3. Simuler dyrets livscyklus, herunder fødsel, vækst, reproduktion og død.
 - K4-4. Implementer dyrets fødekæde og prædator-bytte forhold.
-- K4-5. Dyrets tilstedeværelse og adfærd skal kunne påvirke økosystemets balance og dynamik. */
+- K4-5. Dyrets tilstedeværelse og adfærd skal kunne påvirke økosystemets balance og dynamik. 
+
+        !!------------ Tema 4 er blevet sløjfet ------------!!
+*/
+
+
 
 
 public class TestTema4 {
@@ -69,30 +74,6 @@ public class TestTema4 {
         }
         
         assertTrue(world.contains(b));
-    }
-
-    @Test public void CheckToSeeIfBeehiveSpawns() {
-        Program p = createEmptyProgram();
-        World world = p.getWorld();
-
-        Bee b = new Bee();
-        bees = new ArrayList<>();
-        bees.add(b);
-        Beehive bh = new Beehive(bees);
-
-        Random r = new Random();
-        int size = world.getSize();
-        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1));
-
-        world.setTile(l, b);
-
-        
-
-        for (int i = 0; i < 30; i++) {
-            p.simulate();
-        }
-        
-        assertTrue(world.contains(bh));
     }
     
 
