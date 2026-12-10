@@ -41,6 +41,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     protected Habitat habitat; 
     protected String objective; 
     protected Object mate; 
+    protected Location start_location; 
 
     protected Map<Class<?>, Integer> animal_health; 
     protected Map<Class<?>, Integer> food_energy; 
@@ -66,6 +67,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     @Override
     public void act(World world) {
         this.world = world; 
+        if(start_location == null) start_location = world.getLocation(this); 
         age++; hunger --; 
         if(!is_sleeping) hunger++; 
 
@@ -142,7 +144,8 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
     protected void eatPlant() {
         if(target instanceof Bush) {
-            world.remove(target); 
+            Bush t = (Bush) target; 
+            if(t.hasBerries()) world.remove(target); 
         } else {
             world.delete(target); 
         }
