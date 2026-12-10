@@ -15,7 +15,6 @@ import elements.vegetation.Bush;
 import elements.vegetation.Grass;
 import itumulator.executable.DisplayInformation;
 import itumulator.world.Location;
-import itumulator.world.World;
  
 /*
 K2-1a. Ulve kan placeres på kortet når input filerne beskriver dette.
@@ -36,7 +35,7 @@ public class Wolf extends Hunter {
 
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Grass.class); food.add(Bush.class); food.add(Rabbit.class); food.add(Carcass.class); 
+        food.add(Wolf.class);food.add(Rabbit.class); food.add(Carcass.class); food.add(Bush.class); food.add(Bear.class); food.add(Grass.class); 
         super(false, 300, food, 3, 20, 25);
     }
 
@@ -47,6 +46,13 @@ public class Wolf extends Hunter {
             objective = "eat"; 
             hunt_ongoing = false; 
             return; 
+        }
+
+        if(target instanceof Wolf) {
+            if(den.getWolves().contains(target)) {
+                target = null; 
+                resetObjective(); return; 
+            }
         }
 
         // 1. Første ulv, der finder et target, starter en jagt
