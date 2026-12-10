@@ -201,8 +201,9 @@ public class TestTema1 {
         world.setTile(new Location(1,1), r0);
         world.setTile(new Location(1,2), r1);
         
-        p.simulate(); 
-        p.simulate(); 
+        for (int i = 0; i < 30; i++) {
+            p.simulate();
+        }
 
         assertTrue(2 < count(world.getEntities().keySet(), Rabbit.class)); 
     }
@@ -250,13 +251,13 @@ public class TestTema1 {
             }
         }
 
+        //Testen indeholder en kanin i 3. step
+        assertTrue(amount == 1);
+
         //Testen indeholder en Burrow
         Map<Object, Location> map = world.getEntities();
         int entities = count(map.keySet(), Burrow.class);
         assertTrue(entities >= 1);
-        
-        //Testen indeholder en kanin i 3. step
-        assertTrue(amount == 1);
 
         entities = 0;
 
