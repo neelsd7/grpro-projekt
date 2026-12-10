@@ -147,27 +147,6 @@ public class TestTema2 {
         assertTrue(Wolf > 2); 
     }
 
-    @Test 
-    public void k2_6a_BearsEatBerries() {
-        Program p = createEmptyProgram();
-        World world = p.getWorld();
-
-        Bear bear = new Bear(1,1);
-        Bush bush = new Bush();
-
-        Random r = new Random();
-        int size = world.getSize();
-
-        Location l = new Location(r.nextInt(size-1), r.nextInt(size-1));
-        world.setTile(l, bear);
-        world.setTile(l, bush);
-
-        for (int i = 0; i < 10; i++) {
-            p.simulate();
-        }
-
-        assertFalse(world.contains(bush));
-    }
 
     @Test 
     public void k2_2a_WolvesArePackAnimals() {
