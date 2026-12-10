@@ -1,5 +1,6 @@
 package elements;
 import java.awt.Color;
+import java.util.Random;
 import java.util.Set;
 
 import elements.vegetation.Fungi;
@@ -16,8 +17,9 @@ public class Carcass implements Actor, DynamicDisplayInformationProvider {
     private boolean fungi_setup; 
 
     public Carcass (boolean hasFungi, int mass) {
+        Random r = new Random(); 
         if(mass == 0) {
-            this.mass = 40; // default (til ådsler fra inputfiler)
+            this.mass = r.nextInt(60); // (til ådsler fra inputfiler)
         } else {
             this.mass = mass; 
         }

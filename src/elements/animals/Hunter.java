@@ -29,6 +29,12 @@ public class Hunter extends Animal {
     }
 
     public void hunt() {
+         if(!targetAlive()) { // dette skal gøres på en bedre måde
+            System.out.println("hunt/bear : !targetAlive()"); 
+            target = null; 
+            objective = "eat"; 
+            return; 
+        }
         // 0. target_health setup (kun når en ny jagt starter)
         if(target_health == null) {
             target_health = animal_health.get(target.getClass()); 

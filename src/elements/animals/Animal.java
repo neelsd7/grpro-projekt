@@ -142,10 +142,15 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         return world.getEntities().get(target) != null; 
     }
 
-    protected void eatPlant() {
+    private void eatPlant() {
         if(target instanceof Bush) {
             Bush t = (Bush) target; 
-            if(t.hasBerries()) world.remove(target); 
+            if(t.hasBerries()) {
+                world.remove(target); 
+                System.out.println(t); 
+            } else {
+                
+            }
         } else {
             world.delete(target); 
         }
@@ -248,7 +253,14 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         for(Object f : food) {
             l = searchSurroundingTiles(f, radius); 
             if(l != null) {
-                return world.getTile(l); 
+                if(world.getTile(l) instanceof Bush) {
+                    Bush b = (Bush) world.getTile(l); 
+                    if(b.hasBerries()) {
+                        return world.getTile(l); 
+                    }
+                } else {
+                    return world.getTile(l); 
+                }
             }
         }
         return null; 

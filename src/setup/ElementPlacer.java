@@ -30,7 +30,7 @@ public class ElementPlacer {
 
         // placerer alle elementerne beskrevet i input-filen i verden 
         for(Input element : elements) {
-            if(element.isWolf()) {
+            if(element.getType().equals("wolf")) {
                 placeWolves(element); 
             } else if (element.getType().equals("bee")) {
                 placeBees(element); 
