@@ -1,5 +1,4 @@
 10
 bee 3
-bee 2
-berry 7
+rabbit 2
 bear 1
