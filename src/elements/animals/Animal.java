@@ -75,7 +75,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
 
         if(liveStep()) live(); 
 
-        if(age > MAX_AGE || hunger > MAX_AGE) die();  
+        if(age > MAX_AGE || hunger > MAX_AGE/2) die();  
     }
 
     // unge dyr og gamle dyr er langsommere end voksne dyr 

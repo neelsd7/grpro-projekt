@@ -35,7 +35,7 @@ public class Wolf extends Hunter {
 
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Rabbit.class); food.add(Carcass.class); food.add(Bush.class); food.add(Bear.class); food.add(Grass.class); 
+        food.add(Rabbit.class); food.add(Carcass.class); food.add(Bear.class); 
         super(false, 300, food, 3, 20, 25);
     }
 
@@ -96,13 +96,11 @@ public class Wolf extends Hunter {
     private int wolvesAtTarget() {
         Set<Location> surrounding_tiles = world.getSurroundingTiles(world.getLocation(target)); 
         int amount = 0; 
-        if (den.getWolves().size() > 1) {
         for(Wolf wolf : den.getWolves()) {
             if(surrounding_tiles.contains(world.getLocation(wolf))){
                 amount++; 
             }
         }
-    }
         return amount; 
     }
 

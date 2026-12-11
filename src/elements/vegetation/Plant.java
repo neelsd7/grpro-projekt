@@ -1,6 +1,4 @@
 package elements.vegetation;
-
-
 import java.util.Random;
 
 import itumulator.executable.DisplayInformation;
@@ -38,6 +36,7 @@ public class Plant implements Actor, NonBlocking, DynamicDisplayInformationProvi
         for(Location neighbor : world.getSurroundingTiles(world.getLocation(this))) {
             if(!(world.containsNonBlocking(neighbor))) {
                 world.setTile(neighbor, new Grass()); 
+                break; 
             }
         }
     }
