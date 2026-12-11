@@ -21,6 +21,7 @@ import elements.animals.Rabbit;
 import elements.animals.Wolf;
 import elements.habitats.Burrow;
 import elements.habitats.WolfDen;
+import elements.vegetation.Bush;
 import elements.vegetation.Grass; 
 
 /*
@@ -632,7 +633,7 @@ grass 10-15 */
     public int countBushes(Set<Object> keys) {
         int bushes_counted = 0; 
         for(Object o : keys) {
-            if(o instanceof BerryBush) {
+            if(o instanceof Bush) {
                 bushes_counted ++; 
             }
         }

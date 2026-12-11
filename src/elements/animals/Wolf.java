@@ -35,7 +35,7 @@ public class Wolf extends Hunter {
 
     public Wolf() {
         List<Class<?>> food = new ArrayList<>(); 
-        food.add(Wolf.class);food.add(Rabbit.class); food.add(Carcass.class); food.add(Bush.class); food.add(Bear.class); food.add(Grass.class); 
+        food.add(Rabbit.class); food.add(Carcass.class); food.add(Bush.class); food.add(Bear.class); food.add(Grass.class); 
         super(false, 300, food, 3, 20, 25);
     }
 
@@ -48,12 +48,12 @@ public class Wolf extends Hunter {
             return; 
         }
 
-        if(target instanceof Wolf) {
+        /*if(target instanceof Wolf) {
             if(den.getWolves().contains(target)) {
                 target = null; 
-                resetObjective(); return; 
+                objective = "move_randomly"; return; 
             }
-        }
+        }*/
 
         // 1. Første ulv, der finder et target, starter en jagt
         if(!hunt_ongoing) {

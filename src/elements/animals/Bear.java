@@ -46,7 +46,7 @@ public class Bear extends Hunter  {
     @Override 
     protected void live() {
         if(objective.equals("move_to_territory") && moveToX(start_location) && start_location != null) {
-            resetObjective(); 
+            objective = findObjective(); 
         }
         super.live(); 
     }

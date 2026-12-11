@@ -69,9 +69,10 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         this.world = world; 
         if(start_location == null) start_location = world.getLocation(this); 
         age++; hunger --; 
+        objective = findObjective(); 
+
         if(!is_sleeping) hunger++; 
 
-        objective = findObjective(); 
         if(liveStep()) live(); 
 
         if(age > MAX_AGE || hunger > MAX_AGE) die();  
@@ -178,7 +179,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
         } else if(moveToX(mate) && mate != null) { 
             Location l = getRandomEmptySurroundingTile(); 
             if(l != null) world.setTile(l, createBaby());
-            objective = null; // målet er opnået 
+            resetObjective(); // målet er opnået 
         }
     }
 
@@ -213,7 +214,7 @@ public class Animal implements Actor, DynamicDisplayInformationProvider {
     // returnerer true hvis dyret er ved objektet 
     protected boolean moveToX(Object o) {
         Location l = world.getLocation(this); 
-        Location lt = world.getLocation(o); 
+        Location lt = o instanceof Location ? (Location) o : world.getLocation(o); 
 
         if(compareLocations(l, lt, false)) return true; // dyret er ved o
 
