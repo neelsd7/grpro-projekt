@@ -28,7 +28,7 @@ public class Main {
         int delay = 1000; 
 
         // henter info fra input-fil gennem InputReader objekt
-        File file = new File("resources/input/t3-2ab.txt"); // t3-2ab   bees
+        File file = new File("resources/input/bees.txt"); // t3-2ab   bees
         List<Input> input; 
         InputReader ir; 
         try {
